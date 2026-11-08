@@ -1,7 +1,8 @@
 ---
-title: "Section 2.b Data loading and merging"
+title: "Section 2.b Data loading and merging — joining the extracts"
 subtitle: "Joining the extracts into one table"
 jupyter: hands-on-data-science
+number-sections: true
 ---
 
 ```{python}

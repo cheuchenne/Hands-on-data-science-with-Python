@@ -110,6 +110,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
 
+<link rel="stylesheet" href="../styles.css">
 </head>
 
 <body class="nav-sidebar floating">
@@ -121,7 +122,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lessons/02d-eda-visualisation.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Section 2.c Exploratory analysis and data visualisation</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lessons/02d-eda-visualisation.html"><span class="chapter-title">Section 2.c Exploratory analysis and data visualisation</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -148,32 +149,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/02b-data-loading.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Section 2.b Data loading and merging</span></span></a>
+  <a href="../lessons/02b-data-loading.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Section 2.b Data loading and merging — loading each source</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/02c-exploratory-analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Section 2.b Data loading and merging</span></span></a>
+  <a href="../lessons/02c-exploratory-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Section 2.b Data loading and merging — joining the extracts</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/02d-eda-visualisation.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Section 2.c Exploratory analysis and data visualisation</span></span></a>
+  <a href="../lessons/02d-eda-visualisation.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Section 2.c Exploratory analysis and data visualisation</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/02e-churn-text-ml.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Section 3.b Classical machine learning models for tabular</span></span></a>
+  <a href="../lessons/02e-churn-text-ml.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Section 3.b Classical machine learning models for tabular</span></a>
   </div>
 </li>
     </ul>
@@ -186,31 +182,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link active" data-scroll-target="#learning-objectives"><span class="header-section-number">4.1</span> Learning objectives</a></li>
-  <li><a href="#the-harborlink-question" id="toc-the-harborlink-question" class="nav-link" data-scroll-target="#the-harborlink-question"><span class="header-section-number">4.2</span> The HarborLink question</a></li>
-  <li><a href="#part-1-what-we-are-looking-at-and-what-a-graph-is-for" id="toc-part-1-what-we-are-looking-at-and-what-a-graph-is-for" class="nav-link" data-scroll-target="#part-1-what-we-are-looking-at-and-what-a-graph-is-for"><span class="header-section-number">4.3</span> Part 1 — What we are looking at, and what a graph is for</a>
+  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link active" data-scroll-target="#learning-objectives"><span class="header-section-number">1</span> Learning objectives</a></li>
+  <li><a href="#the-harborlink-question" id="toc-the-harborlink-question" class="nav-link" data-scroll-target="#the-harborlink-question"><span class="header-section-number">2</span> The HarborLink question</a></li>
+  <li><a href="#part-1-what-we-are-looking-at-and-what-a-graph-is-for" id="toc-part-1-what-we-are-looking-at-and-what-a-graph-is-for" class="nav-link" data-scroll-target="#part-1-what-we-are-looking-at-and-what-a-graph-is-for"><span class="header-section-number">3</span> Part 1 — What we are looking at, and what a graph is for</a>
   <ul class="collapse">
-  <li><a href="#load-the-analysis-table" id="toc-load-the-analysis-table" class="nav-link" data-scroll-target="#load-the-analysis-table"><span class="header-section-number">4.3.1</span> Load the analysis table</a></li>
-  <li><a href="#observations-variables-and-types" id="toc-observations-variables-and-types" class="nav-link" data-scroll-target="#observations-variables-and-types"><span class="header-section-number">4.3.2</span> Observations, variables, and types</a></li>
-  <li><a href="#missing-values-are-already-an-interpretation" id="toc-missing-values-are-already-an-interpretation" class="nav-link" data-scroll-target="#missing-values-are-already-an-interpretation"><span class="header-section-number">4.3.3</span> Missing values are already an interpretation</a></li>
-  <li><a href="#matplotlib-and-seaborn-in-one-picture" id="toc-matplotlib-and-seaborn-in-one-picture" class="nav-link" data-scroll-target="#matplotlib-and-seaborn-in-one-picture"><span class="header-section-number">4.3.4</span> Matplotlib and seaborn, in one picture</a></li>
-  <li><a href="#first-graph-how-many-invoices-in-each-payment-status" id="toc-first-graph-how-many-invoices-in-each-payment-status" class="nav-link" data-scroll-target="#first-graph-how-many-invoices-in-each-payment-status"><span class="header-section-number">4.3.5</span> First graph: how many invoices in each payment status?</a></li>
+  <li><a href="#load-the-analysis-table" id="toc-load-the-analysis-table" class="nav-link" data-scroll-target="#load-the-analysis-table"><span class="header-section-number">3.1</span> Load the analysis table</a></li>
+  <li><a href="#observations-variables-and-types" id="toc-observations-variables-and-types" class="nav-link" data-scroll-target="#observations-variables-and-types"><span class="header-section-number">3.2</span> Observations, variables, and types</a></li>
+  <li><a href="#missing-values-are-already-an-interpretation" id="toc-missing-values-are-already-an-interpretation" class="nav-link" data-scroll-target="#missing-values-are-already-an-interpretation"><span class="header-section-number">3.3</span> Missing values are already an interpretation</a></li>
+  <li><a href="#matplotlib-and-seaborn-in-one-picture" id="toc-matplotlib-and-seaborn-in-one-picture" class="nav-link" data-scroll-target="#matplotlib-and-seaborn-in-one-picture"><span class="header-section-number">3.4</span> Matplotlib and seaborn, in one picture</a></li>
+  <li><a href="#first-graph-how-many-invoices-in-each-payment-status" id="toc-first-graph-how-many-invoices-in-each-payment-status" class="nav-link" data-scroll-target="#first-graph-how-many-invoices-in-each-payment-status"><span class="header-section-number">3.5</span> First graph: how many invoices in each payment status?</a></li>
   </ul></li>
-  <li><a href="#part-2-distributions-rates-and-comparisons" id="toc-part-2-distributions-rates-and-comparisons" class="nav-link" data-scroll-target="#part-2-distributions-rates-and-comparisons"><span class="header-section-number">4.4</span> Part 2 — Distributions, rates and comparisons</a>
+  <li><a href="#part-2-distributions-rates-and-comparisons" id="toc-part-2-distributions-rates-and-comparisons" class="nav-link" data-scroll-target="#part-2-distributions-rates-and-comparisons"><span class="header-section-number">4</span> Part 2 — Distributions, rates and comparisons</a>
   <ul class="collapse">
-  <li><a href="#do-not-plot-a-number-before-asking-what-it-can-be" id="toc-do-not-plot-a-number-before-asking-what-it-can-be" class="nav-link" data-scroll-target="#do-not-plot-a-number-before-asking-what-it-can-be"><span class="header-section-number">4.4.1</span> Do not plot a number before asking what it can be</a></li>
-  <li><a href="#counts-answer-volume-rates-answer-risk" id="toc-counts-answer-volume-rates-answer-risk" class="nav-link" data-scroll-target="#counts-answer-volume-rates-answer-risk"><span class="header-section-number">4.4.2</span> Counts answer volume; rates answer risk</a></li>
-  <li><a href="#how-fast-do-customers-pay-when-they-pay" id="toc-how-fast-do-customers-pay-when-they-pay" class="nav-link" data-scroll-target="#how-fast-do-customers-pay-when-they-pay"><span class="header-section-number">4.4.3</span> How fast do customers pay when they pay?</a></li>
-  <li><a href="#country-look-at-the-sample-size-before-the-ranking" id="toc-country-look-at-the-sample-size-before-the-ranking" class="nav-link" data-scroll-target="#country-look-at-the-sample-size-before-the-ranking"><span class="header-section-number">4.4.4</span> Country: look at the sample size before the ranking</a></li>
+  <li><a href="#do-not-plot-a-number-before-asking-what-it-can-be" id="toc-do-not-plot-a-number-before-asking-what-it-can-be" class="nav-link" data-scroll-target="#do-not-plot-a-number-before-asking-what-it-can-be"><span class="header-section-number">4.1</span> Do not plot a number before asking what it can be</a></li>
+  <li><a href="#counts-answer-volume-rates-answer-risk" id="toc-counts-answer-volume-rates-answer-risk" class="nav-link" data-scroll-target="#counts-answer-volume-rates-answer-risk"><span class="header-section-number">4.2</span> Counts answer volume; rates answer risk</a></li>
+  <li><a href="#how-fast-do-customers-pay-when-they-pay" id="toc-how-fast-do-customers-pay-when-they-pay" class="nav-link" data-scroll-target="#how-fast-do-customers-pay-when-they-pay"><span class="header-section-number">4.3</span> How fast do customers pay when they pay?</a></li>
+  <li><a href="#country-look-at-the-sample-size-before-the-ranking" id="toc-country-look-at-the-sample-size-before-the-ranking" class="nav-link" data-scroll-target="#country-look-at-the-sample-size-before-the-ranking"><span class="header-section-number">4.4</span> Country: look at the sample size before the ranking</a></li>
   </ul></li>
-  <li><a href="#part-3-time-the-crm-and-what-we-may-tell-the-business" id="toc-part-3-time-the-crm-and-what-we-may-tell-the-business" class="nav-link" data-scroll-target="#part-3-time-the-crm-and-what-we-may-tell-the-business"><span class="header-section-number">4.5</span> Part 3 — Time, the CRM, and what we may tell the business</a>
+  <li><a href="#part-3-time-the-crm-and-what-we-may-tell-the-business" id="toc-part-3-time-the-crm-and-what-we-may-tell-the-business" class="nav-link" data-scroll-target="#part-3-time-the-crm-and-what-we-may-tell-the-business"><span class="header-section-number">5</span> Part 3 — Time, the CRM, and what we may tell the business</a>
   <ul class="collapse">
-  <li><a href="#volume-over-time-is-not-the-same-as-risk-over-time" id="toc-volume-over-time-is-not-the-same-as-risk-over-time" class="nav-link" data-scroll-target="#volume-over-time-is-not-the-same-as-risk-over-time"><span class="header-section-number">4.5.1</span> Volume over time is not the same as risk over time</a></li>
-  <li><a href="#crm-activity-looks-decisive-until-we-ask-how-it-is-produced" id="toc-crm-activity-looks-decisive-until-we-ask-how-it-is-produced" class="nav-link" data-scroll-target="#crm-activity-looks-decisive-until-we-ask-how-it-is-produced"><span class="header-section-number">4.5.2</span> CRM activity looks decisive — until we ask how it is produced</a></li>
-  <li><a href="#put-elena-back-in-the-picture" id="toc-put-elena-back-in-the-picture" class="nav-link" data-scroll-target="#put-elena-back-in-the-picture"><span class="header-section-number">4.5.3</span> Put Elena back in the picture</a></li>
-  <li><a href="#a-short-briefing-for-finance" id="toc-a-short-briefing-for-finance" class="nav-link" data-scroll-target="#a-short-briefing-for-finance"><span class="header-section-number">4.5.4</span> A short briefing for finance</a></li>
-  <li><a href="#a-profile-for-one-customer" id="toc-a-profile-for-one-customer" class="nav-link" data-scroll-target="#a-profile-for-one-customer"><span class="header-section-number">4.5.5</span> A profile for one customer</a></li>
-  <li><a href="#towards-statistical-analysis" id="toc-towards-statistical-analysis" class="nav-link" data-scroll-target="#towards-statistical-analysis"><span class="header-section-number">4.5.6</span> Towards statistical analysis</a></li>
+  <li><a href="#volume-over-time-is-not-the-same-as-risk-over-time" id="toc-volume-over-time-is-not-the-same-as-risk-over-time" class="nav-link" data-scroll-target="#volume-over-time-is-not-the-same-as-risk-over-time"><span class="header-section-number">5.1</span> Volume over time is not the same as risk over time</a></li>
+  <li><a href="#crm-activity-looks-decisive-until-we-ask-how-it-is-produced" id="toc-crm-activity-looks-decisive-until-we-ask-how-it-is-produced" class="nav-link" data-scroll-target="#crm-activity-looks-decisive-until-we-ask-how-it-is-produced"><span class="header-section-number">5.2</span> CRM activity looks decisive — until we ask how it is produced</a></li>
+  <li><a href="#put-elena-back-in-the-picture" id="toc-put-elena-back-in-the-picture" class="nav-link" data-scroll-target="#put-elena-back-in-the-picture"><span class="header-section-number">5.3</span> Put Elena back in the picture</a></li>
+  <li><a href="#a-short-briefing-for-finance" id="toc-a-short-briefing-for-finance" class="nav-link" data-scroll-target="#a-short-briefing-for-finance"><span class="header-section-number">5.4</span> A short briefing for finance</a></li>
+  <li><a href="#a-profile-for-one-customer" id="toc-a-profile-for-one-customer" class="nav-link" data-scroll-target="#a-profile-for-one-customer"><span class="header-section-number">5.5</span> A profile for one customer</a></li>
+  <li><a href="#towards-statistical-analysis" id="toc-towards-statistical-analysis" class="nav-link" data-scroll-target="#towards-statistical-analysis"><span class="header-section-number">5.6</span> Towards statistical analysis</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -220,7 +216,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Section 2.c Exploratory analysis and data visualisation</span></h1>
+<h1 class="title"><span class="chapter-title">Section 2.c Exploratory analysis and data visualisation</span></h1>
 <p class="subtitle lead">Reading the HarborLink invoice table</p>
 </div>
 
@@ -238,7 +234,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div id="e3463da2" class="cell" data-execution_count="1">
+<div id="7346156c" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -250,8 +246,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>Working directory: /Users/heuchennecedric/Documents/Hands-on data science with Python</code></pre>
 </div>
 </div>
-<section id="learning-objectives" class="level2" data-number="4.1">
-<h2 data-number="4.1" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">4.1</span> Learning objectives</h2>
+<section id="learning-objectives" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">1</span> Learning objectives</h2>
 <p>The starting point is <strong>one invoice-level table</strong>. The aim is to read it.</p>
 <p>After working through this document you should be able to:</p>
 <ol type="1">
@@ -266,8 +262,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Important commands are explained the first time they appear. The document does not fit statistical models or machine-learning algorithms.</p>
 <p>The file is <code>data/processed/harborlink_invoices.csv</code>. It was built by joining HarborLink invoices, customers, subscriptions, payments, CRM summaries and the September API snapshot. One row is still <strong>one invoice</strong>.</p>
 </section>
-<section id="the-harborlink-question" class="level2" data-number="4.2">
-<h2 data-number="4.2" class="anchored" data-anchor-id="the-harborlink-question"><span class="header-section-number">4.2</span> The HarborLink question</h2>
+<section id="the-harborlink-question" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="the-harborlink-question"><span class="header-section-number">2</span> The HarborLink question</h2>
 <p>HarborLink still wants to understand late payments. Elena Vargas, customer 1827, has an unpaid September invoice of EUR 49.90. That is one case. Exploratory analysis asks what the <strong>table as a whole</strong> looks like.</p>
 <p>Useful questions:</p>
 <ul>
@@ -302,11 +298,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="part-1-what-we-are-looking-at-and-what-a-graph-is-for" class="level2" data-number="4.3">
-<h2 data-number="4.3" class="anchored" data-anchor-id="part-1-what-we-are-looking-at-and-what-a-graph-is-for"><span class="header-section-number">4.3</span> Part 1 — What we are looking at, and what a graph is for</h2>
-<section id="load-the-analysis-table" class="level3" data-number="4.3.1">
-<h3 data-number="4.3.1" class="anchored" data-anchor-id="load-the-analysis-table"><span class="header-section-number">4.3.1</span> Load the analysis table</h3>
-<div id="f13cfb55" class="cell" data-execution_count="2">
+<section id="part-1-what-we-are-looking-at-and-what-a-graph-is-for" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="part-1-what-we-are-looking-at-and-what-a-graph-is-for"><span class="header-section-number">3</span> Part 1 — What we are looking at, and what a graph is for</h2>
+<section id="load-the-analysis-table" class="level3" data-number="3.1">
+<h3 data-number="3.1" class="anchored" data-anchor-id="load-the-analysis-table"><span class="header-section-number">3.1</span> Load the analysis table</h3>
+<div id="89d37f4d" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -331,7 +327,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><code>sns.set_theme(...)</code> chooses a readable default: a white background with a light grid. It does not change the data.</li>
 </ul>
 <p><code>read_csv</code> returns a DataFrame. <code>parse_dates</code> turns the date columns into dates, so that time plots and delays can be computed. <code>shape</code> is the pair <code>(n_rows, n_columns)</code>: a little over three thousand invoices, and about thirty variables.</p>
-<div id="07aee099" class="cell" data-execution_count="3">
+<div id="7c374934" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>invoices.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
 <div>
@@ -493,7 +489,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Each row is one billing cycle. <code>customer_id</code> 1827 is Elena; her September invoice is still <code>INV-2026-0901</code>. Columns such as <code>n_payment_issues</code>, <code>is_outstanding</code> and <code>tenure_months</code> already sit on that row. The task now is to <strong>look</strong> at the table, not to join further sources.</p>
-<div id="b7af991c" class="cell" data-execution_count="4">
+<div id="d6488275" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>invoices[[<span class="st">"invoice_id"</span>, <span class="st">"customer_name"</span>, <span class="st">"period"</span>, <span class="st">"amount"</span>, <span class="st">"payment_status"</span>, <span class="st">"is_outstanding"</span>]].head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
 <div>
@@ -564,8 +560,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="observations-variables-and-types" class="level3" data-number="4.3.2">
-<h3 data-number="4.3.2" class="anchored" data-anchor-id="observations-variables-and-types"><span class="header-section-number">4.3.2</span> Observations, variables, and types</h3>
+<section id="observations-variables-and-types" class="level3" data-number="3.2">
+<h3 data-number="3.2" class="anchored" data-anchor-id="observations-variables-and-types"><span class="header-section-number">3.2</span> Observations, variables, and types</h3>
 <p>For EDA, three labels are enough:</p>
 <table class="caption-top table">
 <colgroup>
@@ -604,7 +600,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p><code>is_outstanding</code> is a Boolean: <code>True</code> when the payment is unpaid or overdue. The <strong>mean</strong> of a Boolean is the proportion of <code>True</code>. That is the outstanding rate.</p>
-<div id="2823e832" class="cell" data-execution_count="5">
+<div id="573a3da7" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>invoices[<span class="st">"payment_status"</span>].value_counts()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="5">
 <pre><code>payment_status
@@ -614,7 +610,7 @@ unpaid       45
 Name: count, dtype: int64</code></pre>
 </div>
 </div>
-<div id="a992bec4" class="cell" data-execution_count="6">
+<div id="9df68d95" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>invoices[<span class="st">"is_outstanding"</span>].mean()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="6">
 <pre><code>np.float64(0.06526315789473684)</code></pre>
@@ -650,9 +646,9 @@ Name: count, dtype: int64</code></pre>
 </table>
 <p>So <code>overdue</code> means: as of the snapshot, this invoice was never recorded as paid. For a closed month, that is an invoice that remained without a payment.</p>
 </section>
-<section id="missing-values-are-already-an-interpretation" class="level3" data-number="4.3.3">
-<h3 data-number="4.3.3" class="anchored" data-anchor-id="missing-values-are-already-an-interpretation"><span class="header-section-number">4.3.3</span> Missing values are already an interpretation</h3>
-<div id="5b9b4218" class="cell" data-execution_count="7">
+<section id="missing-values-are-already-an-interpretation" class="level3" data-number="3.3">
+<h3 data-number="3.3" class="anchored" data-anchor-id="missing-values-are-already-an-interpretation"><span class="header-section-number">3.3</span> Missing values are already an interpretation</h3>
+<div id="5308cf1e" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>invoices.isna().<span class="bu">sum</span>()[invoices.isna().<span class="bu">sum</span>() <span class="op">&gt;</span> <span class="dv">0</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="7">
 <pre><code>customer_segment     116
@@ -668,7 +664,7 @@ dtype: int64</code></pre>
 <li><code>status_api</code> is missing for every invoice that is not in the September snapshot. The API does not cover history.</li>
 <li><code>customer_segment</code> is missing for 10 customers in the customer CSV (the same empty cells appear in the Excel customer sheet). Those 10 customers produce 116 invoice rows without a segment. The gap is in the customer file, not in the invoice file. Keep it as a category called <code>unknown</code>, rather than silently dropping the rows.</li>
 </ul>
-<div id="577ae604" class="cell" data-execution_count="8">
+<div id="3f447404" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>invoices[<span class="st">"segment"</span>] <span class="op">=</span> invoices[<span class="st">"customer_segment"</span>].fillna(<span class="st">"unknown"</span>)</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>invoices[<span class="st">"segment"</span>].value_counts()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="8">
@@ -682,8 +678,8 @@ Name: count, dtype: int64</code></pre>
 </div>
 <p><code>fillna("unknown")</code> replaces missing segment labels by an explicit word. The invoices stay in the table. If we dropped them, we would hide a data-quality issue and slightly change the outstanding rate.</p>
 </section>
-<section id="matplotlib-and-seaborn-in-one-picture" class="level3" data-number="4.3.4">
-<h3 data-number="4.3.4" class="anchored" data-anchor-id="matplotlib-and-seaborn-in-one-picture"><span class="header-section-number">4.3.4</span> Matplotlib and seaborn, in one picture</h3>
+<section id="matplotlib-and-seaborn-in-one-picture" class="level3" data-number="3.4">
+<h3 data-number="3.4" class="anchored" data-anchor-id="matplotlib-and-seaborn-in-one-picture"><span class="header-section-number">3.4</span> Matplotlib and seaborn, in one picture</h3>
 <p>A matplotlib <strong>figure</strong> is the whole image. An <strong>axes</strong> is the drawing area inside it: the panel that will contain the bars or points, with the scale marks and numbers along the sides (the <em>ticks</em>). Seaborn draws onto that axes. We will almost always write:</p>
 <div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>sns.someplot(..., ax<span class="op">=</span>ax)</span>
@@ -697,10 +693,10 @@ Name: count, dtype: int64</code></pre>
 <li>The title should state the <strong>claim of the picture</strong>, not the command that produced it.</li>
 </ul>
 </section>
-<section id="first-graph-how-many-invoices-in-each-payment-status" class="level3" data-number="4.3.5">
-<h3 data-number="4.3.5" class="anchored" data-anchor-id="first-graph-how-many-invoices-in-each-payment-status"><span class="header-section-number">4.3.5</span> First graph: how many invoices in each payment status?</h3>
+<section id="first-graph-how-many-invoices-in-each-payment-status" class="level3" data-number="3.5">
+<h3 data-number="3.5" class="anchored" data-anchor-id="first-graph-how-many-invoices-in-each-payment-status"><span class="header-section-number">3.5</span> First graph: how many invoices in each payment status?</h3>
 <p>The first business question is simply: what is the current mix of statuses?</p>
-<div id="5a890de1" class="cell" data-execution_count="9">
+<div id="4694c6b2" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>sns.countplot(</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>invoices,</span>
@@ -731,12 +727,12 @@ Name: count, dtype: int64</code></pre>
 <p>Invoices paid after the due date do <strong>not</strong> appear in the overdue bar. They remain <code>paid</code>. Elena’s September invoice belongs to the unpaid bar: her due date is 15 September and the extract is dated 12 September.</p>
 </section>
 </section>
-<section id="part-2-distributions-rates-and-comparisons" class="level2" data-number="4.4">
-<h2 data-number="4.4" class="anchored" data-anchor-id="part-2-distributions-rates-and-comparisons"><span class="header-section-number">4.4</span> Part 2 — Distributions, rates and comparisons</h2>
-<section id="do-not-plot-a-number-before-asking-what-it-can-be" class="level3" data-number="4.4.1">
-<h3 data-number="4.4.1" class="anchored" data-anchor-id="do-not-plot-a-number-before-asking-what-it-can-be"><span class="header-section-number">4.4.1</span> Do not plot a number before asking what it can be</h3>
+<section id="part-2-distributions-rates-and-comparisons" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="part-2-distributions-rates-and-comparisons"><span class="header-section-number">4</span> Part 2 — Distributions, rates and comparisons</h2>
+<section id="do-not-plot-a-number-before-asking-what-it-can-be" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="do-not-plot-a-number-before-asking-what-it-can-be"><span class="header-section-number">4.1</span> Do not plot a number before asking what it can be</h3>
 <p><code>amount</code> looks numerical. A histogram is the reflex.</p>
-<div id="d9b46174" class="cell" data-execution_count="10">
+<div id="9b0dbbb3" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>sns.histplot(data<span class="op">=</span>invoices, x<span class="op">=</span><span class="st">"amount"</span>, bins<span class="op">=</span><span class="dv">20</span>, ax<span class="op">=</span>ax)</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Invoice amount (EUR)"</span>)</span>
@@ -757,7 +753,7 @@ Name: count, dtype: int64</code></pre>
 <li><code>bins=20</code> asks for twenty intervals. The exact number is less important than the shape.</li>
 </ul>
 <p><strong>Interpretation.</strong> There are no amounts between the spikes. HarborLink does not bill “around 30 euros”. It bills <strong>starter 19.90</strong>, <strong>standard 29.90</strong> and <strong>premium 49.90</strong>. A histogram was the wrong default. The honest graph is a bar of plans.</p>
-<div id="8270f79a" class="cell" data-execution_count="11">
+<div id="61de017a" class="cell" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>sns.countplot(</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>invoices,</span>
@@ -780,10 +776,10 @@ Name: count, dtype: int64</code></pre>
 </div>
 <p>Premium is the smallest group of invoices. If premium later has a <em>lower outstanding rate</em>, that rate is estimated on fewer rows. Sample size must travel with the comparison.</p>
 </section>
-<section id="counts-answer-volume-rates-answer-risk" class="level3" data-number="4.4.2">
-<h3 data-number="4.4.2" class="anchored" data-anchor-id="counts-answer-volume-rates-answer-risk"><span class="header-section-number">4.4.2</span> Counts answer volume; rates answer risk</h3>
+<section id="counts-answer-volume-rates-answer-risk" class="level3" data-number="4.2">
+<h3 data-number="4.2" class="anchored" data-anchor-id="counts-answer-volume-rates-answer-risk"><span class="header-section-number">4.2</span> Counts answer volume; rates answer risk</h3>
 <p>How many outstanding invoices come from SMB customers?</p>
-<div id="f9f98812" class="cell" data-execution_count="12">
+<div id="96a850e8" class="cell" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>outstanding <span class="op">=</span> invoices[invoices[<span class="st">"is_outstanding"</span>]]</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>outstanding[<span class="st">"segment"</span>].value_counts()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="12">
@@ -797,7 +793,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 <p>Most outstanding invoices are SMB. That does <strong>not</strong> yet mean SMB customers pay worse. SMB is also the largest group, so they contribute more of everything.</p>
 <p>The right comparison is the <strong>rate</strong>: the share of invoices that are outstanding inside each segment.</p>
-<div id="84305910" class="cell" data-execution_count="13">
+<div id="bdd91c6f" class="cell" data-execution_count="13">
 <div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>rate_by_segment <span class="op">=</span> (</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    invoices.groupby(<span class="st">"segment"</span>)[<span class="st">"is_outstanding"</span>]</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    .agg(n_invoices<span class="op">=</span><span class="st">"size"</span>, n_outstanding<span class="op">=</span><span class="st">"sum"</span>, rate<span class="op">=</span><span class="st">"mean"</span>)</span>
@@ -862,7 +858,7 @@ Name: count, dtype: int64</code></pre>
 <li><code>mean</code> is the outstanding rate.</li>
 <li><code>reindex</code> puts the rows in a readable order.</li>
 </ul>
-<div id="af84f2fb" class="cell" data-execution_count="14">
+<div id="7c8a076e" class="cell" data-execution_count="14">
 <div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>sns.barplot(</span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>invoices,</span>
@@ -893,7 +889,7 @@ Name: count, dtype: int64</code></pre>
 </ul>
 <p><strong>Interpretation.</strong> Enterprise invoices are outstanding a little less often (around 5%) than SMB or mid-market (around 6.5–7%). The unknown-segment group is small and slightly higher. The gaps are modest. A slide that said “SMB is the problem segment” would overstate what the table supports. What <em>is</em> true is that SMB generates most of the <strong>workload</strong>, because it is the largest volume.</p>
 <p>The same logic for the plan:</p>
-<div id="c46418da" class="cell" data-execution_count="15">
+<div id="5f3bf193" class="cell" data-execution_count="15">
 <div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>sns.barplot(</span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>invoices,</span>
@@ -919,10 +915,10 @@ Name: count, dtype: int64</code></pre>
 </div>
 <p><strong>Interpretation.</strong> Starter and standard look alike. Premium is lower, with a wider interval because there are fewer premium invoices. We may still treat premium as a milder risk group, but we should not invent a large commercial story from a two-point gap.</p>
 </section>
-<section id="how-fast-do-customers-pay-when-they-pay" class="level3" data-number="4.4.3">
-<h3 data-number="4.4.3" class="anchored" data-anchor-id="how-fast-do-customers-pay-when-they-pay"><span class="header-section-number">4.4.3</span> How fast do customers pay when they pay?</h3>
+<section id="how-fast-do-customers-pay-when-they-pay" class="level3" data-number="4.3">
+<h3 data-number="4.3" class="anchored" data-anchor-id="how-fast-do-customers-pay-when-they-pay"><span class="header-section-number">4.3</span> How fast do customers pay when they pay?</h3>
 <p><code>days_to_pay</code> is defined only for paid invoices. Plotting it on the full table would mix real delays with missing values.</p>
-<div id="c0ab717f" class="cell" data-execution_count="16">
+<div id="3f678ded" class="cell" data-execution_count="16">
 <div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>paid <span class="op">=</span> invoices.loc[invoices[<span class="st">"payment_status"</span>] <span class="op">==</span> <span class="st">"paid"</span>].copy()</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>paid[<span class="st">"days_to_pay"</span>].describe()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="16">
@@ -938,7 +934,7 @@ Name: days_to_pay, dtype: float64</code></pre>
 </div>
 </div>
 <p><code>describe()</code> summarises a numerical column: count, mean, quartiles, minimum, maximum. Among paid invoices, the typical delay is about 9–10 days after the invoice date. The slowest recorded payments take 24 days.</p>
-<div id="00d08ba3" class="cell" data-execution_count="17">
+<div id="bb794529" class="cell" data-execution_count="17">
 <div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>sns.histplot(data<span class="op">=</span>paid, x<span class="op">=</span><span class="st">"days_to_pay"</span>, bins<span class="op">=</span><span class="bu">range</span>(<span class="dv">0</span>, <span class="dv">27</span>), ax<span class="op">=</span>ax)</span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Days from invoice date to payment"</span>)</span>
@@ -956,7 +952,7 @@ Name: days_to_pay, dtype: float64</code></pre>
 </div>
 <p><code>bins=range(0, 27)</code> puts a bar on each integer day. That is appropriate because delays are stored as whole days.</p>
 <p><strong>Interpretation.</strong> Collection is generally fast. The right-hand tail is the group that pays after the due date even though the invoice eventually becomes <code>paid</code>. That group is not “outstanding” in the snapshot, but it is operationally late.</p>
-<div id="0d93d2b1" class="cell" data-execution_count="18">
+<div id="26df0315" class="cell" data-execution_count="18">
 <div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>paid[<span class="st">"paid_after_due"</span>].mean()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="18">
 <pre><code>np.float64(0.1714929214929215)</code></pre>
@@ -964,7 +960,7 @@ Name: days_to_pay, dtype: float64</code></pre>
 </div>
 <p>About 17% of <em>paid</em> invoices were settled after the due date. A dashboard that only shows <code>overdue</code> would miss this milder form of lateness.</p>
 <p>A boxplot compares the same delay across plans:</p>
-<div id="3db78063" class="cell" data-execution_count="19">
+<div id="d990e85b" class="cell" data-execution_count="19">
 <div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>sns.boxplot(</span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>paid,</span>
@@ -993,9 +989,9 @@ Name: days_to_pay, dtype: float64</code></pre>
 </ul>
 <p><strong>Interpretation.</strong> The three boxes sit on top of one another. If finance wanted faster cash, changing the mix of plans would not be the first lever suggested by this picture.</p>
 </section>
-<section id="country-look-at-the-sample-size-before-the-ranking" class="level3" data-number="4.4.4">
-<h3 data-number="4.4.4" class="anchored" data-anchor-id="country-look-at-the-sample-size-before-the-ranking"><span class="header-section-number">4.4.4</span> Country: look at the sample size before the ranking</h3>
-<div id="48b71e41" class="cell" data-execution_count="20">
+<section id="country-look-at-the-sample-size-before-the-ranking" class="level3" data-number="4.4">
+<h3 data-number="4.4" class="anchored" data-anchor-id="country-look-at-the-sample-size-before-the-ranking"><span class="header-section-number">4.4</span> Country: look at the sample size before the ranking</h3>
+<div id="30a070d3" class="cell" data-execution_count="20">
 <div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>rate_by_country <span class="op">=</span> (</span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>    invoices.groupby(<span class="st">"country"</span>)[<span class="st">"is_outstanding"</span>]</span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>    .agg(n_invoices<span class="op">=</span><span class="st">"size"</span>, rate<span class="op">=</span><span class="st">"mean"</span>)</span>
@@ -1066,7 +1062,7 @@ Name: days_to_pay, dtype: float64</code></pre>
 </div>
 </div>
 </div>
-<div id="71363114" class="cell" data-execution_count="21">
+<div id="90392d91" class="cell" data-execution_count="21">
 <div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>sns.barplot(</span>
 <span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>invoices,</span>
@@ -1093,12 +1089,12 @@ Name: days_to_pay, dtype: float64</code></pre>
 <p><strong>Interpretation.</strong> Belgium sits at the top of this ranking, Ireland and France at the bottom. The differences are a few percentage points, and some countries have fewer invoices (Ireland in particular). Ranking eight countries on a 5–8% outcome is fragile. It is honest to say “Belgium currently has a slightly higher outstanding share” and dishonest to say “the Belgian market is structurally non-paying”.</p>
 </section>
 </section>
-<section id="part-3-time-the-crm-and-what-we-may-tell-the-business" class="level2" data-number="4.5">
-<h2 data-number="4.5" class="anchored" data-anchor-id="part-3-time-the-crm-and-what-we-may-tell-the-business"><span class="header-section-number">4.5</span> Part 3 — Time, the CRM, and what we may tell the business</h2>
-<section id="volume-over-time-is-not-the-same-as-risk-over-time" class="level3" data-number="4.5.1">
-<h3 data-number="4.5.1" class="anchored" data-anchor-id="volume-over-time-is-not-the-same-as-risk-over-time"><span class="header-section-number">4.5.1</span> Volume over time is not the same as risk over time</h3>
+<section id="part-3-time-the-crm-and-what-we-may-tell-the-business" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="part-3-time-the-crm-and-what-we-may-tell-the-business"><span class="header-section-number">5</span> Part 3 — Time, the CRM, and what we may tell the business</h2>
+<section id="volume-over-time-is-not-the-same-as-risk-over-time" class="level3" data-number="5.1">
+<h3 data-number="5.1" class="anchored" data-anchor-id="volume-over-time-is-not-the-same-as-risk-over-time"><span class="header-section-number">5.1</span> Volume over time is not the same as risk over time</h3>
 <p>As HarborLink acquired customers, the number of invoices per month grew. A rise in the <em>number</em> of outstanding invoices can be a growing book, not a growing problem.</p>
-<div id="8da463ab" class="cell" data-execution_count="22">
+<div id="93fb5f31" class="cell" data-execution_count="22">
 <div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>monthly <span class="op">=</span> (</span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>    invoices.groupby(<span class="st">"period"</span>, as_index<span class="op">=</span><span class="va">False</span>)</span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>    .agg(</span>
@@ -1178,7 +1174,7 @@ Name: days_to_pay, dtype: float64</code></pre>
 </div>
 </div>
 </div>
-<div id="04283ff9" class="cell" data-execution_count="23">
+<div id="28a2d5a6" class="cell" data-execution_count="23">
 <div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>sns.lineplot(data<span class="op">=</span>monthly, x<span class="op">=</span><span class="st">"period"</span>, y<span class="op">=</span><span class="st">"n_invoices"</span>, marker<span class="op">=</span><span class="st">"o"</span>, ax<span class="op">=</span>ax)</span>
 <span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Billing month"</span>)</span>
@@ -1203,7 +1199,7 @@ Name: days_to_pay, dtype: float64</code></pre>
 <li><code>tight_layout()</code> reduces clipped labels.</li>
 </ul>
 <p><strong>Interpretation.</strong> Early months have very few invoices. A 25% outstanding rate in November 2024 would be one invoice. We should not start a trend story in the left-hand side of this plot.</p>
-<div id="e0da191d" class="cell" data-execution_count="24">
+<div id="4d22418d" class="cell" data-execution_count="24">
 <div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>sns.lineplot(data<span class="op">=</span>monthly, x<span class="op">=</span><span class="st">"period"</span>, y<span class="op">=</span><span class="st">"outstanding_rate"</span>, marker<span class="op">=</span><span class="st">"o"</span>, ax<span class="op">=</span>ax)</span>
 <span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Billing month"</span>)</span>
@@ -1221,7 +1217,7 @@ Name: days_to_pay, dtype: float64</code></pre>
 </div>
 </div>
 </div>
-<div id="41a034b4" class="cell" data-execution_count="25">
+<div id="1f8edf06" class="cell" data-execution_count="25">
 <div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>monthly.loc[monthly[<span class="st">"period"</span>] <span class="op">&gt;=</span> <span class="st">"2026-06"</span>, [<span class="st">"period"</span>, <span class="st">"n_invoices"</span>, <span class="st">"n_unpaid"</span>, <span class="st">"n_overdue"</span>, <span class="st">"outstanding_rate"</span>]]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="25">
 <div>
@@ -1280,10 +1276,10 @@ Name: days_to_pay, dtype: float64</code></pre>
 <p><strong>Interpretation.</strong> September 2026 looks alarming if we only read the rate (around 19%). The breakdown is different: 45 invoices are <strong>unpaid</strong> and 1 is overdue, out of 240. The extract date is 12 September; September due dates are mostly 15 September. Those 45 unpaid invoices are, for a large part, <strong>still inside the payment window</strong>. August, by contrast, has no unpaid invoices and 17 overdue: the window has closed.</p>
 <p>A graph of “outstanding rate” that does not split unpaid from overdue would push finance to treat the current month as a crisis. The honest sentence is: <em>open items in the current cycle are expected; the stock of overdue invoices from earlier months is the collection problem.</em></p>
 </section>
-<section id="crm-activity-looks-decisive-until-we-ask-how-it-is-produced" class="level3" data-number="4.5.2">
-<h3 data-number="4.5.2" class="anchored" data-anchor-id="crm-activity-looks-decisive-until-we-ask-how-it-is-produced"><span class="header-section-number">4.5.2</span> CRM activity looks decisive — until we ask how it is produced</h3>
+<section id="crm-activity-looks-decisive-until-we-ask-how-it-is-produced" class="level3" data-number="5.2">
+<h3 data-number="5.2" class="anchored" data-anchor-id="crm-activity-looks-decisive-until-we-ask-how-it-is-produced"><span class="header-section-number">5.2</span> CRM activity looks decisive — until we ask how it is produced</h3>
 <p>Outstanding invoices have many more CRM contacts than paid ones.</p>
-<div id="c66f55b7" class="cell" data-execution_count="26">
+<div id="77f07e88" class="cell" data-execution_count="26">
 <div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>invoices.groupby(<span class="st">"is_outstanding"</span>)[</span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"n_interactions"</span>, <span class="st">"n_payment_issues"</span>, <span class="st">"n_reminders"</span>, <span class="st">"n_complaints"</span>, <span class="st">"n_emails"</span>]</span>
 <span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>].mean()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -1333,7 +1329,7 @@ Name: days_to_pay, dtype: float64</code></pre>
 </div>
 </div>
 </div>
-<div id="19d688a7" class="cell" data-execution_count="27">
+<div id="cb959b25" class="cell" data-execution_count="27">
 <div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
 <span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>sns.barplot(</span>
 <span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>invoices,</span>
@@ -1355,7 +1351,7 @@ Name: days_to_pay, dtype: float64</code></pre>
 </div>
 </div>
 </div>
-<div id="1feb3a64" class="cell" data-execution_count="28">
+<div id="ab3935a0" class="cell" data-execution_count="28">
 <div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>sns.barplot(</span>
 <span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>invoices,</span>
@@ -1379,7 +1375,7 @@ Name: days_to_pay, dtype: float64</code></pre>
 </div>
 <p><strong>Interpretation.</strong> The association is extremely strong. In this table, payment-issue contacts appear almost only when the invoice is outstanding. That is what we should expect from HarborLink’s <strong>process</strong>: reminders and “please check my payment” emails are triggered by an open invoice. They are not independent evidence that “emails cause non-payment”. Among other readings of the same numbers, contacts tagged as complaints are also a weak extra signal of risk.</p>
 <p>A scatterplot of the same idea, with a little jitter so that overlapping points separate:</p>
-<div id="8047fc45" class="cell" data-execution_count="29">
+<div id="c3d65b5c" class="cell" data-execution_count="29">
 <div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
 <span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>sns.stripplot(</span>
 <span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>invoices,</span>
@@ -1409,10 +1405,10 @@ Name: days_to_pay, dtype: float64</code></pre>
 </ul>
 <p>Paid invoices sit on zero. Outstanding invoices sit on one or more. The picture confirms the table. It does not add a new mechanism.</p>
 </section>
-<section id="put-elena-back-in-the-picture" class="level3" data-number="4.5.3">
-<h3 data-number="4.5.3" class="anchored" data-anchor-id="put-elena-back-in-the-picture"><span class="header-section-number">4.5.3</span> Put Elena back in the picture</h3>
+<section id="put-elena-back-in-the-picture" class="level3" data-number="5.3">
+<h3 data-number="5.3" class="anchored" data-anchor-id="put-elena-back-in-the-picture"><span class="header-section-number">5.3</span> Put Elena back in the picture</h3>
 <p>A good EDA does not lose the original case in the averages.</p>
-<div id="41c5a864" class="cell" data-execution_count="30">
+<div id="6c12f7fc" class="cell" data-execution_count="30">
 <div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>elena <span class="op">=</span> invoices.loc[invoices[<span class="st">"customer_id"</span>] <span class="op">==</span> <span class="dv">1827</span>].sort_values(<span class="st">"invoice_date"</span>)</span>
 <span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>elena[[<span class="st">"period"</span>, <span class="st">"amount"</span>, <span class="st">"payment_status"</span>, <span class="st">"days_to_pay"</span>, <span class="st">"paid_after_due"</span>, <span class="st">"is_outstanding"</span>]]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="30">
@@ -1609,7 +1605,7 @@ Name: days_to_pay, dtype: float64</code></pre>
 </div>
 </div>
 </div>
-<div id="65526f20" class="cell" data-execution_count="31">
+<div id="c7fd8640" class="cell" data-execution_count="31">
 <div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
 <span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>sns.barplot(data<span class="op">=</span>elena, x<span class="op">=</span><span class="st">"period"</span>, y<span class="op">=</span><span class="st">"is_outstanding"</span>, ax<span class="op">=</span>ax)</span>
 <span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Billing month"</span>)</span>
@@ -1629,8 +1625,8 @@ Name: days_to_pay, dtype: float64</code></pre>
 </div>
 <p><strong>Interpretation.</strong> Elena’s history is mixed, and the status labels must be read with the definitions above. March, June and October 2025 are <code>overdue</code>: those three invoices still have no <code>payment_date</code> in the table, so they were not recorded as paid at all, even long after the due date. That is not the same as her many <code>paid</code> invoices with <code>paid_after_due = True</code>, which <em>were</em> collected, only after the due date. September 2026 is <code>unpaid</code>: the due date has not yet passed. A current-cycle reminder is still relevant for September, but the three uncollected historical invoices are already part of the overdue stock.</p>
 </section>
-<section id="a-short-briefing-for-finance" class="level3" data-number="4.5.4">
-<h3 data-number="4.5.4" class="anchored" data-anchor-id="a-short-briefing-for-finance"><span class="header-section-number">4.5.4</span> A short briefing for finance</h3>
+<section id="a-short-briefing-for-finance" class="level3" data-number="5.4">
+<h3 data-number="5.4" class="anchored" data-anchor-id="a-short-briefing-for-finance"><span class="header-section-number">5.4</span> A short briefing for finance</h3>
 <p>A responsible summary is limited.</p>
 <p>What the graphs support:</p>
 <ul>
@@ -1647,7 +1643,7 @@ Name: days_to_pay, dtype: float64</code></pre>
 <li>A claim that one country “does not pay”.</li>
 <li>A forecast, a causal model, or a machine-learning score.</li>
 </ul>
-<div id="e2ef047e" class="cell" data-execution_count="32">
+<div id="0e04d0a9" class="cell" data-execution_count="32">
 <div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>Path(<span class="st">"figures"</span>).mkdir(exist_ok<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
 <span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>sns.barplot(</span>
@@ -1674,15 +1670,15 @@ Name: days_to_pay, dtype: float64</code></pre>
 </div>
 <p><code>savefig</code> writes the figure to disk. <code>dpi=120</code> sets the resolution. <code>bbox_inches="tight"</code> crops unused margins. The last command is useful when the graph must leave the notebook and enter a slide. We excluded September so that the briefing is not dominated by invoices that are not yet due.</p>
 </section>
-<section id="a-profile-for-one-customer" class="level3" data-number="4.5.5">
-<h3 data-number="4.5.5" class="anchored" data-anchor-id="a-profile-for-one-customer"><span class="header-section-number">4.5.5</span> A profile for one customer</h3>
+<section id="a-profile-for-one-customer" class="level3" data-number="5.5">
+<h3 data-number="5.5" class="anchored" data-anchor-id="a-profile-for-one-customer"><span class="header-section-number">5.5</span> A profile for one customer</h3>
 <p>The graphs above describe <strong>the table</strong>. Finance also asks: where does <strong>this</strong> customer sit? The helper <code>plot_customer_profile</code> takes a <code>customer_name</code> or a <code>customer_id</code> and draws two blocks.</p>
 <ol type="1">
 <li><strong>Above:</strong> every invoice of that customer on a time line. A blue point is <code>paid</code>; a red point is <code>unpaid</code> or <code>overdue</code>.</li>
 <li><strong>Below:</strong> one small plot per variable that still makes sense at customer level. Invoice identifiers and dates (<code>invoice_id</code>, <code>period</code>, <code>payment_status</code>, …) are dropped. Attributes such as country or plan are kept. Amounts and delays become <strong>means</strong> for that customer; CRM counts become <strong>sums</strong>; <code>days_to_pay</code> is the mean over invoices that have a payment date. Each small plot is the distribution of that summary <strong>across all customers</strong>, with this customer marked (red point or highlighted bar) and the value written under the panel.</li>
 </ol>
 <p>Change the argument and re-run the cell.</p>
-<div id="dffb103d" class="cell" data-fig-height="11" data-fig-width="16" data-execution_count="33">
+<div id="cd063271" class="cell" data-fig-height="11" data-fig-width="16" data-execution_count="33">
 <div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> python.customer_profile <span class="im">import</span> plot_customer_profile</span>
 <span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>plot_customer_profile(<span class="st">"Elena Vargas"</span>, invoices)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -1702,7 +1698,7 @@ Name: days_to_pay, dtype: float64</code></pre>
 </div>
 </div>
 <p>The same figure with the identifier:</p>
-<div id="e52c4beb" class="cell" data-fig-height="11" data-fig-width="16" data-execution_count="34">
+<div id="58c7c299" class="cell" data-fig-height="11" data-fig-width="16" data-execution_count="34">
 <div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>plot_customer_profile(<span class="dv">1827</span>, invoices)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
 <div>
@@ -1720,8 +1716,8 @@ Name: days_to_pay, dtype: float64</code></pre>
 </div>
 </div>
 </section>
-<section id="towards-statistical-analysis" class="level3" data-number="4.5.6">
-<h3 data-number="4.5.6" class="anchored" data-anchor-id="towards-statistical-analysis"><span class="header-section-number">4.5.6</span> Towards statistical analysis</h3>
+<section id="towards-statistical-analysis" class="level3" data-number="5.6">
+<h3 data-number="5.6" class="anchored" data-anchor-id="towards-statistical-analysis"><span class="header-section-number">5.6</span> Towards statistical analysis</h3>
 <p>We now have pictures of volume, risk, speed, time and process. Some comparisons are small. Some charts mainly repeat a status that is already in the finance file.</p>
 <p>The natural next step is not another gallery of charts. It is to choose an outcome (for example, overdue after the due date), choose covariates that are known <strong>before</strong> the outcome, and estimate associations with uncertainty. Visualisation remains the way those models are checked. It is no longer the whole analysis.</p>
 <p>The path remains:</p>
@@ -2151,13 +2147,13 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../lessons/02c-exploratory-analysis.html" class="pagination-link" aria-label="Section 2.b Data loading and merging">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Section 2.b Data loading and merging</span></span>
+      <a href="../lessons/02c-exploratory-analysis.html" class="pagination-link" aria-label="Section 2.b Data loading and merging — joining the extracts">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Section 2.b Data loading and merging — joining the extracts</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../lessons/02e-churn-text-ml.html" class="pagination-link" aria-label="Section 3.b Classical machine learning models for tabular">
-        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Section 3.b Classical machine learning models for tabular</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-title">Section 3.b Classical machine learning models for tabular</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

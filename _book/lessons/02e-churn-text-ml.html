@@ -109,6 +109,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
 
+<link rel="stylesheet" href="../styles.css">
 </head>
 
 <body class="nav-sidebar floating">
@@ -120,7 +121,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lessons/02e-churn-text-ml.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Section 3.b Classical machine learning models for tabular</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lessons/02e-churn-text-ml.html"><span class="chapter-title">Section 3.b Classical machine learning models for tabular</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -147,32 +148,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/02b-data-loading.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Section 2.b Data loading and merging</span></span></a>
+  <a href="../lessons/02b-data-loading.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Section 2.b Data loading and merging — loading each source</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/02c-exploratory-analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Section 2.b Data loading and merging</span></span></a>
+  <a href="../lessons/02c-exploratory-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Section 2.b Data loading and merging — joining the extracts</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/02d-eda-visualisation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Section 2.c Exploratory analysis and data visualisation</span></span></a>
+  <a href="../lessons/02d-eda-visualisation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Section 2.c Exploratory analysis and data visualisation</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/02e-churn-text-ml.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Section 3.b Classical machine learning models for tabular</span></span></a>
+  <a href="../lessons/02e-churn-text-ml.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Section 3.b Classical machine learning models for tabular</span></a>
   </div>
 </li>
     </ul>
@@ -185,53 +181,53 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#stage-1-define-the-business-question" id="toc-stage-1-define-the-business-question" class="nav-link active" data-scroll-target="#stage-1-define-the-business-question"><span class="header-section-number">5.1</span> Stage 1 — Define the business question</a>
+  <li><a href="#stage-1-define-the-business-question" id="toc-stage-1-define-the-business-question" class="nav-link active" data-scroll-target="#stage-1-define-the-business-question"><span class="header-section-number">1</span> Stage 1 — Define the business question</a>
   <ul class="collapse">
-  <li><a href="#what-churn-means" id="toc-what-churn-means" class="nav-link" data-scroll-target="#what-churn-means"><span class="header-section-number">5.1.1</span> What churn means</a></li>
-  <li><a href="#what-information-is-available" id="toc-what-information-is-available" class="nav-link" data-scroll-target="#what-information-is-available"><span class="header-section-number">5.1.2</span> What information is available</a></li>
-  <li><a href="#the-question-we-will-answer" id="toc-the-question-we-will-answer" class="nav-link" data-scroll-target="#the-question-we-will-answer"><span class="header-section-number">5.1.3</span> The question we will answer</a></li>
-  <li><a href="#a-question-to-write-down-before-any-model" id="toc-a-question-to-write-down-before-any-model" class="nav-link" data-scroll-target="#a-question-to-write-down-before-any-model"><span class="header-section-number">5.1.4</span> A question to write down before any model</a></li>
+  <li><a href="#what-churn-means" id="toc-what-churn-means" class="nav-link" data-scroll-target="#what-churn-means"><span class="header-section-number">1.1</span> What churn means</a></li>
+  <li><a href="#what-information-is-available" id="toc-what-information-is-available" class="nav-link" data-scroll-target="#what-information-is-available"><span class="header-section-number">1.2</span> What information is available</a></li>
+  <li><a href="#the-question-we-will-answer" id="toc-the-question-we-will-answer" class="nav-link" data-scroll-target="#the-question-we-will-answer"><span class="header-section-number">1.3</span> The question we will answer</a></li>
+  <li><a href="#a-question-to-write-down-before-any-model" id="toc-a-question-to-write-down-before-any-model" class="nav-link" data-scroll-target="#a-question-to-write-down-before-any-model"><span class="header-section-number">1.4</span> A question to write down before any model</a></li>
   </ul></li>
-  <li><a href="#stage-2-prepare-the-python-environment-and-load-the-data" id="toc-stage-2-prepare-the-python-environment-and-load-the-data" class="nav-link" data-scroll-target="#stage-2-prepare-the-python-environment-and-load-the-data"><span class="header-section-number">5.2</span> Stage 2 — Prepare the Python environment and load the data</a>
+  <li><a href="#stage-2-prepare-the-python-environment-and-load-the-data" id="toc-stage-2-prepare-the-python-environment-and-load-the-data" class="nav-link" data-scroll-target="#stage-2-prepare-the-python-environment-and-load-the-data"><span class="header-section-number">2</span> Stage 2 — Prepare the Python environment and load the data</a>
   <ul class="collapse">
-  <li><a href="#what-the-environment-is" id="toc-what-the-environment-is" class="nav-link" data-scroll-target="#what-the-environment-is"><span class="header-section-number">5.2.1</span> What the environment is</a></li>
-  <li><a href="#open-a-terminal-in-the-project-folder" id="toc-open-a-terminal-in-the-project-folder" class="nav-link" data-scroll-target="#open-a-terminal-in-the-project-folder"><span class="header-section-number">5.2.2</span> Open a terminal in the project folder</a></li>
-  <li><a href="#workshop-settings" id="toc-workshop-settings" class="nav-link" data-scroll-target="#workshop-settings"><span class="header-section-number">5.2.3</span> Workshop settings</a></li>
-  <li><a href="#load-the-two-datasets" id="toc-load-the-two-datasets" class="nav-link" data-scroll-target="#load-the-two-datasets"><span class="header-section-number">5.2.4</span> Load the two datasets</a></li>
+  <li><a href="#what-the-environment-is" id="toc-what-the-environment-is" class="nav-link" data-scroll-target="#what-the-environment-is"><span class="header-section-number">2.1</span> What the environment is</a></li>
+  <li><a href="#open-a-terminal-in-the-project-folder" id="toc-open-a-terminal-in-the-project-folder" class="nav-link" data-scroll-target="#open-a-terminal-in-the-project-folder"><span class="header-section-number">2.2</span> Open a terminal in the project folder</a></li>
+  <li><a href="#workshop-settings" id="toc-workshop-settings" class="nav-link" data-scroll-target="#workshop-settings"><span class="header-section-number">2.3</span> Workshop settings</a></li>
+  <li><a href="#load-the-two-datasets" id="toc-load-the-two-datasets" class="nav-link" data-scroll-target="#load-the-two-datasets"><span class="header-section-number">2.4</span> Load the two datasets</a></li>
   </ul></li>
-  <li><a href="#stage-3-build-the-first-logistic-regression-on-the-tabular-data" id="toc-stage-3-build-the-first-logistic-regression-on-the-tabular-data" class="nav-link" data-scroll-target="#stage-3-build-the-first-logistic-regression-on-the-tabular-data"><span class="header-section-number">5.3</span> Stage 3 — Build the first logistic regression on the tabular data</a>
+  <li><a href="#stage-3-build-the-first-logistic-regression-on-the-tabular-data" id="toc-stage-3-build-the-first-logistic-regression-on-the-tabular-data" class="nav-link" data-scroll-target="#stage-3-build-the-first-logistic-regression-on-the-tabular-data"><span class="header-section-number">3</span> Stage 3 — Build the first logistic regression on the tabular data</a>
   <ul class="collapse">
-  <li><a href="#the-idea-before-the-command" id="toc-the-idea-before-the-command" class="nav-link" data-scroll-target="#the-idea-before-the-command"><span class="header-section-number">5.3.1</span> The idea, before the command</a></li>
-  <li><a href="#one-split-used-for-every-model" id="toc-one-split-used-for-every-model" class="nav-link" data-scroll-target="#one-split-used-for-every-model"><span class="header-section-number">5.3.2</span> One split, used for every model</a></li>
-  <li><a href="#fit-the-tabular-model" id="toc-fit-the-tabular-model" class="nav-link" data-scroll-target="#fit-the-tabular-model"><span class="header-section-number">5.3.3</span> Fit the tabular model</a></li>
+  <li><a href="#the-idea-before-the-command" id="toc-the-idea-before-the-command" class="nav-link" data-scroll-target="#the-idea-before-the-command"><span class="header-section-number">3.1</span> The idea, before the command</a></li>
+  <li><a href="#one-split-used-for-every-model" id="toc-one-split-used-for-every-model" class="nav-link" data-scroll-target="#one-split-used-for-every-model"><span class="header-section-number">3.2</span> One split, used for every model</a></li>
+  <li><a href="#fit-the-tabular-model" id="toc-fit-the-tabular-model" class="nav-link" data-scroll-target="#fit-the-tabular-model"><span class="header-section-number">3.3</span> Fit the tabular model</a></li>
   </ul></li>
-  <li><a href="#stage-4-understand-and-evaluate-the-first-model" id="toc-stage-4-understand-and-evaluate-the-first-model" class="nav-link" data-scroll-target="#stage-4-understand-and-evaluate-the-first-model"><span class="header-section-number">5.4</span> Stage 4 — Understand and evaluate the first model</a>
+  <li><a href="#stage-4-understand-and-evaluate-the-first-model" id="toc-stage-4-understand-and-evaluate-the-first-model" class="nav-link" data-scroll-target="#stage-4-understand-and-evaluate-the-first-model"><span class="header-section-number">4</span> Stage 4 — Understand and evaluate the first model</a>
   <ul class="collapse">
-  <li><a href="#a-rule-that-ignores-the-customer-record" id="toc-a-rule-that-ignores-the-customer-record" class="nav-link" data-scroll-target="#a-rule-that-ignores-the-customer-record"><span class="header-section-number">5.4.1</span> A rule that ignores the customer record</a></li>
-  <li><a href="#who-was-flagged" id="toc-who-was-flagged" class="nav-link" data-scroll-target="#who-was-flagged"><span class="header-section-number">5.4.2</span> Who was flagged</a></li>
-  <li><a href="#ranking-across-cutoffs" id="toc-ranking-across-cutoffs" class="nav-link" data-scroll-target="#ranking-across-cutoffs"><span class="header-section-number">5.4.3</span> Ranking, across cutoffs</a></li>
-  <li><a href="#the-scores-themselves" id="toc-the-scores-themselves" class="nav-link" data-scroll-target="#the-scores-themselves"><span class="header-section-number">5.4.4</span> The scores themselves</a></li>
+  <li><a href="#a-rule-that-ignores-the-customer-record" id="toc-a-rule-that-ignores-the-customer-record" class="nav-link" data-scroll-target="#a-rule-that-ignores-the-customer-record"><span class="header-section-number">4.1</span> A rule that ignores the customer record</a></li>
+  <li><a href="#who-was-flagged" id="toc-who-was-flagged" class="nav-link" data-scroll-target="#who-was-flagged"><span class="header-section-number">4.2</span> Who was flagged</a></li>
+  <li><a href="#ranking-across-cutoffs" id="toc-ranking-across-cutoffs" class="nav-link" data-scroll-target="#ranking-across-cutoffs"><span class="header-section-number">4.3</span> Ranking, across cutoffs</a></li>
+  <li><a href="#the-scores-themselves" id="toc-the-scores-themselves" class="nav-link" data-scroll-target="#the-scores-themselves"><span class="header-section-number">4.4</span> The scores themselves</a></li>
   </ul></li>
-  <li><a href="#stage-5-turn-communications-into-numerical-features" id="toc-stage-5-turn-communications-into-numerical-features" class="nav-link" data-scroll-target="#stage-5-turn-communications-into-numerical-features"><span class="header-section-number">5.5</span> Stage 5 — Turn communications into numerical features</a>
+  <li><a href="#stage-5-turn-communications-into-numerical-features" id="toc-stage-5-turn-communications-into-numerical-features" class="nav-link" data-scroll-target="#stage-5-turn-communications-into-numerical-features"><span class="header-section-number">5</span> Stage 5 — Turn communications into numerical features</a>
   <ul class="collapse">
-  <li><a href="#why-the-model-cannot-read-the-notes-directly" id="toc-why-the-model-cannot-read-the-notes-directly" class="nav-link" data-scroll-target="#why-the-model-cannot-read-the-notes-directly"><span class="header-section-number">5.5.1</span> Why the model cannot read the notes directly</a></li>
-  <li><a href="#a-three-line-illustration" id="toc-a-three-line-illustration" class="nav-link" data-scroll-target="#a-three-line-illustration"><span class="header-section-number">5.5.2</span> A three-line illustration</a></li>
-  <li><a href="#run-the-text-step" id="toc-run-the-text-step" class="nav-link" data-scroll-target="#run-the-text-step"><span class="header-section-number">5.5.3</span> Run the text step</a></li>
+  <li><a href="#why-the-model-cannot-read-the-notes-directly" id="toc-why-the-model-cannot-read-the-notes-directly" class="nav-link" data-scroll-target="#why-the-model-cannot-read-the-notes-directly"><span class="header-section-number">5.1</span> Why the model cannot read the notes directly</a></li>
+  <li><a href="#a-three-line-illustration" id="toc-a-three-line-illustration" class="nav-link" data-scroll-target="#a-three-line-illustration"><span class="header-section-number">5.2</span> A three-line illustration</a></li>
+  <li><a href="#run-the-text-step" id="toc-run-the-text-step" class="nav-link" data-scroll-target="#run-the-text-step"><span class="header-section-number">5.3</span> Run the text step</a></li>
   </ul></li>
-  <li><a href="#stage-6-combine-the-structured-fields-and-the-text-columns" id="toc-stage-6-combine-the-structured-fields-and-the-text-columns" class="nav-link" data-scroll-target="#stage-6-combine-the-structured-fields-and-the-text-columns"><span class="header-section-number">5.6</span> Stage 6 — Combine the structured fields and the text columns</a></li>
-  <li><a href="#stage-7-fit-and-evaluate-the-combined-model" id="toc-stage-7-fit-and-evaluate-the-combined-model" class="nav-link" data-scroll-target="#stage-7-fit-and-evaluate-the-combined-model"><span class="header-section-number">5.7</span> Stage 7 — Fit and evaluate the combined model</a>
+  <li><a href="#stage-6-combine-the-structured-fields-and-the-text-columns" id="toc-stage-6-combine-the-structured-fields-and-the-text-columns" class="nav-link" data-scroll-target="#stage-6-combine-the-structured-fields-and-the-text-columns"><span class="header-section-number">6</span> Stage 6 — Combine the structured fields and the text columns</a></li>
+  <li><a href="#stage-7-fit-and-evaluate-the-combined-model" id="toc-stage-7-fit-and-evaluate-the-combined-model" class="nav-link" data-scroll-target="#stage-7-fit-and-evaluate-the-combined-model"><span class="header-section-number">7</span> Stage 7 — Fit and evaluate the combined model</a>
   <ul class="collapse">
-  <li><a href="#the-tabular-model-and-the-combined-model-on-the-same-test-customers" id="toc-the-tabular-model-and-the-combined-model-on-the-same-test-customers" class="nav-link" data-scroll-target="#the-tabular-model-and-the-combined-model-on-the-same-test-customers"><span class="header-section-number">5.7.1</span> The tabular model and the combined model on the same test customers</a></li>
+  <li><a href="#the-tabular-model-and-the-combined-model-on-the-same-test-customers" id="toc-the-tabular-model-and-the-combined-model-on-the-same-test-customers" class="nav-link" data-scroll-target="#the-tabular-model-and-the-combined-model-on-the-same-test-customers"><span class="header-section-number">7.1</span> The tabular model and the combined model on the same test customers</a></li>
   </ul></li>
-  <li><a href="#stage-8-fit-and-evaluate-the-text-only-model" id="toc-stage-8-fit-and-evaluate-the-text-only-model" class="nav-link" data-scroll-target="#stage-8-fit-and-evaluate-the-text-only-model"><span class="header-section-number">5.8</span> Stage 8 — Fit and evaluate the text-only model</a>
+  <li><a href="#stage-8-fit-and-evaluate-the-text-only-model" id="toc-stage-8-fit-and-evaluate-the-text-only-model" class="nav-link" data-scroll-target="#stage-8-fit-and-evaluate-the-text-only-model"><span class="header-section-number">8</span> Stage 8 — Fit and evaluate the text-only model</a>
   <ul class="collapse">
-  <li><a href="#the-three-models-together" id="toc-the-three-models-together" class="nav-link" data-scroll-target="#the-three-models-together"><span class="header-section-number">5.8.1</span> The three models together</a></li>
-  <li><a href="#all-of-the-test-results-on-one-page" id="toc-all-of-the-test-results-on-one-page" class="nav-link" data-scroll-target="#all-of-the-test-results-on-one-page"><span class="header-section-number">5.8.2</span> All of the test results on one page</a></li>
-  <li><a href="#what-a-manager-should-ask-before-anyone-uses-a-score" id="toc-what-a-manager-should-ask-before-anyone-uses-a-score" class="nav-link" data-scroll-target="#what-a-manager-should-ask-before-anyone-uses-a-score"><span class="header-section-number">5.8.3</span> What a manager should ask before anyone uses a score</a></li>
+  <li><a href="#the-three-models-together" id="toc-the-three-models-together" class="nav-link" data-scroll-target="#the-three-models-together"><span class="header-section-number">8.1</span> The three models together</a></li>
+  <li><a href="#all-of-the-test-results-on-one-page" id="toc-all-of-the-test-results-on-one-page" class="nav-link" data-scroll-target="#all-of-the-test-results-on-one-page"><span class="header-section-number">8.2</span> All of the test results on one page</a></li>
+  <li><a href="#what-a-manager-should-ask-before-anyone-uses-a-score" id="toc-what-a-manager-should-ask-before-anyone-uses-a-score" class="nav-link" data-scroll-target="#what-a-manager-should-ask-before-anyone-uses-a-score"><span class="header-section-number">8.3</span> What a manager should ask before anyone uses a score</a></li>
   </ul></li>
-  <li><a href="#save-the-test-scores" id="toc-save-the-test-scores" class="nav-link" data-scroll-target="#save-the-test-scores"><span class="header-section-number">5.9</span> Save the test scores</a></li>
-  <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting"><span class="header-section-number">5.10</span> Troubleshooting</a></li>
-  <li><a href="#run-the-workshop-from-the-start" id="toc-run-the-workshop-from-the-start" class="nav-link" data-scroll-target="#run-the-workshop-from-the-start"><span class="header-section-number">5.11</span> Run the workshop from the start</a></li>
+  <li><a href="#save-the-test-scores" id="toc-save-the-test-scores" class="nav-link" data-scroll-target="#save-the-test-scores"><span class="header-section-number">9</span> Save the test scores</a></li>
+  <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting"><span class="header-section-number">10</span> Troubleshooting</a></li>
+  <li><a href="#run-the-workshop-from-the-start" id="toc-run-the-workshop-from-the-start" class="nav-link" data-scroll-target="#run-the-workshop-from-the-start"><span class="header-section-number">11</span> Run the workshop from the start</a></li>
   </ul>
 </nav>
     </div>
@@ -240,7 +236,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Section 3.b Classical machine learning models for tabular</span></h1>
+<h1 class="title"><span class="chapter-title">Section 3.b Classical machine learning models for tabular</span></h1>
 <p class="subtitle lead">A logistic regression for customer churn</p>
 </div>
 
@@ -306,16 +302,16 @@ Optional prompt for an AI assistant
 <p>Use an assistant to understand a command or a result. Check the answer against the tables in this document. An assistant can be wrong. Do not paste real customer communications into an external service unless your organization has authorized that use. The texts in this workshop are synthetic teaching texts.</p>
 </div>
 </div>
-<section id="stage-1-define-the-business-question" class="level2" data-number="5.1">
-<h2 data-number="5.1" class="anchored" data-anchor-id="stage-1-define-the-business-question"><span class="header-section-number">5.1</span> Stage 1 — Define the business question</h2>
-<section id="what-churn-means" class="level3" data-number="5.1.1">
-<h3 data-number="5.1.1" class="anchored" data-anchor-id="what-churn-means"><span class="header-section-number">5.1.1</span> What churn means</h3>
+<section id="stage-1-define-the-business-question" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="stage-1-define-the-business-question"><span class="header-section-number">1</span> Stage 1 — Define the business question</h2>
+<section id="what-churn-means" class="level3" data-number="1.1">
+<h3 data-number="1.1" class="anchored" data-anchor-id="what-churn-means"><span class="header-section-number">1.1</span> What churn means</h3>
 <p><code>Churn</code> is the target. In this dataset it is a text field with two values: <code>Yes</code> if the customer left, and <code>No</code> if the customer stayed. A <strong>binary</strong> variable has two outcomes. The business question is richer than the label. The company would like a <strong>score for each customer</strong>, somewhere between 0 and 1, that ranks customers by how similar they are to historical customers who left.</p>
 <p>A score is not yet a decision. A score of 0.80 does not, by itself, mean “call this customer” or “offer a discount.” The company still has to choose an action, a budget and a rule for how high a score must be before someone is contacted. That rule is called a <strong>cutoff</strong>.</p>
 <p>Predicting a score is different from predicting only yes or no. The score can be sorted. The company can contact the 200 customers with the highest scores, or it can contact everyone above a cutoff. Those are business choices. The model supplies the ranking.</p>
 </section>
-<section id="what-information-is-available" class="level3" data-number="5.1.2">
-<h3 data-number="5.1.2" class="anchored" data-anchor-id="what-information-is-available"><span class="header-section-number">5.1.2</span> What information is available</h3>
+<section id="what-information-is-available" class="level3" data-number="1.2">
+<h3 data-number="1.2" class="anchored" data-anchor-id="what-information-is-available"><span class="header-section-number">1.2</span> What information is available</h3>
 <p>Two files are used.</p>
 <p><strong>Dataset A, the customer table.</strong> This is the public Telco Customer Churn dataset published on Kaggle: <a href="https://www.kaggle.com/datasets/blastchar/telco-customer-churn" class="uri">https://www.kaggle.com/datasets/blastchar/telco-customer-churn</a>. One row is one customer. The prepared file in this project is <code>data/raw/telco/telco_customers.csv</code>. It contains the public fields. The identifier is <code>customerID</code>. The target is <code>Churn</code>.</p>
 <p>The structured fields fall into a few groups:</p>
@@ -361,24 +357,24 @@ Optional prompt for an AI assistant
 <p>The communications were <strong>generated for this course</strong> from the customer records. They are not an export from a live call centre. A complaint about repeated outages <em>could</em>, in a real archive, reveal dissatisfaction that no contract field records. Whether <em>these</em> texts contain that kind of information is something we will measure, not something we will assume.</p>
 <p>The same folder has no date on the messages. We will return to that limitation when we build the text features.</p>
 </section>
-<section id="the-question-we-will-answer" class="level3" data-number="5.1.3">
-<h3 data-number="5.1.3" class="anchored" data-anchor-id="the-question-we-will-answer"><span class="header-section-number">5.1.3</span> The question we will answer</h3>
+<section id="the-question-we-will-answer" class="level3" data-number="1.3">
+<h3 data-number="1.3" class="anchored" data-anchor-id="the-question-we-will-answer"><span class="header-section-number">1.3</span> The question we will answer</h3>
 <p>On customers the model has not seen, does adding the communications change the quality of the ranking? The text-only model asks a related question: how far do the communications go by themselves?</p>
 </section>
-<section id="a-question-to-write-down-before-any-model" class="level3" data-number="5.1.4">
-<h3 data-number="5.1.4" class="anchored" data-anchor-id="a-question-to-write-down-before-any-model"><span class="header-section-number">5.1.4</span> A question to write down before any model</h3>
+<section id="a-question-to-write-down-before-any-model" class="level3" data-number="1.4">
+<h3 data-number="1.4" class="anchored" data-anchor-id="a-question-to-write-down-before-any-model"><span class="header-section-number">1.4</span> A question to write down before any model</h3>
 <p>If you could contact only 10 percent of the base, whom would you contact first, and which facts would you want in front of you? Keep that sentence. <!--The last stage asks you to compare it with what the models actually used.--></p>
 </section>
 </section>
-<section id="stage-2-prepare-the-python-environment-and-load-the-data" class="level2" data-number="5.2">
-<h2 data-number="5.2" class="anchored" data-anchor-id="stage-2-prepare-the-python-environment-and-load-the-data"><span class="header-section-number">5.2</span> Stage 2 — Prepare the Python environment and load the data</h2>
-<section id="what-the-environment-is" class="level3" data-number="5.2.1">
-<h3 data-number="5.2.1" class="anchored" data-anchor-id="what-the-environment-is"><span class="header-section-number">5.2.1</span> What the environment is</h3>
+<section id="stage-2-prepare-the-python-environment-and-load-the-data" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="stage-2-prepare-the-python-environment-and-load-the-data"><span class="header-section-number">2</span> Stage 2 — Prepare the Python environment and load the data</h2>
+<section id="what-the-environment-is" class="level3" data-number="2.1">
+<h3 data-number="2.1" class="anchored" data-anchor-id="what-the-environment-is"><span class="header-section-number">2.1</span> What the environment is</h3>
 <p>The <strong>Python environment</strong> has to comply with the requirements of the workshop. We will use pandas to hold tables, scikit-learn to fit the model, and matplotlib to draw the charts. An environment keeps those versions together so the same commands can be repeated on another day.</p>
 <p>The project instructions already live in <code>README.md</code> and <code>requirements.txt</code>. Use those. Do not create a second environment file.</p>
 </section>
-<section id="open-a-terminal-in-the-project-folder" class="level3" data-number="5.2.2">
-<h3 data-number="5.2.2" class="anchored" data-anchor-id="open-a-terminal-in-the-project-folder"><span class="header-section-number">5.2.2</span> Open a terminal in the project folder</h3>
+<section id="open-a-terminal-in-the-project-folder" class="level3" data-number="2.2">
+<h3 data-number="2.2" class="anchored" data-anchor-id="open-a-terminal-in-the-project-folder"><span class="header-section-number">2.2</span> Open a terminal in the project folder</h3>
 <p>The project folder is the folder that contains <code>_quarto.yml</code>, <code>requirements.txt</code>, <code>lessons/</code> and <code>data/</code>. In Cursor or VS Code, open a terminal there. On macOS or Linux:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"/path/to/Hands-on data science with Python"</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> venv .venv</span>
@@ -395,8 +391,8 @@ Optional prompt for an AI assistant
 <div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render lessons/02e-churn-text-ml.qmd</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>The document asks for the kernel named <strong>Python (hands-on data science)</strong>.</p>
 </section>
-<section id="workshop-settings" class="level3" data-number="5.2.3">
-<h3 data-number="5.2.3" class="anchored" data-anchor-id="workshop-settings"><span class="header-section-number">5.2.3</span> Workshop settings</h3>
+<section id="workshop-settings" class="level3" data-number="2.3">
+<h3 data-number="2.3" class="anchored" data-anchor-id="workshop-settings"><span class="header-section-number">2.3</span> Workshop settings</h3>
 <p>The next cell finds the project folder, loads the workshop commands, and sets the choices that must stay fixed for a fair comparison.</p>
 <ul>
 <li><code>RANDOM_STATE</code> is a fixed starting number. It makes the split and the model repeatable.</li>
@@ -405,7 +401,7 @@ Optional prompt for an AI assistant
 <li><code>TEXT_MODE</code> controls the text step. <code>"RUN"</code> computes it. <code>"SAVE"</code> computes it and stores it. <code>"LOAD"</code> reads a stored result and continues. On the machine used to prepare this workshop the text step took a little over two seconds, so the default is <code>"RUN"</code>. Use <code>"LOAD"</code> if you have already saved a matching result and want to skip the computation. <code>"LOAD"</code> fails with an explanation if no matching file exists. It will not invent a result.</li>
 <li><code>DECISION_THRESHOLD</code> is the cutoff. Scores at or above this value are flagged as predicted churn. The comparison later in the workshop uses <code>0.5</code>.</li>
 </ul>
-<div id="8161c601" class="cell" data-execution_count="1">
+<div id="c6fde6c5" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
@@ -561,7 +557,7 @@ Optional prompt for an AI assistant
 </div>
 <p>The calculations themselves live in <code>python/workshop_churn.py</code>. You can open that file if you want to see the steps. You do not need to edit it.</p>
 <p>Confirm that the packages import:</p>
-<div id="f1ab6ce4" class="cell" data-execution_count="2">
+<div id="06b2d4b7" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sklearn</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -569,7 +565,7 @@ Optional prompt for an AI assistant
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"scikit-learn"</span>, sklearn.__version__)</span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"matplotlib"</span>, matplotlib.__version__)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>pandas 3.0.5
+<pre><code>pandas 3.1.1
 scikit-learn 1.9.1
 matplotlib 3.11.2</code></pre>
 </div>
@@ -588,10 +584,10 @@ Optional prompt
 </div>
 </div>
 </section>
-<section id="load-the-two-datasets" class="level3" data-number="5.2.4">
-<h3 data-number="5.2.4" class="anchored" data-anchor-id="load-the-two-datasets"><span class="header-section-number">5.2.4</span> Load the two datasets</h3>
+<section id="load-the-two-datasets" class="level3" data-number="2.4">
+<h3 data-number="2.4" class="anchored" data-anchor-id="load-the-two-datasets"><span class="header-section-number">2.4</span> Load the two datasets</h3>
 <p><code>load_datasets()</code> reads the two files named in the settings cell. It checks that <code>Churn</code> contains only <code>Yes</code> and <code>No</code>. If a numeric field such as total charge is blank, it replaces that blank with zero and prints how many replacements it made. Zero is a fixed rule, not an average computed from other customers.</p>
-<div id="39d62e2f" class="cell" data-execution_count="3">
+<div id="62270f82" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>customers, communications <span class="op">=</span> workshop.load_datasets(TABULAR_FILE, TEXT_FILE)</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>workshop.data_overview(customers, communications)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -668,7 +664,7 @@ Blank numeric values replaced with zero: 0</code></pre>
 </div>
 </div>
 <p>A row of the customer table is one customer. A row of the communications file is one message. The two files cannot be stacked side by side as they stand: most customers have more than one message, so a direct match would repeat the customer once per message. The model would then treat copies of the same person as if they were different people. Later we will build <strong>one row of text numbers per customer</strong>, and only then attach those numbers.</p>
-<div id="5d292891" class="cell" data-execution_count="4">
+<div id="18dba5d6" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>customers.head(<span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
 <div>
@@ -734,7 +730,7 @@ Blank numeric values replaced with zero: 0</code></pre>
 </div>
 </div>
 <p><code>head(3)</code> shows the first three customers.</p>
-<div id="b8c5bc52" class="cell" data-execution_count="5">
+<div id="e50516f3" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>communications[[</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    workshop.ID_COLUMN,</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    workshop.TEXT_ORDER_COLUMN,</span>
@@ -784,7 +780,7 @@ Blank numeric values replaced with zero: 0</code></pre>
 </div>
 </div>
 <p><code>customerID</code> is the shared identifier. <code>text_index</code> orders one customer’s messages. It is not a calendar date. <code>communication_type</code> says what kind of message it is. <code>text</code> is the message.</p>
-<div id="b293c990" class="cell" data-execution_count="6">
+<div id="415a219e" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>workshop.target_counts(customers)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="6">
 <div>
@@ -818,7 +814,7 @@ Blank numeric values replaced with zero: 0</code></pre>
 </div>
 </div>
 </div>
-<div id="d3f46f33" class="cell" data-execution_count="7">
+<div id="bb7fe64a" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>workshop.text_type_counts(communications)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="7">
 <div>
@@ -878,7 +874,7 @@ Blank numeric values replaced with zero: 0</code></pre>
 </div>
 <!--
 
-::: {#34065f37 .cell execution_count=8}
+::: {#991c3041 .cell execution_count=8}
 ``` {.python .cell-code}
 workshop.total_charge_check()
 ```
@@ -887,7 +883,7 @@ workshop.total_charge_check()
 
 The public source file has a few blank total charges. The tenure row in this table tells you who those customers are. The prepared file used in the models already stores those totals as numbers. The loading command reported how many blanks it still found there.
 -->
-<div id="08296d65" class="cell" data-execution_count="9">
+<div id="59bb4aab" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>workshop.timing_summary(communications)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="8">
 <div>
@@ -918,17 +914,17 @@ The public source file has a few blank total charges. The tenure row in this tab
 <p>If this table shows no date or time column, the file cannot tell us whether a message was written before the customer left. <code>text_index</code> only puts one customer’s messages in order. We will not claim that this kind of timing problem has been removed.</p>
 </section>
 </section>
-<section id="stage-3-build-the-first-logistic-regression-on-the-tabular-data" class="level2" data-number="5.3">
-<h2 data-number="5.3" class="anchored" data-anchor-id="stage-3-build-the-first-logistic-regression-on-the-tabular-data"><span class="header-section-number">5.3</span> Stage 3 — Build the first logistic regression on the tabular data</h2>
-<section id="the-idea-before-the-command" class="level3" data-number="5.3.1">
-<h3 data-number="5.3.1" class="anchored" data-anchor-id="the-idea-before-the-command"><span class="header-section-number">5.3.1</span> The idea, before the command</h3>
+<section id="stage-3-build-the-first-logistic-regression-on-the-tabular-data" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="stage-3-build-the-first-logistic-regression-on-the-tabular-data"><span class="header-section-number">3</span> Stage 3 — Build the first logistic regression on the tabular data</h2>
+<section id="the-idea-before-the-command" class="level3" data-number="3.1">
+<h3 data-number="3.1" class="anchored" data-anchor-id="the-idea-before-the-command"><span class="header-section-number">3.1</span> The idea, before the command</h3>
 <p>Historical customers have characteristics and a known outcome. A logistic regression looks for a weighted combination of those characteristics that separates, as well as a simple weighted sum can, the customers who left from the customers who stayed. For a new customer it turns that weighted sum into a score between 0 and 1.</p>
 <!--
 We ask the model to pay extra attention to customers who churn, because they are fewer than the customers who stay. The technical name is **balanced class weights**. The practical consequence is important: the score is a ranking signal. After we see the scores, we will compare their average with the actual churn rate before anyone reads a score of 0.70 as "a 70 percent chance."
 -->
 </section>
-<section id="one-split-used-for-every-model" class="level3" data-number="5.3.2">
-<h3 data-number="5.3.2" class="anchored" data-anchor-id="one-split-used-for-every-model"><span class="header-section-number">5.3.2</span> One split, used for every model</h3>
+<section id="one-split-used-for-every-model" class="level3" data-number="3.2">
+<h3 data-number="3.2" class="anchored" data-anchor-id="one-split-used-for-every-model"><span class="header-section-number">3.2</span> One split, used for every model</h3>
 <p><strong>Training data</strong> are the customers the model learns from. <strong>Test data</strong> are held out and used only to judge the result. If we judged the model on the customers it learned from, we would measure memory as well as prediction.</p>
 <p>The split is <strong>stratified</strong> on <code>Churn</code>: the share of churners is kept similar in both groups. <!--
 It is done once, at customer level, and then reused. Splitting messages instead of customers could put one person in both groups.
@@ -940,7 +936,7 @@ It is done once, at customer level, and then reused. Splitting messages instead 
 A contract with three levels becomes three yes/no columns. The list of levels is taken from the training customers. An unseen level in the test set would be recorded as all zeros rather than stopping the workshop.
 -->
 <p><code>TotalCharges</code> and <code>tenure</code> describe related facts about the same history. The model may use both. That does not make each one a separate cause of churn.</p>
-<div id="73de6685" class="cell" data-execution_count="10">
+<div id="ab147516" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>split <span class="op">=</span> workshop.prepare_train_test(customers)</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>workshop.split_summary(split)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -985,10 +981,10 @@ A contract with three levels becomes three yes/no columns. The list of levels is
 </div>
 </div>
 </section>
-<section id="fit-the-tabular-model" class="level3" data-number="5.3.3">
-<h3 data-number="5.3.3" class="anchored" data-anchor-id="fit-the-tabular-model"><span class="header-section-number">5.3.3</span> Fit the tabular model</h3>
+<section id="fit-the-tabular-model" class="level3" data-number="3.3">
+<h3 data-number="3.3" class="anchored" data-anchor-id="fit-the-tabular-model"><span class="header-section-number">3.3</span> Fit the tabular model</h3>
 <p><code>run_tabular_model()</code> fits the logistic regression on the training customers and scores both groups. The cutoff is the value in <code>DECISION_THRESHOLD</code>.</p>
-<div id="01b2df60" class="cell" data-execution_count="11">
+<div id="785235dc" class="cell" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>tabular <span class="op">=</span> workshop.run_tabular_model(split)</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>workshop.show_metrics(tabular)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -1051,12 +1047,12 @@ A contract with three levels becomes three yes/no columns. The list of levels is
 -->
 </section>
 </section>
-<section id="stage-4-understand-and-evaluate-the-first-model" class="level2" data-number="5.4">
-<h2 data-number="5.4" class="anchored" data-anchor-id="stage-4-understand-and-evaluate-the-first-model"><span class="header-section-number">5.4</span> Stage 4 — Understand and evaluate the first model</h2>
-<section id="a-rule-that-ignores-the-customer-record" class="level3" data-number="5.4.1">
-<h3 data-number="5.4.1" class="anchored" data-anchor-id="a-rule-that-ignores-the-customer-record"><span class="header-section-number">5.4.1</span> A rule that ignores the customer record</h3>
+<section id="stage-4-understand-and-evaluate-the-first-model" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="stage-4-understand-and-evaluate-the-first-model"><span class="header-section-number">4</span> Stage 4 — Understand and evaluate the first model</h2>
+<section id="a-rule-that-ignores-the-customer-record" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="a-rule-that-ignores-the-customer-record"><span class="header-section-number">4.1</span> A rule that ignores the customer record</h3>
 <p>Most customers stay. A rule that predicts “stay” for everyone will therefore be right quite often, while finding none of the customers who leave. That rule is the reference for accuracy.</p>
-<div id="6f123e64" class="cell" data-execution_count="12">
+<div id="a1199539" class="cell" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>always_stay <span class="op">=</span> workshop.baseline_always_negative(split)</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>workshop.show_metrics(always_stay)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="11">
@@ -1106,7 +1102,7 @@ A contract with three levels becomes three yes/no columns. The list of levels is
 </div>
 </div>
 </div>
-<div id="6c3d9019" class="cell" data-execution_count="13">
+<div id="ac821bd3" class="cell" data-execution_count="13">
 <div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>workshop.explain_accuracy(tabular, always_stay)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display cell-output-markdown" data-execution_count="12">
 <p>Test accuracy is 0.750. The always-negative rule reaches 0.735 on the same rows, so the model is only 0.015 above that rule. Test recall is 0.797: at the current cutoff the model flags that share of the positive test rows. Accuracy and recall answer different questions. Accuracy alone is a weak guide when most rows are negative.</p>
@@ -1115,10 +1111,10 @@ A contract with three levels becomes three yes/no columns. The list of levels is
 <p><strong>Accuracy</strong> is the share of test customers whose yes/no flag matches what actually happened. <strong>Recall</strong> is the share of churners the model flags. <strong>Precision</strong> is the share of flagged customers who really churned. <strong>F1</strong> is a single compromise between precision and recall. It is convenient, and it hides the trade-off, so we still read precision and recall separately.</p>
 <p>No one of these numbers describes the model.</p>
 </section>
-<section id="who-was-flagged" class="level3" data-number="5.4.2">
-<h3 data-number="5.4.2" class="anchored" data-anchor-id="who-was-flagged"><span class="header-section-number">5.4.2</span> Who was flagged</h3>
+<section id="who-was-flagged" class="level3" data-number="4.2">
+<h3 data-number="4.2" class="anchored" data-anchor-id="who-was-flagged"><span class="header-section-number">4.2</span> Who was flagged</h3>
 <p>A <strong>confusion matrix</strong> crosses the actual outcome with the flag. The plain-language counts below are the test customers. In technical shorthand, flagged churners are true positives, flagged stayers are false positives, missed churners are false negatives, and unflagged stayers are true negatives.</p>
-<div id="98bf536d" class="cell" data-execution_count="14">
+<div id="7d5cd6a5" class="cell" data-execution_count="14">
 <div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>workshop.confusion_table(tabular)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="13">
 <div>
@@ -1149,7 +1145,7 @@ A contract with three levels becomes three yes/no columns. The list of levels is
 </div>
 </div>
 </div>
-<div id="9d5c6a0e" class="cell" data-execution_count="15">
+<div id="672e83a2" class="cell" data-execution_count="15">
 <div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>workshop.plot_confusion(tabular)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="14">
 <div>
@@ -1159,7 +1155,7 @@ A contract with three levels becomes three yes/no columns. The list of levels is
 </div>
 </div>
 </div>
-<div id="55c70745" class="cell" data-execution_count="16">
+<div id="e48493b9" class="cell" data-execution_count="16">
 <div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>workshop.explain_confusion(tabular)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display cell-output-markdown" data-execution_count="15">
 <p>At a cutoff of 0.50, the model flags 372 of the 467 positive test rows and misses 95. It also flags 345 negative test rows, and leaves 949 negative rows unflagged. A flag is a score at or above the cutoff. It is an input to a decision, and it is itself a decision only after the business accepts that cutoff.</p>
@@ -1167,10 +1163,10 @@ A contract with three levels becomes three yes/no columns. The list of levels is
 </div>
 <p>If the company contacts every flagged customer, recall is the share of leavers it will find, and precision is the share of those contacts who were going to leave. The rest of the contacts are false alarms. Which of those is more expensive is a business question. The model does not answer it.</p>
 </section>
-<section id="ranking-across-cutoffs" class="level3" data-number="5.4.3">
-<h3 data-number="5.4.3" class="anchored" data-anchor-id="ranking-across-cutoffs"><span class="header-section-number">5.4.3</span> Ranking, across cutoffs</h3>
+<section id="ranking-across-cutoffs" class="level3" data-number="4.3">
+<h3 data-number="4.3" class="anchored" data-anchor-id="ranking-across-cutoffs"><span class="header-section-number">4.3</span> Ranking, across cutoffs</h3>
 <p><strong>ROC-AUC</strong> measures how often a randomly chosen churner receives a higher score than a randomly chosen stayer. A value of 0.5 means the ranking is no better than chance. A value of 1 means every churner is ranked above every stayer. The curve shows that trade-off as the cutoff moves: the horizontal axis is the share of stayers who are flagged, and the vertical axis is the share of churners who are flagged.</p>
-<div id="8b453a54" class="cell" data-execution_count="17">
+<div id="3beaec2e" class="cell" data-execution_count="17">
 <div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>workshop.plot_roc([tabular])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="16">
 <div>
@@ -1180,7 +1176,7 @@ A contract with three levels becomes three yes/no columns. The list of levels is
 </div>
 </div>
 </div>
-<div id="6753a0f4" class="cell" data-execution_count="18">
+<div id="ec04b9c3" class="cell" data-execution_count="18">
 <div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>workshop.explain_train_test(tabular)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display cell-output-markdown" data-execution_count="17">
 <p>Training ROC-AUC is 0.848. Test ROC-AUC is 0.846. The two scores are close. The test score is the one that describes rows the model had not seen.</p>
@@ -1188,9 +1184,9 @@ A contract with three levels becomes three yes/no columns. The list of levels is
 </div>
 <p>Use the test ROC-AUC when you talk about customers the model had not seen. One split is one careful experiment. A data scientist would repeat the split, or use another validation design, before a deployment decision. We do not search for settings that look best on the test customers. Doing that would spend the test set during fitting, and the comparison would no longer be honest.</p>
 </section>
-<section id="the-scores-themselves" class="level3" data-number="5.4.4">
-<h3 data-number="5.4.4" class="anchored" data-anchor-id="the-scores-themselves"><span class="header-section-number">5.4.4</span> The scores themselves</h3>
-<div id="d4574157" class="cell" data-execution_count="19">
+<section id="the-scores-themselves" class="level3" data-number="4.4">
+<h3 data-number="4.4" class="anchored" data-anchor-id="the-scores-themselves"><span class="header-section-number">4.4</span> The scores themselves</h3>
+<div id="0e9cbf09" class="cell" data-execution_count="19">
 <div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>workshop.plot_probabilities(tabular)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="18">
 <div>
@@ -1200,14 +1196,14 @@ A contract with three levels becomes three yes/no columns. The list of levels is
 </div>
 </div>
 </div>
-<div id="63853ba5" class="cell" data-execution_count="20">
+<div id="0e228700" class="cell" data-execution_count="20">
 <div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>workshop.explain_scores(tabular)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display cell-output-markdown" data-execution_count="19">
 <p>On the test rows, the average predicted score is 0.414. The positive share is 0.265. The average score sits above the positive rate. The model was told to pay extra attention to the positive class, so a score of 0.70 is a ranking signal rather than a statement that the chance of the positive class is 70 percent. The cutoff that triggers an action is a business choice.</p>
 </div>
 </div>
 <p>The dashed line is the cutoff. Moving it changes who is flagged. It does not refit the model.</p>
-<div id="388aa03e" class="cell" data-execution_count="21">
+<div id="21527791" class="cell" data-execution_count="21">
 <div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>tabular_lower_cutoff <span class="op">=</span> workshop.apply_threshold(tabular, <span class="fl">0.30</span>)</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>workshop.show_metrics(tabular_lower_cutoff)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="20">
@@ -1257,7 +1253,7 @@ A contract with three levels becomes three yes/no columns. The list of levels is
 </div>
 </div>
 </div>
-<div id="f59c7856" class="cell" data-execution_count="22">
+<div id="9520091c" class="cell" data-execution_count="22">
 <div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>workshop.explain_threshold_change(tabular, tabular_lower_cutoff)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display cell-output-markdown" data-execution_count="21">
 <p>At a cutoff of 0.50, test recall is 0.797 and test precision is 0.519. At a cutoff of 0.30, test recall is 0.927 and test precision is 0.433. A lower cutoff flags more rows: it usually finds more of the positive rows and also flags more negative rows. The rest of the workshop keeps the cutoff at 0.50 so the models are compared at the same rule.</p>
@@ -1279,10 +1275,10 @@ Optional prompt
 </div>
 </section>
 </section>
-<section id="stage-5-turn-communications-into-numerical-features" class="level2" data-number="5.5">
-<h2 data-number="5.5" class="anchored" data-anchor-id="stage-5-turn-communications-into-numerical-features"><span class="header-section-number">5.5</span> Stage 5 — Turn communications into numerical features</h2>
-<section id="why-the-model-cannot-read-the-notes-directly" class="level3" data-number="5.5.1">
-<h3 data-number="5.5.1" class="anchored" data-anchor-id="why-the-model-cannot-read-the-notes-directly"><span class="header-section-number">5.5.1</span> Why the model cannot read the notes directly</h3>
+<section id="stage-5-turn-communications-into-numerical-features" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="stage-5-turn-communications-into-numerical-features"><span class="header-section-number">5</span> Stage 5 — Turn communications into numerical features</h2>
+<section id="why-the-model-cannot-read-the-notes-directly" class="level3" data-number="5.1">
+<h3 data-number="5.1" class="anchored" data-anchor-id="why-the-model-cannot-read-the-notes-directly"><span class="header-section-number">5.1</span> Why the model cannot read the notes directly</h3>
 <p>A logistic regression adds weighted fields. It cannot add the sentence “the line has been unreliable” to a monthly charge. We first turn each customer’s messages into numbers.</p>
 <p>The existing procedure has three parts.</p>
 <ol type="1">
@@ -1314,10 +1310,10 @@ An expression that appears in only one training document is set aside as well.
 </div>
 </div>
 </section>
-<section id="a-three-line-illustration" class="level3" data-number="5.5.2">
-<h3 data-number="5.5.2" class="anchored" data-anchor-id="a-three-line-illustration"><span class="header-section-number">5.5.2</span> A three-line illustration</h3>
+<section id="a-three-line-illustration" class="level3" data-number="5.2">
+<h3 data-number="5.2" class="anchored" data-anchor-id="a-three-line-illustration"><span class="header-section-number">5.2</span> A three-line illustration</h3>
 <p>The next cell is a teaching example. The three lines are not customer records, and they are not fed into the churn models. It uses every word because the example is tiny. The real step uses the restrictions described above, and it uses 64 columns rather than two.</p>
-<div id="d4d7e44b" class="cell" data-execution_count="23">
+<div id="f82cd8b3" class="cell" data-execution_count="23">
 <div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>illustration <span class="op">=</span> workshop.illustrate_text_encoding()</span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>illustration[<span class="st">"word_scores"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -1393,7 +1389,7 @@ The workshop compresses real documents into 64 numbers. The two columns in the c
 </div>
 </div>
 </div>
-<div id="8e05d407" class="cell" data-execution_count="24">
+<div id="ae67d74f" class="cell" data-execution_count="24">
 <div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>illustration[<span class="st">"compressed"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="23">
 <div>
@@ -1431,16 +1427,16 @@ The workshop compresses real documents into 64 numbers. The two columns in the c
 </div>
 <p>The word-score table is wide enough to read in full. The compressed table is the same idea as <code>text_1</code> and <code>text_2</code> in the real pipeline: several word scores become a few numbers. The similarity printed above the table tells you which teaching lines use the more overlapping wording.</p>
 </section>
-<section id="run-the-text-step" class="level3" data-number="5.5.3">
-<h3 data-number="5.5.3" class="anchored" data-anchor-id="run-the-text-step"><span class="header-section-number">5.5.3</span> Run the text step</h3>
+<section id="run-the-text-step" class="level3" data-number="5.3">
+<h3 data-number="5.3" class="anchored" data-anchor-id="run-the-text-step"><span class="header-section-number">5.3</span> Run the text step</h3>
 <p>This cell uses <code>TEXT_MODE</code> and <code>N_TEXT_COMPONENTS</code> from the settings cell. <code>"RUN"</code> computes the columns. <code>"SAVE"</code> computes them and writes <code>data/processed/text_model_cache/</code>. <code>"LOAD"</code> reads a saved file only when the split, the text file, the number of columns and the processing rules match. A mismatch stops with an instruction. It does not substitute an older or unrelated file.</p>
 <p>To recompute and store a new file, set <code>workshop.TEXT_MODE = "SAVE"</code> in the settings cell and run again from that cell downward. To force a fresh computation without reading the saved file, set <code>workshop.TEXT_MODE = "RUN"</code>.</p>
-<div id="73a1c7f3" class="cell" data-execution_count="25">
+<div id="e77a3148" class="cell" data-execution_count="25">
 <div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>text_features <span class="op">=</span> workshop.build_text_features(split, communications)</span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>workshop.text_feature_summary(text_features)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Computed texts text features. Results were not saved.
-64 text columns for 7043 rows. Fitted on 5282 training documents. Variation retained: 0.467. Seconds: 2.4.</code></pre>
+64 text columns for 7043 rows. Fitted on 5282 training documents. Variation retained: 0.467. Seconds: 3.4.</code></pre>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="24">
 <div>
@@ -1503,7 +1499,7 @@ The workshop compresses real documents into 64 numbers. The two columns in the c
 <tr class="even">
 <td data-quarto-table-cell-role="th">9</td>
 <td>Seconds</td>
-<td>2.400</td>
+<td>3.400</td>
 </tr>
 <tr class="odd">
 <td data-quarto-table-cell-role="th">10</td>
@@ -1516,7 +1512,7 @@ The workshop compresses real documents into 64 numbers. The two columns in the c
 </div>
 </div>
 </div>
-<div id="fa1be0a8" class="cell" data-execution_count="26">
+<div id="0dded279" class="cell" data-execution_count="26">
 <div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>workshop.preview_text_features(text_features)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="25">
 <div>
@@ -1602,8 +1598,8 @@ Optional prompt
 </div>
 </section>
 </section>
-<section id="stage-6-combine-the-structured-fields-and-the-text-columns" class="level2" data-number="5.6">
-<h2 data-number="5.6" class="anchored" data-anchor-id="stage-6-combine-the-structured-fields-and-the-text-columns"><span class="header-section-number">5.6</span> Stage 6 — Combine the structured fields and the text columns</h2>
+<section id="stage-6-combine-the-structured-fields-and-the-text-columns" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="stage-6-combine-the-structured-fields-and-the-text-columns"><span class="header-section-number">6</span> Stage 6 — Combine the structured fields and the text columns</h2>
 <p>The text columns can now be treated as ordinary numeric predictors. <code>combine_with_text()</code> attaches them to the training customers and the test customers by <code>customerID</code>.</p>
 <p>The checks underneath the command are the ones that protect the comparison.</p>
 <ul>
@@ -1613,7 +1609,7 @@ Optional prompt
 <li><code>Churn</code> stays the outcome. It is not copied into the predictors.</li>
 </ul>
 <p>The combined table holds two kinds of information: the structured account fields, and a numerical summary of the free-text messages. They enter the model as one list of columns. The technical name for joining them before the model is <strong>early fusion</strong>. The idea is simply that the model sees both blocks at once.</p>
-<div id="4290f62b" class="cell" data-execution_count="27">
+<div id="695ccedd" class="cell" data-execution_count="27">
 <div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>combined_data <span class="op">=</span> workshop.combine_with_text(split, text_features)</span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>combined_data[<span class="st">"check"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -1664,10 +1660,10 @@ Optional prompt
 </div>
 </div>
 </section>
-<section id="stage-7-fit-and-evaluate-the-combined-model" class="level2" data-number="5.7">
-<h2 data-number="5.7" class="anchored" data-anchor-id="stage-7-fit-and-evaluate-the-combined-model"><span class="header-section-number">5.7</span> Stage 7 — Fit and evaluate the combined model</h2>
+<section id="stage-7-fit-and-evaluate-the-combined-model" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="stage-7-fit-and-evaluate-the-combined-model"><span class="header-section-number">7</span> Stage 7 — Fit and evaluate the combined model</h2>
 <p>The command below fits a second logistic regression. The model family, the cutoff, the training customers and the test customers are the same as in Stage 3. The new ingredient is the block of text columns. Those columns were produced by a text step fitted on the training customers only.</p>
-<div id="391a4873" class="cell" data-execution_count="28">
+<div id="f793915c" class="cell" data-execution_count="28">
 <div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>combined <span class="op">=</span> workshop.run_combined_model(combined_data)</span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>workshop.show_metrics(combined)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -1720,13 +1716,13 @@ Optional prompt
 </div>
 </div>
 </div>
-<div id="f6a205a2" class="cell" data-execution_count="29">
+<div id="7da97d2d" class="cell" data-execution_count="29">
 <div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>workshop.explain_train_test(combined)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display cell-output-markdown" data-execution_count="28">
 <p>Training ROC-AUC is 0.907. Test ROC-AUC is 0.908. The two scores are close. The test score is the one that describes rows the model had not seen.</p>
 </div>
 </div>
-<div id="cebd4366" class="cell" data-execution_count="30">
+<div id="f5130c51" class="cell" data-execution_count="30">
 <div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>workshop.plot_probabilities(combined)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="29">
 <div>
@@ -1736,16 +1732,16 @@ Optional prompt
 </div>
 </div>
 </div>
-<div id="fa9f7fbb" class="cell" data-execution_count="31">
+<div id="75f33d36" class="cell" data-execution_count="31">
 <div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>workshop.explain_score_shape(combined)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display cell-output-markdown" data-execution_count="30">
 <p>On the test rows, 5% of the scores are below 0.01 or above 0.99. Many rows sit between those extremes, so the cutoff changes who would be flagged.</p>
 </div>
 </div>
 <p>Compare this histogram with the tabular one. Scores that sit between the two ends mean the cutoff still changes who would be contacted. A pile of scores at 0 and at 1 would mean the model is very sure about most customers.</p>
-<section id="the-tabular-model-and-the-combined-model-on-the-same-test-customers" class="level3" data-number="5.7.1">
-<h3 data-number="5.7.1" class="anchored" data-anchor-id="the-tabular-model-and-the-combined-model-on-the-same-test-customers"><span class="header-section-number">5.7.1</span> The tabular model and the combined model on the same test customers</h3>
-<div id="abf51b1c" class="cell" data-execution_count="32">
+<section id="the-tabular-model-and-the-combined-model-on-the-same-test-customers" class="level3" data-number="7.1">
+<h3 data-number="7.1" class="anchored" data-anchor-id="the-tabular-model-and-the-combined-model-on-the-same-test-customers"><span class="header-section-number">7.1</span> The tabular model and the combined model on the same test customers</h3>
+<div id="b0b09930" class="cell" data-execution_count="32">
 <div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>workshop.compare_models([tabular, combined])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="31">
 <div>
@@ -1798,7 +1794,7 @@ Optional prompt
 </div>
 </div>
 </div>
-<div id="65ffd35f" class="cell" data-execution_count="33">
+<div id="2b6153fe" class="cell" data-execution_count="33">
 <div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>workshop.plot_roc([tabular, combined])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="32">
 <div>
@@ -1810,7 +1806,7 @@ Optional prompt
 </div>
 <p>Read the test ROC-AUC column as the ranking comparison. Read recall and precision as the comparison at the shared cutoff of 0.5. A gain in ranking is one fact. A gain large enough to pay for collecting and processing communications is a second fact. A reason for the business to change a retention process is a third fact. The table can support the first. It does not settle the second or the third.</p>
 <p>We still have to fit the text-only model before drawing the full comparison. The checks below confirm that these two models used the same test customers and that the text step did not learn from them.</p>
-<div id="145144e5" class="cell" data-execution_count="34">
+<div id="cc68ab55" class="cell" data-execution_count="34">
 <div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>workshop.evaluation_checks(split, [tabular, combined], text_features)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="33">
 <div>
@@ -1876,10 +1872,10 @@ Optional prompt
 </div>
 </section>
 </section>
-<section id="stage-8-fit-and-evaluate-the-text-only-model" class="level2" data-number="5.8">
-<h2 data-number="5.8" class="anchored" data-anchor-id="stage-8-fit-and-evaluate-the-text-only-model"><span class="header-section-number">5.8</span> Stage 8 — Fit and evaluate the text-only model</h2>
+<section id="stage-8-fit-and-evaluate-the-text-only-model" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="stage-8-fit-and-evaluate-the-text-only-model"><span class="header-section-number">8</span> Stage 8 — Fit and evaluate the text-only model</h2>
 <p>The third model uses the text columns and no structured fields. Same training customers, same test customers, same cutoff, same kind of logistic regression.</p>
-<div id="105e7040" class="cell" data-execution_count="35">
+<div id="c2286591" class="cell" data-execution_count="35">
 <div class="sourceCode cell-code" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>text_only <span class="op">=</span> workshop.run_text_only_model(combined_data)</span>
 <span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>workshop.show_metrics(text_only)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -1932,9 +1928,9 @@ Optional prompt
 </div>
 </div>
 </div>
-<section id="the-three-models-together" class="level3" data-number="5.8.1">
-<h3 data-number="5.8.1" class="anchored" data-anchor-id="the-three-models-together"><span class="header-section-number">5.8.1</span> The three models together</h3>
-<div id="8d2186ca" class="cell" data-execution_count="36">
+<section id="the-three-models-together" class="level3" data-number="8.1">
+<h3 data-number="8.1" class="anchored" data-anchor-id="the-three-models-together"><span class="header-section-number">8.1</span> The three models together</h3>
+<div id="5f4ec93f" class="cell" data-execution_count="36">
 <div class="sourceCode cell-code" id="cb49"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>workshop.compare_models([tabular, combined, text_only])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="35">
 <div>
@@ -1999,7 +1995,7 @@ Optional prompt
 </div>
 </div>
 </div>
-<div id="bd3a7004" class="cell" data-execution_count="37">
+<div id="915c4dca" class="cell" data-execution_count="37">
 <div class="sourceCode cell-code" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>workshop.plot_metric_bars([tabular, combined, text_only])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="36">
 <div>
@@ -2009,7 +2005,7 @@ Optional prompt
 </div>
 </div>
 </div>
-<div id="e0f598af" class="cell" data-execution_count="38">
+<div id="52547d53" class="cell" data-execution_count="38">
 <div class="sourceCode cell-code" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>workshop.plot_roc([tabular, combined, text_only])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="37">
 <div>
@@ -2019,7 +2015,7 @@ Optional prompt
 </div>
 </div>
 </div>
-<div id="0cf0cf9a" class="cell" data-execution_count="39">
+<div id="89e7e4ee" class="cell" data-execution_count="39">
 <div class="sourceCode cell-code" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>workshop.evaluation_checks(split, [tabular, combined, text_only], text_features)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="38">
 <div>
@@ -2101,7 +2097,7 @@ Optional prompt
 </div>
 </div>
 </div>
-<div id="67d7a386" class="cell" data-execution_count="40">
+<div id="7db8725a" class="cell" data-execution_count="40">
 <div class="sourceCode cell-code" id="cb53"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>workshop.explain_model_comparison([tabular, combined, text_only])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display cell-output-markdown" data-execution_count="39">
 <p>On the same test rows, ROC-AUC is 0.846 for the tabular model, 0.908 for the tabular model plus text, and 0.829 for the text-only model. The combined model differs from the tabular model by +0.062 ROC-AUC.</p>
@@ -2136,9 +2132,9 @@ On **this** file, use the table and the sentence above, not a prior belief about
 The comparison is not a causal finding. A higher score does not show that a contract, a price or a complaint made the customer leave. It shows how well a score, built from the fields we allowed, ranks historical churners above historical stayers on this test set.
 -->
 </section>
-<section id="all-of-the-test-results-on-one-page" class="level3" data-number="5.8.2">
-<h3 data-number="5.8.2" class="anchored" data-anchor-id="all-of-the-test-results-on-one-page"><span class="header-section-number">5.8.2</span> All of the test results on one page</h3>
-<div id="638e5015" class="cell" data-execution_count="41">
+<section id="all-of-the-test-results-on-one-page" class="level3" data-number="8.2">
+<h3 data-number="8.2" class="anchored" data-anchor-id="all-of-the-test-results-on-one-page"><span class="header-section-number">8.2</span> All of the test results on one page</h3>
+<div id="7791cc61" class="cell" data-execution_count="41">
 <div class="sourceCode cell-code" id="cb54"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>workshop.compare_models([always_stay, tabular, combined, text_only])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="40">
 <div>
@@ -2216,8 +2212,8 @@ The comparison is not a causal finding. A higher score does not show that a cont
 </div>
 </div>
 </section>
-<section id="what-a-manager-should-ask-before-anyone-uses-a-score" class="level3" data-number="5.8.3">
-<h3 data-number="5.8.3" class="anchored" data-anchor-id="what-a-manager-should-ask-before-anyone-uses-a-score"><span class="header-section-number">5.8.3</span> What a manager should ask before anyone uses a score</h3>
+<section id="what-a-manager-should-ask-before-anyone-uses-a-score" class="level3" data-number="8.3">
+<h3 data-number="8.3" class="anchored" data-anchor-id="what-a-manager-should-ask-before-anyone-uses-a-score"><span class="header-section-number">8.3</span> What a manager should ask before anyone uses a score</h3>
 <p>Return to the sentence you wrote in Stage 1. Then ask at least these questions.</p>
 <ol type="1">
 <li>Does the model improve performance on customers it did not see during fitting? The test rows are the evidence in this workshop. One split still leaves uncertainty.</li>
@@ -2245,8 +2241,8 @@ Optional prompt
 </div>
 </section>
 </section>
-<section id="save-the-test-scores" class="level2" data-number="5.9">
-<h2 data-number="5.9" class="anchored" data-anchor-id="save-the-test-scores"><span class="header-section-number">5.9</span> Save the test scores</h2>
+<section id="save-the-test-scores" class="level2" data-number="9">
+<h2 data-number="9" class="anchored" data-anchor-id="save-the-test-scores"><span class="header-section-number">9</span> Save the test scores</h2>
 <p>This book stops at the model. The cell below keeps each test customer’s score on disk. A later decision about whom to contact can read that file. It does not need the fitted model.</p>
 <p>The cell below writes the combined model’s test scores. Those customers were not used to fit the model. The same function accepts <code>tabular</code> or <code>text_only</code> if you want that model’s scores instead.</p>
 <p><code>SCORE_FILE</code> is the path of the file this cell writes, folder and file name together. The example is <code>data/processed/telco/test_probabilities_with_text.csv</code>. For another dataset, set <code>SCORE_FILE</code> to another path, for example <code>data/processed/mydata/scores.csv</code>.</p>
@@ -2256,7 +2252,7 @@ Optional prompt
 <li><code>p0</code> is the test score.</li>
 <li><code>observed_outcome</code> is 1 when the target equals the positive label, and 0 otherwise.</li>
 </ul>
-<div id="a122dc64" class="cell" data-execution_count="42">
+<div id="d338927a" class="cell" data-execution_count="42">
 <div class="sourceCode cell-code" id="cb55"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>SCORE_FILE <span class="op">=</span> <span class="st">"data/processed/telco/test_probabilities_with_text.csv"</span></span>
 <span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>workshop.save_scores(combined, SCORE_FILE)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -2350,8 +2346,8 @@ Optional prompt
 </div>
 </div>
 </section>
-<section id="troubleshooting" class="level2" data-number="5.10">
-<h2 data-number="5.10" class="anchored" data-anchor-id="troubleshooting"><span class="header-section-number">5.10</span> Troubleshooting</h2>
+<section id="troubleshooting" class="level2" data-number="10">
+<h2 data-number="10" class="anchored" data-anchor-id="troubleshooting"><span class="header-section-number">10</span> Troubleshooting</h2>
 <p>Run the cells from the top if you change a setting. Later cells remember the earlier results until you rerun them.</p>
 <p><strong>The command cannot find the data, or it mentions <code>_quarto.yml</code>.</strong> The terminal or the notebook is not in the project folder. That folder contains <code>_quarto.yml</code>, <code>lessons/</code> and <code>data/</code>. Start the terminal there, or rerun the settings cell, which moves up one folder when it cannot see the customer file.</p>
 <p><strong><code>ModuleNotFoundError</code> for pandas, sklearn or matplotlib.</strong> The environment is missing a package or is not the one this document uses. Activate <code>.venv</code>, run <code>pip install -r requirements.txt</code>, and select the kernel <strong>Python (hands-on data science)</strong>. If that kernel is missing, rerun the <code>ipykernel install</code> command in Stage 2.</p>
@@ -2376,8 +2372,8 @@ Optional prompt
 </div>
 </div>
 </section>
-<section id="run-the-workshop-from-the-start" class="level2" data-number="5.11">
-<h2 data-number="5.11" class="anchored" data-anchor-id="run-the-workshop-from-the-start"><span class="header-section-number">5.11</span> Run the workshop from the start</h2>
+<section id="run-the-workshop-from-the-start" class="level2" data-number="11">
+<h2 data-number="11" class="anchored" data-anchor-id="run-the-workshop-from-the-start"><span class="header-section-number">11</span> Run the workshop from the start</h2>
 <ol type="1">
 <li>Open a terminal in the project folder and activate <code>.venv</code>.</li>
 <li>Open <code>lessons/02e-churn-text-ml.qmd</code> and select the kernel <strong>Python (hands-on data science)</strong>.</li>
@@ -2815,7 +2811,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../lessons/02d-eda-visualisation.html" class="pagination-link" aria-label="Section 2.c Exploratory analysis and data visualisation">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Section 2.c Exploratory analysis and data visualisation</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Section 2.c Exploratory analysis and data visualisation</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

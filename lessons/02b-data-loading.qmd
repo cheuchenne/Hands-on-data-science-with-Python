@@ -1,7 +1,8 @@
 ---
-title: "Section 2.b Data loading and merging"
+title: "Section 2.b Data loading and merging — loading each source"
 subtitle: "Loading each source"
 jupyter: hands-on-data-science
+number-sections: true
 ---
 
 ```{python}

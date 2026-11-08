@@ -2,6 +2,7 @@
 title: "Section 3.b Classical machine learning models for tabular"
 subtitle: "A logistic regression for customer churn"
 jupyter: hands-on-data-science
+number-sections: true
 fig-width: 7
 fig-height: 4.4
 ---

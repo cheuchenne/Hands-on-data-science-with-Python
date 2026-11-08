@@ -1,16 +1,16 @@
 # Hands-on data science with Python
 
-Five chapters, from business files to a first logistic regression.
+From business files to a first logistic regression.
 
-| Chapter | Name | Lesson |
+| Name | Lesson | Reading page |
 | --- | --- | --- |
-| 1 | Introduction | `index.qmd` |
-| 2 | Section 2.b Data loading and merging | `lessons/02b-data-loading.qmd` |
-| 3 | Section 2.b Data loading and merging | `lessons/02c-exploratory-analysis.qmd` |
-| 4 | Section 2.c Exploratory analysis and data visualisation | `lessons/02d-eda-visualisation.qmd` |
-| 5 | Section 3.b Classical machine learning models for tabular | `lessons/02e-churn-text-ml.qmd` |
+| Introduction | `index.qmd` | `_book/index.html` |
+| Section 2.b Data loading and merging — loading each source | `lessons/02b-data-loading.qmd` | `_book/lessons/02b-data-loading.html` |
+| Section 2.b Data loading and merging — joining the extracts | `lessons/02c-exploratory-analysis.qmd` | `_book/lessons/02c-exploratory-analysis.html` |
+| Section 2.c Exploratory analysis and data visualisation | `lessons/02d-eda-visualisation.qmd` | `_book/lessons/02d-eda-visualisation.html` |
+| Section 3.b Classical machine learning models for tabular | `lessons/02e-churn-text-ml.qmd` | `_book/lessons/02e-churn-text-ml.html` |
 
-The rendered pages belong in `_book/`. Open `_book/index.html`.
+Open `_book/index.html`. The other reading pages use the same sidebar, the same type, and the same theme.
 
 ## Install
 
@@ -28,6 +28,17 @@ On Windows, activate with `.venv\Scripts\activate`.
 
 ## What is included
 
-Chapters 2 and 3 use the synthetic HarborLink files in `data/raw/` and `data/raw/analysis/`. Chapter 4 reads `data/processed/harborlink_invoices.csv`. Chapter 5 reads `data/raw/telco/telco_customers.csv` and `data/raw/telco/customer_communications.csv`.
+Section 2.b uses the synthetic HarborLink files in `data/raw/` and `data/raw/analysis/`. Section 2.c reads `data/processed/harborlink_invoices.csv`. Section 3.b reads `data/raw/telco/telco_customers.csv` and `data/raw/telco/customer_communications.csv`.
 
 `python/build_analysis_frame.py` rebuilds the invoice table. `python/generate_analysis_data.py` rebuilds the larger HarborLink extracts. The lesson cells do not need those two commands on the first pass, because the extracts are already in the folder.
+
+## Files kept for GitHub
+
+`.gitignore` is in the project folder. It is a hidden file: its name starts with a dot. It leaves out the virtual environment, caches, and secrets, and it keeps the HTML pages in `_book/`.
+
+The folder is a git repository. From this folder, after you create an empty repository on GitHub:
+
+```bash
+git remote add origin https://github.com/YOUR_ACCOUNT/YOUR_REPOSITORY.git
+git push -u origin master
+```

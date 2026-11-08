@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>3&nbsp; Section 2.b Data loading and merging – Hands-on data science with Python</title>
+<title>3&nbsp; Section 2.b Data loading and merging — joining the extracts – Hands-on data science with Python</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -110,6 +110,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
 
+<link rel="stylesheet" href="../styles.css">
 </head>
 
 <body class="nav-sidebar floating">
@@ -121,7 +122,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lessons/02c-exploratory-analysis.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Section 2.b Data loading and merging</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lessons/02c-exploratory-analysis.html"><span class="chapter-title">Section 2.b Data loading and merging — joining the extracts</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -148,32 +149,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/02b-data-loading.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Section 2.b Data loading and merging</span></span></a>
+  <a href="../lessons/02b-data-loading.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Section 2.b Data loading and merging — loading each source</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/02c-exploratory-analysis.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Section 2.b Data loading and merging</span></span></a>
+  <a href="../lessons/02c-exploratory-analysis.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Section 2.b Data loading and merging — joining the extracts</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/02d-eda-visualisation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Section 2.c Exploratory analysis and data visualisation</span></span></a>
+  <a href="../lessons/02d-eda-visualisation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Section 2.c Exploratory analysis and data visualisation</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/02e-churn-text-ml.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Section 3.b Classical machine learning models for tabular</span></span></a>
+  <a href="../lessons/02e-churn-text-ml.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Section 3.b Classical machine learning models for tabular</span></a>
   </div>
 </li>
     </ul>
@@ -186,28 +182,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link active" data-scroll-target="#learning-objectives"><span class="header-section-number">3.1</span> Learning objectives</a></li>
-  <li><a href="#why-this-step-comes-first" id="toc-why-this-step-comes-first" class="nav-link" data-scroll-target="#why-this-step-comes-first"><span class="header-section-number">3.2</span> Why this step comes first</a></li>
-  <li><a href="#the-analytical-unit-is-the-invoice" id="toc-the-analytical-unit-is-the-invoice" class="nav-link" data-scroll-target="#the-analytical-unit-is-the-invoice"><span class="header-section-number">3.3</span> The analytical unit is the invoice</a></li>
-  <li><a href="#what-a-merge-actually-does" id="toc-what-a-merge-actually-does" class="nav-link" data-scroll-target="#what-a-merge-actually-does"><span class="header-section-number">3.4</span> What a merge actually does</a></li>
-  <li><a href="#load-each-source" id="toc-load-each-source" class="nav-link" data-scroll-target="#load-each-source"><span class="header-section-number">3.5</span> Load each source</a></li>
-  <li><a href="#step-0-start-from-the-invoice-row" id="toc-step-0-start-from-the-invoice-row" class="nav-link" data-scroll-target="#step-0-start-from-the-invoice-row"><span class="header-section-number">3.6</span> Step 0 — Start from the invoice row</a></li>
-  <li><a href="#step-1-attach-the-customer-to-each-invoice" id="toc-step-1-attach-the-customer-to-each-invoice" class="nav-link" data-scroll-target="#step-1-attach-the-customer-to-each-invoice"><span class="header-section-number">3.7</span> Step 1 — Attach the customer to each invoice</a></li>
-  <li><a href="#step-2-attach-the-subscription-to-each-invoice" id="toc-step-2-attach-the-subscription-to-each-invoice" class="nav-link" data-scroll-target="#step-2-attach-the-subscription-to-each-invoice"><span class="header-section-number">3.8</span> Step 2 — Attach the subscription to each invoice</a></li>
-  <li><a href="#step-3-attach-the-payment-to-each-invoice" id="toc-step-3-attach-the-payment-to-each-invoice" class="nav-link" data-scroll-target="#step-3-attach-the-payment-to-each-invoice"><span class="header-section-number">3.9</span> Step 3 — Attach the payment to each invoice</a></li>
-  <li><a href="#step-4-attach-crm-activity-after-collapsing-several-contacts-to-one-row" id="toc-step-4-attach-crm-activity-after-collapsing-several-contacts-to-one-row" class="nav-link" data-scroll-target="#step-4-attach-crm-activity-after-collapsing-several-contacts-to-one-row"><span class="header-section-number">3.10</span> Step 4 — Attach CRM activity, after collapsing several contacts to one row</a></li>
-  <li><a href="#step-5-attach-the-september-api-status" id="toc-step-5-attach-the-september-api-status" class="nav-link" data-scroll-target="#step-5-attach-the-september-api-status"><span class="header-section-number">3.11</span> Step 5 — Attach the September API status</a></li>
-  <li><a href="#the-five-attachments-in-one-view" id="toc-the-five-attachments-in-one-view" class="nav-link" data-scroll-target="#the-five-attachments-in-one-view"><span class="header-section-number">3.12</span> The five attachments, in one view</a></li>
-  <li><a href="#a-few-analysis-columns" id="toc-a-few-analysis-columns" class="nav-link" data-scroll-target="#a-few-analysis-columns"><span class="header-section-number">3.13</span> A few analysis columns</a></li>
-  <li><a href="#check-that-the-joins-are-trustworthy" id="toc-check-that-the-joins-are-trustworthy" class="nav-link" data-scroll-target="#check-that-the-joins-are-trustworthy"><span class="header-section-number">3.14</span> Check that the joins are trustworthy</a></li>
-  <li><a href="#save-the-analysis-table" id="toc-save-the-analysis-table" class="nav-link" data-scroll-target="#save-the-analysis-table"><span class="header-section-number">3.15</span> Save the analysis table</a></li>
-  <li><a href="#document-the-variables" id="toc-document-the-variables" class="nav-link" data-scroll-target="#document-the-variables"><span class="header-section-number">3.16</span> Document the variables</a>
+  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link active" data-scroll-target="#learning-objectives"><span class="header-section-number">1</span> Learning objectives</a></li>
+  <li><a href="#why-this-step-comes-first" id="toc-why-this-step-comes-first" class="nav-link" data-scroll-target="#why-this-step-comes-first"><span class="header-section-number">2</span> Why this step comes first</a></li>
+  <li><a href="#the-analytical-unit-is-the-invoice" id="toc-the-analytical-unit-is-the-invoice" class="nav-link" data-scroll-target="#the-analytical-unit-is-the-invoice"><span class="header-section-number">3</span> The analytical unit is the invoice</a></li>
+  <li><a href="#what-a-merge-actually-does" id="toc-what-a-merge-actually-does" class="nav-link" data-scroll-target="#what-a-merge-actually-does"><span class="header-section-number">4</span> What a merge actually does</a></li>
+  <li><a href="#load-each-source" id="toc-load-each-source" class="nav-link" data-scroll-target="#load-each-source"><span class="header-section-number">5</span> Load each source</a></li>
+  <li><a href="#step-0-start-from-the-invoice-row" id="toc-step-0-start-from-the-invoice-row" class="nav-link" data-scroll-target="#step-0-start-from-the-invoice-row"><span class="header-section-number">6</span> Step 0 — Start from the invoice row</a></li>
+  <li><a href="#step-1-attach-the-customer-to-each-invoice" id="toc-step-1-attach-the-customer-to-each-invoice" class="nav-link" data-scroll-target="#step-1-attach-the-customer-to-each-invoice"><span class="header-section-number">7</span> Step 1 — Attach the customer to each invoice</a></li>
+  <li><a href="#step-2-attach-the-subscription-to-each-invoice" id="toc-step-2-attach-the-subscription-to-each-invoice" class="nav-link" data-scroll-target="#step-2-attach-the-subscription-to-each-invoice"><span class="header-section-number">8</span> Step 2 — Attach the subscription to each invoice</a></li>
+  <li><a href="#step-3-attach-the-payment-to-each-invoice" id="toc-step-3-attach-the-payment-to-each-invoice" class="nav-link" data-scroll-target="#step-3-attach-the-payment-to-each-invoice"><span class="header-section-number">9</span> Step 3 — Attach the payment to each invoice</a></li>
+  <li><a href="#step-4-attach-crm-activity-after-collapsing-several-contacts-to-one-row" id="toc-step-4-attach-crm-activity-after-collapsing-several-contacts-to-one-row" class="nav-link" data-scroll-target="#step-4-attach-crm-activity-after-collapsing-several-contacts-to-one-row"><span class="header-section-number">10</span> Step 4 — Attach CRM activity, after collapsing several contacts to one row</a></li>
+  <li><a href="#step-5-attach-the-september-api-status" id="toc-step-5-attach-the-september-api-status" class="nav-link" data-scroll-target="#step-5-attach-the-september-api-status"><span class="header-section-number">11</span> Step 5 — Attach the September API status</a></li>
+  <li><a href="#the-five-attachments-in-one-view" id="toc-the-five-attachments-in-one-view" class="nav-link" data-scroll-target="#the-five-attachments-in-one-view"><span class="header-section-number">12</span> The five attachments, in one view</a></li>
+  <li><a href="#a-few-analysis-columns" id="toc-a-few-analysis-columns" class="nav-link" data-scroll-target="#a-few-analysis-columns"><span class="header-section-number">13</span> A few analysis columns</a></li>
+  <li><a href="#check-that-the-joins-are-trustworthy" id="toc-check-that-the-joins-are-trustworthy" class="nav-link" data-scroll-target="#check-that-the-joins-are-trustworthy"><span class="header-section-number">14</span> Check that the joins are trustworthy</a></li>
+  <li><a href="#save-the-analysis-table" id="toc-save-the-analysis-table" class="nav-link" data-scroll-target="#save-the-analysis-table"><span class="header-section-number">15</span> Save the analysis table</a></li>
+  <li><a href="#document-the-variables" id="toc-document-the-variables" class="nav-link" data-scroll-target="#document-the-variables"><span class="header-section-number">16</span> Document the variables</a>
   <ul class="collapse">
-  <li><a href="#where-the-sentences-live" id="toc-where-the-sentences-live" class="nav-link" data-scroll-target="#where-the-sentences-live"><span class="header-section-number">3.16.1</span> Where the sentences live</a></li>
-  <li><a href="#transport-the-same-steps-as-the-merges" id="toc-transport-the-same-steps-as-the-merges" class="nav-link" data-scroll-target="#transport-the-same-steps-as-the-merges"><span class="header-section-number">3.16.2</span> Transport: the same steps as the merges</a></li>
-  <li><a href="#one-general-function-two-files-in-two-excel-files-out" id="toc-one-general-function-two-files-in-two-excel-files-out" class="nav-link" data-scroll-target="#one-general-function-two-files-in-two-excel-files-out"><span class="header-section-number">3.16.3</span> One general function: two files in, two Excel files out</a></li>
+  <li><a href="#where-the-sentences-live" id="toc-where-the-sentences-live" class="nav-link" data-scroll-target="#where-the-sentences-live"><span class="header-section-number">16.1</span> Where the sentences live</a></li>
+  <li><a href="#transport-the-same-steps-as-the-merges" id="toc-transport-the-same-steps-as-the-merges" class="nav-link" data-scroll-target="#transport-the-same-steps-as-the-merges"><span class="header-section-number">16.2</span> Transport: the same steps as the merges</a></li>
+  <li><a href="#one-general-function-two-files-in-two-excel-files-out" id="toc-one-general-function-two-files-in-two-excel-files-out" class="nav-link" data-scroll-target="#one-general-function-two-files-in-two-excel-files-out"><span class="header-section-number">16.3</span> One general function: two files in, two Excel files out</a></li>
   </ul></li>
-  <li><a href="#towards-visualisation" id="toc-towards-visualisation" class="nav-link" data-scroll-target="#towards-visualisation"><span class="header-section-number">3.17</span> Towards visualisation</a></li>
+  <li><a href="#towards-visualisation" id="toc-towards-visualisation" class="nav-link" data-scroll-target="#towards-visualisation"><span class="header-section-number">17</span> Towards visualisation</a></li>
   </ul>
 </nav>
     </div>
@@ -216,7 +212,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Section 2.b Data loading and merging</span></h1>
+<h1 class="title"><span class="chapter-title">Section 2.b Data loading and merging — joining the extracts</span></h1>
 <p class="subtitle lead">Joining the extracts into one table</p>
 </div>
 
@@ -234,7 +230,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div id="a237a57c" class="cell" data-execution_count="1">
+<div id="f5e34f65" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -246,8 +242,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>Working directory: /Users/heuchennecedric/Documents/Hands-on data science with Python</code></pre>
 </div>
 </div>
-<section id="learning-objectives" class="level2" data-number="3.1">
-<h2 data-number="3.1" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">3.1</span> Learning objectives</h2>
+<section id="learning-objectives" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">1</span> Learning objectives</h2>
 <p>This section will later use <strong>matplotlib</strong> and <strong>seaborn</strong> to explore HarborLink data. Before any chart is useful, the extracts from the previous section must become <strong>one analysis table</strong>.</p>
 <p>By the end of this session you should be able to:</p>
 <ol type="1">
@@ -261,8 +257,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ol>
 <p>We do <strong>not</strong> start the full visualisation lesson today. The deliverable is the analysis DataFrame.</p>
 </section>
-<section id="why-this-step-comes-first" class="level2" data-number="3.2">
-<h2 data-number="3.2" class="anchored" data-anchor-id="why-this-step-comes-first"><span class="header-section-number">3.2</span> Why this step comes first</h2>
+<section id="why-this-step-comes-first" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="why-this-step-comes-first"><span class="header-section-number">2</span> Why this step comes first</h2>
 <p>The previous section showed that HarborLink information lives in several places: a customer export, an invoice workbook, a CRM JSON file, a finance database, an API snapshot. Each load produced a DataFrame. Those frames are not yet something we can plot as “the HarborLink dataset”.</p>
 <p>Exploratory analysis needs:</p>
 <ul>
@@ -273,8 +269,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <p>The eight-customer extract from the previous section was perfect for teaching <code>read_csv</code> and <code>json_normalize</code>. It is too small for distributions and comparisons. We therefore keep the same fictitious company and the same people — Elena Vargas is still customer 1827 — and work with a <strong>panel extract</strong>: 240 customers and their monthly invoices.</p>
 </section>
-<section id="the-analytical-unit-is-the-invoice" class="level2" data-number="3.3">
-<h2 data-number="3.3" class="anchored" data-anchor-id="the-analytical-unit-is-the-invoice"><span class="header-section-number">3.3</span> The analytical unit is the invoice</h2>
+<section id="the-analytical-unit-is-the-invoice" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="the-analytical-unit-is-the-invoice"><span class="header-section-number">3</span> The analytical unit is the invoice</h2>
 <p>The late-payment question is not “one row per customer” and not “one row per email”. The useful statistical unit is:</p>
 <blockquote class="blockquote">
 <p><strong>One row per invoice</strong> — one billing cycle for one customer.</p>
@@ -282,8 +278,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>That choice decides everything that follows. We <strong>start</strong> from the invoice table. Every other table is used only to <strong>add columns</strong> to those invoice rows. We never replace the invoice as the row.</p>
 <p>If we later need one row per customer, we can aggregate this table. Starting too aggregated would throw away the monthly variation that plots will show.</p>
 </section>
-<section id="what-a-merge-actually-does" class="level2" data-number="3.4">
-<h2 data-number="3.4" class="anchored" data-anchor-id="what-a-merge-actually-does"><span class="header-section-number">3.4</span> What a merge actually does</h2>
+<section id="what-a-merge-actually-does" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="what-a-merge-actually-does"><span class="header-section-number">4</span> What a merge actually does</h2>
 <p>A merge does not “blend two files together”. It walks along the invoice table, row by row, and <strong>looks up extra fields</strong> in another table.</p>
 <p>Take Elena Vargas’s September invoice. After loading, that row already knows the invoice identifier, the customer identifier, the dates, the amount and the finance status. It does <strong>not</strong> yet know her name, her country, her plan, whether a payment arrived, or whether she emailed support.</p>
 <p>Those facts live in other tables. They can be copied onto her invoice row only if we know <strong>which field is the shared key</strong>.</p>
@@ -322,11 +318,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ol>
 <p><code>how="left"</code> means: <strong>keep every invoice</strong>, even when the other table has no match. The new columns are then missing (<code>NaN</code>). That is the correct behaviour for a historical invoice that does not appear in the September API.</p>
 </section>
-<section id="load-each-source" class="level2" data-number="3.5">
-<h2 data-number="3.5" class="anchored" data-anchor-id="load-each-source"><span class="header-section-number">3.5</span> Load each source</h2>
+<section id="load-each-source" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="load-each-source"><span class="header-section-number">5</span> Load each source</h2>
 <p>The panel files live in <code>data/raw/analysis/</code>. They were generated with <code>python/generate_analysis_data.py</code> and include the customers from the previous section.</p>
 <p>That script does not write the extracts alone. In the same run it calls <code>write_source_description_files</code>, which places a companion CSV next to each source (<code>customers_variables.csv</code>, <code>invoices_variables.csv</code>, <code>subscriptions_variables.csv</code>, <code>payments_variables.csv</code>, <code>interactions_variables.csv</code>, <code>api_invoices_variables.csv</code>). SQLite does not store those sentences inside <code>company.sqlite</code>; they sit next to the database, one CSV per table that we will join. Every companion has three columns: <code>variable</code>, <code>type</code>, <code>definition</code>. They are not the data. They are the meaning of the columns, stored <strong>when the files are constructed</strong> so that a later merge can copy the sentences with the columns.</p>
-<div id="c5956882" class="cell" data-execution_count="2">
+<div id="ea0ce02e" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sqlite3</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -366,7 +362,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>contacts[<span class="st">"date"</span>] <span class="op">=</span> pd.to_datetime(contacts[<span class="st">"date"</span>])</span>
 <span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>contacts[<span class="st">"period"</span>] <span class="op">=</span> contacts[<span class="st">"date"</span>].dt.strftime(<span class="st">"%Y-%m"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="9bb675fa" class="cell" data-execution_count="3">
+<div id="86e15cf0" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> python.mock_api <span class="im">import</span> start_background_server</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>API_URL <span class="op">=</span> start_background_server() <span class="op">+</span> <span class="st">"/panel/invoices"</span></span>
@@ -381,7 +377,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>api_invoices <span class="op">=</span> pd.DataFrame(api_payload[<span class="st">"invoices"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>We now have five tables in memory. They are still separate. Nothing has been joined yet.</p>
-<div id="8a9b3656" class="cell" data-execution_count="4">
+<div id="2b18c817" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, frame <span class="kw">in</span> [</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"invoices"</span>, invoices),</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"customers"</span>, customers),</span>
@@ -402,7 +398,7 @@ api_invoices      240 rows   9 columns</code></pre>
 </div>
 <p><code>invoices</code> has one row per billing cycle. That is our starting table. The other frames exist only to enrich those rows.</p>
 <p>We will follow <strong>one invoice</strong> through every join: <code>INV-2026-0901</code>, Elena Vargas, September 2026. After each merge we look at that same row again, to see which columns have appeared.</p>
-<div id="b3d3d5b2" class="cell" data-execution_count="5">
+<div id="c3329410" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>TARGET_INVOICE <span class="op">=</span> <span class="st">"INV-2026-0901"</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -416,9 +412,9 @@ api_invoices      240 rows   9 columns</code></pre>
 <li><code>show_invoice</code> filters <code>frame</code> to that identifier and keeps the listed columns. It does not change the data.</li>
 </ul>
 </section>
-<section id="step-0-start-from-the-invoice-row" class="level2" data-number="3.6">
-<h2 data-number="3.6" class="anchored" data-anchor-id="step-0-start-from-the-invoice-row"><span class="header-section-number">3.6</span> Step 0 — Start from the invoice row</h2>
-<div id="41040ad1" class="cell" data-execution_count="6">
+<section id="step-0-start-from-the-invoice-row" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="step-0-start-from-the-invoice-row"><span class="header-section-number">6</span> Step 0 — Start from the invoice row</h2>
+<div id="800a49f1" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>analysis <span class="op">=</span> invoices.copy()</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>show_invoice(</span>
@@ -480,10 +476,10 @@ api_invoices      240 rows   9 columns</code></pre>
 </ul>
 <p>It does not yet contain her name, her country, her plan, a payment date, or any email count.</p>
 </section>
-<section id="step-1-attach-the-customer-to-each-invoice" class="level2" data-number="3.7">
-<h2 data-number="3.7" class="anchored" data-anchor-id="step-1-attach-the-customer-to-each-invoice"><span class="header-section-number">3.7</span> Step 1 — Attach the customer to each invoice</h2>
+<section id="step-1-attach-the-customer-to-each-invoice" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="step-1-attach-the-customer-to-each-invoice"><span class="header-section-number">7</span> Step 1 — Attach the customer to each invoice</h2>
 <p>Look at the customer table for the same identifier.</p>
-<div id="f8028fb5" class="cell" data-execution_count="7">
+<div id="56e2b68b" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>customers.loc[</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    customers[<span class="st">"customer_id"</span>] <span class="op">==</span> <span class="dv">1827</span>,</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"customer_id"</span>, <span class="st">"customer_name"</span>, <span class="st">"company_name"</span>, <span class="st">"customer_segment"</span>, <span class="st">"country"</span>, <span class="st">"signup_date"</span>],</span>
@@ -522,7 +518,7 @@ api_invoices      240 rows   9 columns</code></pre>
 </div>
 <p>There is <strong>one</strong> customer row for <code>1827</code>. Many invoices can belong to Elena (one per month), but she appears only once in <code>customers</code>. The relationship is <strong>many invoices to one customer</strong>.</p>
 <p>The merge copies those customer columns onto every invoice that has <code>customer_id == 1827</code>.</p>
-<div id="0339babc" class="cell" data-execution_count="8">
+<div id="bf51492a" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>analysis <span class="op">=</span> analysis.merge(</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    customers,</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    on<span class="op">=</span><span class="st">"customer_id"</span>,</span>
@@ -538,7 +534,7 @@ api_invoices      240 rows   9 columns</code></pre>
 <li><code>how="left"</code> keeps every invoice. If a <code>customer_id</code> were missing from <code>customers</code>, the new columns would be empty, but the invoice would still be there.</li>
 <li><code>validate="m:1"</code> is a safety check: many left rows may share a key, but each key may appear <strong>at most once</strong> on the right. If Elena appeared twice in <code>customers</code>, pandas would raise an error instead of silently duplicating her invoices.</li>
 </ul>
-<div id="00c03247" class="cell" data-execution_count="9">
+<div id="ae41c721" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>show_invoice(</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    analysis,</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    [</span>
@@ -590,10 +586,10 @@ api_invoices      240 rows   9 columns</code></pre>
 </div>
 <p>The invoice is still one row. The amount is still 49.90. Four new fields have been copied from the customer table: name, company, segment and country. That is all a customer merge does.</p>
 </section>
-<section id="step-2-attach-the-subscription-to-each-invoice" class="level2" data-number="3.8">
-<h2 data-number="3.8" class="anchored" data-anchor-id="step-2-attach-the-subscription-to-each-invoice"><span class="header-section-number">3.8</span> Step 2 — Attach the subscription to each invoice</h2>
+<section id="step-2-attach-the-subscription-to-each-invoice" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="step-2-attach-the-subscription-to-each-invoice"><span class="header-section-number">8</span> Step 2 — Attach the subscription to each invoice</h2>
 <p>The invoice already carries <code>subscription_id</code>. The subscription table stores the plan type and the monthly amount.</p>
-<div id="44a8fcb1" class="cell" data-execution_count="10">
+<div id="bcc96f96" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>subscriptions.loc[</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    subscriptions[<span class="st">"subscription_id"</span>] <span class="op">==</span> <span class="st">"SUB-1827"</span>,</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"subscription_id"</span>, <span class="st">"customer_id"</span>, <span class="st">"subscription_type"</span>, <span class="st">"monthly_amount"</span>, <span class="st">"start_date"</span>],</span>
@@ -629,7 +625,7 @@ api_invoices      240 rows   9 columns</code></pre>
 </div>
 </div>
 <p>Again, one subscription row. Several invoices share that identifier. We do not need every subscription column: <code>customer_id</code> is already on the invoice. We select only the fields we want to add.</p>
-<div id="845346ca" class="cell" data-execution_count="11">
+<div id="5c287307" class="cell" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>analysis <span class="op">=</span> analysis.merge(</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    subscriptions[</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>        [<span class="st">"subscription_id"</span>, <span class="st">"subscription_type"</span>, <span class="st">"monthly_amount"</span>, <span class="st">"start_date"</span>]</span>
@@ -644,7 +640,7 @@ api_invoices      240 rows   9 columns</code></pre>
 <li>The list inside <code>subscriptions[...]</code> is <strong>column selection</strong>. It happens <em>before</em> the merge, so we do not import a second <code>customer_id</code> that would collide with the one we already have.</li>
 <li><code>validate="m:1"</code> again: many invoices, one subscription.</li>
 </ul>
-<div id="01b2a4bb" class="cell" data-execution_count="12">
+<div id="442461c7" class="cell" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>show_invoice(</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    analysis,</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    [</span>
@@ -693,10 +689,10 @@ api_invoices      240 rows   9 columns</code></pre>
 </div>
 <p>Elena’s September row now also knows that the plan is premium and that the catalogue price is 49.90. <code>amount</code> (from the invoice) and <code>monthly_amount</code> (from the subscription) can later be compared. They are not the same column: one is this month’s billed amount, the other is the plan price.</p>
 </section>
-<section id="step-3-attach-the-payment-to-each-invoice" class="level2" data-number="3.9">
-<h2 data-number="3.9" class="anchored" data-anchor-id="step-3-attach-the-payment-to-each-invoice"><span class="header-section-number">3.9</span> Step 3 — Attach the payment to each invoice</h2>
+<section id="step-3-attach-the-payment-to-each-invoice" class="level2" data-number="9">
+<h2 data-number="9" class="anchored" data-anchor-id="step-3-attach-the-payment-to-each-invoice"><span class="header-section-number">9</span> Step 3 — Attach the payment to each invoice</h2>
 <p>Payments are stored at the same grain as invoices: one payment record per <code>invoice_id</code>. The key is therefore the invoice identifier itself.</p>
-<div id="df4ba319" class="cell" data-execution_count="13">
+<div id="8e8150d3" class="cell" data-execution_count="13">
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>payments.loc[</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    payments[<span class="st">"invoice_id"</span>] <span class="op">==</span> TARGET_INVOICE,</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"payment_id"</span>, <span class="st">"invoice_id"</span>, <span class="st">"payment_date"</span>, <span class="st">"payment_status"</span>],</span>
@@ -730,7 +726,7 @@ api_invoices      240 rows   9 columns</code></pre>
 </div>
 </div>
 <p>This is a <strong>one-to-one</strong> relationship. Each invoice should match exactly one payment row. For an unpaid invoice the payment row still exists: <code>payment_date</code> is missing and <code>payment_status</code> is <code>unpaid</code>. A missing date is not a failed join. It is the business fact “no payment has been recorded”.</p>
-<div id="f52ca604" class="cell" data-execution_count="14">
+<div id="2808d934" class="cell" data-execution_count="14">
 <div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>analysis <span class="op">=</span> analysis.merge(</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    payments,</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    on<span class="op">=</span><span class="st">"invoice_id"</span>,</span>
@@ -742,7 +738,7 @@ api_invoices      240 rows   9 columns</code></pre>
 <li><code>on="invoice_id"</code> matches the invoice to its payment record.</li>
 <li><code>validate="1:1"</code> is stricter than <code>m:1</code>. Each key may appear once on the left and once on the right. Two payment rows for the same invoice would be an error in our data model.</li>
 </ul>
-<div id="076625fc" class="cell" data-execution_count="15">
+<div id="59b88a79" class="cell" data-execution_count="15">
 <div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>show_invoice(</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    analysis,</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    [</span>
@@ -791,10 +787,10 @@ api_invoices      240 rows   9 columns</code></pre>
 </div>
 <p>The row is still unique. <code>payment_date</code> is empty for Elena in September, and <code>payment_status</code> is <code>unpaid</code>. Finance status (<code>status</code>) and payment status agree here; we kept both so that a later check can compare them.</p>
 </section>
-<section id="step-4-attach-crm-activity-after-collapsing-several-contacts-to-one-row" class="level2" data-number="3.10">
-<h2 data-number="3.10" class="anchored" data-anchor-id="step-4-attach-crm-activity-after-collapsing-several-contacts-to-one-row"><span class="header-section-number">3.10</span> Step 4 — Attach CRM activity, after collapsing several contacts to one row</h2>
+<section id="step-4-attach-crm-activity-after-collapsing-several-contacts-to-one-row" class="level2" data-number="10">
+<h2 data-number="10" class="anchored" data-anchor-id="step-4-attach-crm-activity-after-collapsing-several-contacts-to-one-row"><span class="header-section-number">10</span> Step 4 — Attach CRM activity, after collapsing several contacts to one row</h2>
 <p>Customer interactions are different. The CRM file is <strong>one row per contact</strong>, not one row per invoice. Elena can have several September messages.</p>
-<div id="b320736c" class="cell" data-execution_count="16">
+<div id="830e53f1" class="cell" data-execution_count="16">
 <div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>elena_contacts <span class="op">=</span> contacts.loc[</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    (contacts[<span class="st">"customer_id"</span>] <span class="op">==</span> <span class="dv">1827</span>) <span class="op">&amp;</span> (contacts[<span class="st">"period"</span>] <span class="op">==</span> <span class="st">"2026-09"</span>),</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"customer_id"</span>, <span class="st">"period"</span>, <span class="st">"date"</span>, <span class="st">"channel"</span>, <span class="st">"interaction_type"</span>, <span class="st">"text"</span>],</span>
@@ -852,7 +848,7 @@ api_invoices      240 rows   9 columns</code></pre>
 </div>
 <p>If we merged these contacts directly onto her invoice, pandas would repeat the invoice once per contact. The amount 49.90 would appear several times. That would break every later count and every later plot.</p>
 <p>We can see the mistake on this single invoice:</p>
-<div id="dde3cee7" class="cell" data-execution_count="17">
+<div id="c2af7a0e" class="cell" data-execution_count="17">
 <div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>show_invoice(analysis, [<span class="st">"invoice_id"</span>, <span class="st">"customer_id"</span>, <span class="st">"amount"</span>, <span class="st">"status"</span>]).merge(</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    elena_contacts,</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    on<span class="op">=</span><span class="st">"customer_id"</span>,</span>
@@ -922,7 +918,7 @@ api_invoices      240 rows   9 columns</code></pre>
 </div>
 <p>One invoice has become several rows. That is why a raw contact join is forbidden here.</p>
 <p>The remedy is to <strong>summarise first</strong>. For each customer and each billing month we compute numbers: how many contacts, how many reminders, how many payment issues. After that, there is again <strong>one right-hand row per invoice month</strong>.</p>
-<div id="87b1122e" class="cell" data-execution_count="18">
+<div id="18f51d84" class="cell" data-execution_count="18">
 <div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>contact_summary <span class="op">=</span> contacts.groupby([<span class="st">"customer_id"</span>, <span class="st">"period"</span>], as_index<span class="op">=</span><span class="va">False</span>).agg(</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    n_interactions<span class="op">=</span>(<span class="st">"interaction_type"</span>, <span class="st">"size"</span>),</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    n_reminders<span class="op">=</span>(<span class="st">"interaction_type"</span>, <span class="kw">lambda</span> series: <span class="bu">int</span>((series <span class="op">==</span> <span class="st">"reminder"</span>).<span class="bu">sum</span>())),</span>
@@ -977,7 +973,7 @@ api_invoices      240 rows   9 columns</code></pre>
 <li><code>agg(...)</code> replaces the group by a few numbers. <code>size</code> counts the rows. The <code>lambda</code> expressions count how many values equal <code>"reminder"</code>, <code>"complaint"</code>, and so on.</li>
 </ul>
 <p>Elena’s September emails are now a single summary row. We can attach it to her invoice with <strong>two keys</strong>: the customer and the month. Using only <code>customer_id</code> would pour all of her historical tickets onto every monthly invoice.</p>
-<div id="6230ce01" class="cell" data-execution_count="19">
+<div id="3048d777" class="cell" data-execution_count="19">
 <div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>analysis <span class="op">=</span> analysis.merge(</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    contact_summary,</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    on<span class="op">=</span>[<span class="st">"customer_id"</span>, <span class="st">"period"</span>],</span>
@@ -990,7 +986,7 @@ api_invoices      240 rows   9 columns</code></pre>
 <li><code>how="left"</code> keeps invoices that had no CRM contact that month. Their counts will be missing for now; we will turn those missings into zeros later.</li>
 <li><code>validate="m:1"</code>: after the aggregation, each <code>(customer_id, period)</code> pair appears at most once in <code>contact_summary</code>.</li>
 </ul>
-<div id="c21393c4" class="cell" data-execution_count="20">
+<div id="b61e1f7e" class="cell" data-execution_count="20">
 <div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>show_invoice(</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    analysis,</span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    [</span>
@@ -1045,10 +1041,10 @@ api_invoices      240 rows   9 columns</code></pre>
 </div>
 <p>Still one row. The CRM has been reduced to numbers that belong on an invoice: Elena has a payment-issue email in September. The original sentences remain in <code>contacts</code> if we need them later. They do not belong on the analysis row we will plot.</p>
 </section>
-<section id="step-5-attach-the-september-api-status" class="level2" data-number="3.11">
-<h2 data-number="3.11" class="anchored" data-anchor-id="step-5-attach-the-september-api-status"><span class="header-section-number">3.11</span> Step 5 — Attach the September API status</h2>
+<section id="step-5-attach-the-september-api-status" class="level2" data-number="11">
+<h2 data-number="11" class="anchored" data-anchor-id="step-5-attach-the-september-api-status"><span class="header-section-number">11</span> Step 5 — Attach the September API status</h2>
 <p>The API is not another grain of data. It is a <strong>second source</strong> for some of the same invoices. It only contains September 2026.</p>
-<div id="c7a3538e" class="cell" data-execution_count="21">
+<div id="84869a8c" class="cell" data-execution_count="21">
 <div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>api_invoices.loc[</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    api_invoices[<span class="st">"invoice_id"</span>] <span class="op">==</span> TARGET_INVOICE,</span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"invoice_id"</span>, <span class="st">"status"</span>, <span class="st">"amount"</span>],</span>
@@ -1080,7 +1076,7 @@ api_invoices      240 rows   9 columns</code></pre>
 </div>
 </div>
 <p>We rename <code>status</code> to <code>status_api</code> before merging. Otherwise pandas would create <code>status_x</code> and <code>status_y</code>, which are hard to read. The rename says clearly: this status comes from the API.</p>
-<div id="571e4d15" class="cell" data-execution_count="22">
+<div id="c3b92371" class="cell" data-execution_count="22">
 <div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>api_status <span class="op">=</span> api_invoices[[<span class="st">"invoice_id"</span>, <span class="st">"status"</span>]].rename(</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">=</span>{<span class="st">"status"</span>: <span class="st">"status_api"</span>}</span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>)</span>
@@ -1097,7 +1093,7 @@ api_invoices      240 rows   9 columns</code></pre>
 <li><code>how="left"</code> is essential. Most invoices in the panel are not from September. They have no API row. They must stay in the table, with <code>status_api</code> missing.</li>
 <li><code>validate="m:1"</code> (not <code>1:1</code>): many historical invoices will not appear on the right. The check only forbids the API from listing the same invoice twice.</li>
 </ul>
-<div id="4fce719e" class="cell" data-execution_count="23">
+<div id="dbe8e876" class="cell" data-execution_count="23">
 <div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>show_invoice(</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    analysis,</span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"invoice_id"</span>, <span class="st">"period"</span>, <span class="st">"status"</span>, <span class="st">"payment_status"</span>, <span class="st">"status_api"</span>, <span class="st">"amount"</span>],</span>
@@ -1136,8 +1132,8 @@ api_invoices      240 rows   9 columns</code></pre>
 </div>
 <p>For this September invoice the three statuses agree: unpaid. For an August invoice, <code>status_api</code> would be empty. That missing value records “the snapshot does not cover this month”. It is not a broken join.</p>
 </section>
-<section id="the-five-attachments-in-one-view" class="level2" data-number="3.12">
-<h2 data-number="3.12" class="anchored" data-anchor-id="the-five-attachments-in-one-view"><span class="header-section-number">3.12</span> The five attachments, in one view</h2>
+<section id="the-five-attachments-in-one-view" class="level2" data-number="12">
+<h2 data-number="12" class="anchored" data-anchor-id="the-five-attachments-in-one-view"><span class="header-section-number">12</span> The five attachments, in one view</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 20%">
@@ -1194,7 +1190,7 @@ api_invoices      240 rows   9 columns</code></pre>
 </tbody>
 </table>
 <p>The invoice identifier never changes. We only widen the row.</p>
-<div id="8aa3ae74" class="cell" data-execution_count="24">
+<div id="3afe7ff2" class="cell" data-execution_count="24">
 <div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>analysis.shape</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="24">
 <pre><code>(3325, 26)</code></pre>
@@ -1202,10 +1198,10 @@ api_invoices      240 rows   9 columns</code></pre>
 </div>
 <p>The number of rows should still equal the number of invoices. If it has grown, a one-to-many merge has leaked through.</p>
 </section>
-<section id="a-few-analysis-columns" class="level2" data-number="3.13">
-<h2 data-number="3.13" class="anchored" data-anchor-id="a-few-analysis-columns"><span class="header-section-number">3.13</span> A few analysis columns</h2>
+<section id="a-few-analysis-columns" class="level2" data-number="13">
+<h2 data-number="13" class="anchored" data-anchor-id="a-few-analysis-columns"><span class="header-section-number">13</span> A few analysis columns</h2>
 <p>These columns are still preparation, not exploration. They are computed <strong>from columns that the merges have already placed on the invoice</strong>.</p>
-<div id="5d95740b" class="cell" data-execution_count="25">
+<div id="7b2070d2" class="cell" data-execution_count="25">
 <div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>analysis[<span class="st">"days_to_due"</span>] <span class="op">=</span> (analysis[<span class="st">"due_date"</span>] <span class="op">-</span> analysis[<span class="st">"invoice_date"</span>]).dt.days</span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>analysis[<span class="st">"days_to_pay"</span>] <span class="op">=</span> (analysis[<span class="st">"payment_date"</span>] <span class="op">-</span> analysis[<span class="st">"invoice_date"</span>]).dt.days</span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>analysis[<span class="st">"paid_after_due"</span>] <span class="op">=</span> analysis[<span class="st">"payment_date"</span>].gt(analysis[<span class="st">"due_date"</span>])</span>
@@ -1231,7 +1227,7 @@ api_invoices      240 rows   9 columns</code></pre>
 <li><code>tenure_months</code> uses <code>signup_date</code>, which arrived in step 1, and <code>invoice_date</code>, which was already on the invoice.</li>
 <li>Interaction counts that stayed missing after step 4 mean “no CRM contact that month”. We replace them by 0. A missing count would be the wrong story: no ticket is not “unknown”.</li>
 </ul>
-<div id="835c8db7" class="cell" data-execution_count="26">
+<div id="eeb0f278" class="cell" data-execution_count="26">
 <div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>show_invoice(</span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>    analysis,</span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>    [</span>
@@ -1286,9 +1282,9 @@ api_invoices      240 rows   9 columns</code></pre>
 </div>
 <p>This is the analysis observation we wanted: one invoice, with customer, plan, payment, CRM and API information on the <strong>same</strong> row.</p>
 </section>
-<section id="check-that-the-joins-are-trustworthy" class="level2" data-number="3.14">
-<h2 data-number="3.14" class="anchored" data-anchor-id="check-that-the-joins-are-trustworthy"><span class="header-section-number">3.14</span> Check that the joins are trustworthy</h2>
-<div id="72cfa2e2" class="cell" data-execution_count="27">
+<section id="check-that-the-joins-are-trustworthy" class="level2" data-number="14">
+<h2 data-number="14" class="anchored" data-anchor-id="check-that-the-joins-are-trustworthy"><span class="header-section-number">14</span> Check that the joins are trustworthy</h2>
+<div id="6c47c724" class="cell" data-execution_count="27">
 <div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Duplicate invoice ids:"</span>, analysis[<span class="st">"invoice_id"</span>].duplicated().<span class="bu">sum</span>())</span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Rows without a customer name:"</span>, analysis[<span class="st">"customer_name"</span>].isna().<span class="bu">sum</span>())</span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"API status available:"</span>, analysis[<span class="st">"status_api"</span>].notna().<span class="bu">sum</span>())</span>
@@ -1303,7 +1299,7 @@ Number of analysis rows: 3325</code></pre>
 </div>
 </div>
 <p>If the last two numbers differ, an invoice was duplicated or dropped. If a customer name is missing, step 1 failed for that <code>customer_id</code>.</p>
-<div id="e9eb830e" class="cell" data-execution_count="28">
+<div id="23797f59" class="cell" data-execution_count="28">
 <div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>september <span class="op">=</span> analysis[analysis[<span class="st">"period"</span>] <span class="op">==</span> <span class="st">"2026-09"</span>]</span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>    september[<span class="st">"status"</span>]</span>
@@ -1317,7 +1313,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 <p>For September, the workbook and the API should match. If they did not, we would have a <strong>source conflict</strong> to resolve before plotting.</p>
 <p>A few customer segments are missing by construction. Later EDA will have to decide whether to drop those rows, recode them, or keep a missing category.</p>
-<div id="6cb021d4" class="cell" data-execution_count="29">
+<div id="864d0a0f" class="cell" data-execution_count="29">
 <div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>analysis[<span class="st">"customer_segment"</span>].value_counts(dropna<span class="op">=</span><span class="va">False</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="29">
 <pre><code>customer_segment
@@ -1329,9 +1325,9 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 </section>
-<section id="save-the-analysis-table" class="level2" data-number="3.15">
-<h2 data-number="3.15" class="anchored" data-anchor-id="save-the-analysis-table"><span class="header-section-number">3.15</span> Save the analysis table</h2>
-<div id="2b451600" class="cell" data-execution_count="30">
+<section id="save-the-analysis-table" class="level2" data-number="15">
+<h2 data-number="15" class="anchored" data-anchor-id="save-the-analysis-table"><span class="header-section-number">15</span> Save the analysis table</h2>
+<div id="9566dbf0" class="cell" data-execution_count="30">
 <div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>analysis <span class="op">=</span> analysis.sort_values([<span class="st">"invoice_date"</span>, <span class="st">"customer_id"</span>]).reset_index(drop<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>analysis.to_csv(<span class="st">"data/processed/harborlink_invoices.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span>
 <span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>analysis.shape</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -1341,8 +1337,8 @@ Name: count, dtype: int64</code></pre>
 </div>
 <p><code>data/processed/harborlink_invoices.csv</code> is the table the next sessions will explore. The same pipeline is implemented in <code>python/build_analysis_frame.py</code> if you need to rebuild it without re-running every cell.</p>
 </section>
-<section id="document-the-variables" class="level2" data-number="3.16">
-<h2 data-number="3.16" class="anchored" data-anchor-id="document-the-variables"><span class="header-section-number">3.16</span> Document the variables</h2>
+<section id="document-the-variables" class="level2" data-number="16">
+<h2 data-number="16" class="anchored" data-anchor-id="document-the-variables"><span class="header-section-number">16</span> Document the variables</h2>
 <p>Column names such as <code>n_payment_issues</code> or <code>status_api</code> are short for Python. Their meaning was not invented at the end of the join. Three commands carry the sentences from construction to Excel:</p>
 <ol type="1">
 <li><strong>Collect</strong> — <code>write_source_description_files</code> (called by <code>python/generate_analysis_data.py</code>) writes one <code>*_variables.csv</code> next to each extract.</li>
@@ -1350,10 +1346,10 @@ Name: count, dtype: int64</code></pre>
 <li><strong>Write Excel</strong> — <code>write_variable_workbooks(data, descriptions, dictionary_path, summary_path)</code> takes <strong>any</strong> data file and <strong>any</strong> description file and writes a dictionary workbook and a summary workbook.</li>
 </ol>
 <p>The packaged forwarding step is <code>forward_invoice_descriptions</code> in <code>python/harborlink_catalog.py</code>. <code>python/build_analysis_frame.py</code> calls it when it rebuilds <code>harborlink_invoices.csv</code>, so the merged descriptions travel with the merged data even if you skip these cells.</p>
-<section id="where-the-sentences-live" class="level3" data-number="3.16.1">
-<h3 data-number="3.16.1" class="anchored" data-anchor-id="where-the-sentences-live"><span class="header-section-number">3.16.1</span> Where the sentences live</h3>
+<section id="where-the-sentences-live" class="level3" data-number="16.1">
+<h3 data-number="16.1" class="anchored" data-anchor-id="where-the-sentences-live"><span class="header-section-number">16.1</span> Where the sentences live</h3>
 <p>Open any companion file. The customer extract is typical: one row per column of <code>customers.csv</code>.</p>
-<div id="ae73b1ee" class="cell" data-execution_count="31">
+<div id="02ea34ec" class="cell" data-execution_count="31">
 <div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> python.data_dictionary <span class="im">import</span> read_descriptions, attach_descriptions, write_variable_workbooks</span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>read_descriptions(<span class="st">"data/raw/analysis/customers_variables.csv"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -1415,11 +1411,11 @@ Name: count, dtype: int64</code></pre>
 </div>
 <p><code>read_descriptions</code> accepts a path (CSV, Excel or JSON) or a DataFrame. It only requires the three columns <code>variable</code>, <code>type</code>, <code>definition</code>.</p>
 </section>
-<section id="transport-the-same-steps-as-the-merges" class="level3" data-number="3.16.2">
-<h3 data-number="3.16.2" class="anchored" data-anchor-id="transport-the-same-steps-as-the-merges"><span class="header-section-number">3.16.2</span> Transport: the same steps as the merges</h3>
+<section id="transport-the-same-steps-as-the-merges" class="level3" data-number="16.2">
+<h3 data-number="16.2" class="anchored" data-anchor-id="transport-the-same-steps-as-the-merges"><span class="header-section-number">16.2</span> Transport: the same steps as the merges</h3>
 <p><code>attach_descriptions</code> is the metadata analogue of <code>merge</code>. It starts from the invoice catalog and <strong>adds</strong> descriptions coming from the other sources. It does not look up rows; it looks up <strong>column names</strong>. <code>rename</code> is the same mapping we used on the data (<code>status</code> → <code>payment_status</code> in the SQL, <code>status</code> → <code>status_api</code> for the API). <code>keep</code> copies only the columns that the join actually attached. <code>skip</code> avoids writing <code>customer_id</code> twice.</p>
 <p>The CRM counts (<code>n_interactions</code>, …) and the analysis columns (<code>days_to_due</code>, …) never existed in a source file. Their descriptions are attached at the moment those columns are created, just as the numbers themselves are.</p>
-<div id="98dbdf47" class="cell" data-execution_count="32">
+<div id="e8a835db" class="cell" data-execution_count="32">
 <div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> python.harborlink_catalog <span class="im">import</span> (</span>
 <span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>    analysis_column_descriptions,</span>
 <span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>    crm_count_descriptions,</span>
@@ -1660,8 +1656,8 @@ Name: count, dtype: int64</code></pre>
 </div>
 <p>The CSV <code>harborlink_invoices_variables.csv</code> is the dictionary of the <strong>merged</strong> table, still as plain text, before any Excel formatting.</p>
 </section>
-<section id="one-general-function-two-files-in-two-excel-files-out" class="level3" data-number="3.16.3">
-<h3 data-number="3.16.3" class="anchored" data-anchor-id="one-general-function-two-files-in-two-excel-files-out"><span class="header-section-number">3.16.3</span> One general function: two files in, two Excel files out</h3>
+<section id="one-general-function-two-files-in-two-excel-files-out" class="level3" data-number="16.3">
+<h3 data-number="16.3" class="anchored" data-anchor-id="one-general-function-two-files-in-two-excel-files-out"><span class="header-section-number">16.3</span> One general function: two files in, two Excel files out</h3>
 <p><code>write_variable_workbooks</code> is not a HarborLink helper. It gathers <strong>two files</strong> — a data set and a table of variable descriptions — and writes <strong>two Excel files</strong> — a dictionary and a column summary.</p>
 <pre><code>write_variable_workbooks(data, descriptions, dictionary_path, summary_path)</code></pre>
 <ul>
@@ -1671,7 +1667,7 @@ Name: count, dtype: int64</code></pre>
 <li><code>summary_path</code>: where to write the summary workbook (hover notes, min / max / mean, histograms).</li>
 </ul>
 <p>Here the two files are the merged invoice table and the forwarded descriptions we just saved:</p>
-<div id="b6d3998e" class="cell" data-execution_count="33">
+<div id="162223d2" class="cell" data-execution_count="33">
 <div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>dictionary_path, summary_path <span class="op">=</span> write_variable_workbooks(</span>
 <span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"data/processed/harborlink_invoices.csv"</span>,</span>
 <span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"data/processed/harborlink_invoices_variables.csv"</span>,</span>
@@ -1686,7 +1682,7 @@ data/processed/harborlink_invoices_summary.xlsx</code></pre>
 </div>
 </div>
 <p>The same function on <strong>two other files</strong> — the customer extract and its own description CSV. Nothing in the call names invoices:</p>
-<div id="02057a67" class="cell" data-execution_count="34">
+<div id="b62e0eea" class="cell" data-execution_count="34">
 <div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>write_variable_workbooks(</span>
 <span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"data/raw/analysis/customers.csv"</span>,</span>
 <span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"data/raw/analysis/customers_variables.csv"</span>,</span>
@@ -1702,8 +1698,8 @@ data/processed/harborlink_invoices_summary.xlsx</code></pre>
 <p><code>harborlink_invoices_dictionary.xlsx</code> lists each merged column with its forwarded definition. <code>harborlink_invoices_summary.xlsx</code> is a portrait of the columns (not of the customers): hover a name in the first row to read the definition; below it, min / max / mean / median / standard deviation when the variable is numeric, then a histogram.</p>
 </section>
 </section>
-<section id="towards-visualisation" class="level2" data-number="3.17">
-<h2 data-number="3.17" class="anchored" data-anchor-id="towards-visualisation"><span class="header-section-number">3.17</span> Towards visualisation</h2>
+<section id="towards-visualisation" class="level2" data-number="17">
+<h2 data-number="17" class="anchored" data-anchor-id="towards-visualisation"><span class="header-section-number">17</span> Towards visualisation</h2>
 <p>We now have a rectangular, invoice-level HarborLink table: several thousand observations, with customer attributes, payment outcomes and CRM activity sitting on the same row <strong>because each source was looked up with an explicit key</strong>.</p>
 <p><strong>The next session</strong> starts from <code>data/processed/harborlink_invoices.csv</code> and uses <strong>matplotlib</strong> and <strong>seaborn</strong> to describe distributions, compare segments and plans, and look at late payments over time. That work is in <code>lessons/02d-eda-visualisation.qmd</code>.</p>
 <p>The path remains:</p>
@@ -2132,13 +2128,13 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../lessons/02b-data-loading.html" class="pagination-link" aria-label="Section 2.b Data loading and merging">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Section 2.b Data loading and merging</span></span>
+      <a href="../lessons/02b-data-loading.html" class="pagination-link" aria-label="Section 2.b Data loading and merging — loading each source">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Section 2.b Data loading and merging — loading each source</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../lessons/02d-eda-visualisation.html" class="pagination-link" aria-label="Section 2.c Exploratory analysis and data visualisation">
-        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Section 2.c Exploratory analysis and data visualisation</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-title">Section 2.c Exploratory analysis and data visualisation</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

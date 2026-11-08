@@ -1,0 +1,4 @@
+/* Hide the book order numbers 1–5. Section numbers inside a lesson stay visible. */
+.chapter-number {
+  display: none !important;
+}

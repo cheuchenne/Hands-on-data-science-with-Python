@@ -2,6 +2,7 @@
 title: "Section 2.c Exploratory analysis and data visualisation"
 subtitle: "Reading the HarborLink invoice table"
 jupyter: hands-on-data-science
+number-sections: true
 fig-width: 8
 fig-height: 4.4
 ---
