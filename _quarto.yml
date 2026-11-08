@@ -1,0 +1,31 @@
+project:
+  type: book
+  execute-dir: project
+
+book:
+  title: "Hands-on data science with Python"
+  subtitle: "From business files to a first predictive model"
+  sidebar:
+    collapse-level: 1
+  chapters:
+    - index.qmd
+    - lessons/02b-data-loading.qmd
+    - lessons/02c-exploratory-analysis.qmd
+    - lessons/02d-eda-visualisation.qmd
+    - lessons/02e-churn-text-ml.qmd
+
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    number-depth: 3
+    code-fold: false
+    theme: cosmo
+
+execute:
+  echo: true
+  warning: false
+  message: false
+
+jupyter: hands-on-data-science

@@ -1,0 +1,78 @@
+---
+title: "Introduction"
+number-sections: false
+---
+
+This book has five chapters. This page is chapter 1. It says what each later chapter does, which file to open, and which Python packages that chapter needs.
+
+Open the `.qmd` file to run the cells. Open the `.html` file to read the same lesson. Install every package once, from the project folder:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python -m ipykernel install --user \
+  --name hands-on-data-science \
+  --display-name "Python (hands-on data science)"
+```
+
+On Windows, activate the environment with `.venv\Scripts\activate`.
+
+## Chapter 1 — Introduction
+
+This page is the map of the book. It does not load data and it does not fit a model.
+
+| | |
+|---|---|
+| Lesson | `index.qmd` |
+| Reading page | `index.html` |
+| Packages | None |
+
+## Chapter 2 — Section 2.b Data loading and merging
+
+A company keeps the same facts in several places: a spreadsheet, a CSV file, a JSON file, a database, a small web service, and a PDF. This chapter loads each one into a table.
+
+| | |
+|---|---|
+| Lesson | `lessons/02b-data-loading.qmd` |
+| Reading page | `lessons/02b-data-loading.html` |
+| Practice notebook | `notebooks/02b-data-loading.ipynb` |
+| Packages | `pandas`, `openpyxl`, `requests`, `pymupdf` |
+
+## Chapter 3 — Section 2.b Data loading and merging
+
+The files from chapter 2 are separate. This chapter joins them into one row per invoice, and writes a short dictionary of the columns. It is the second half of Section 2.b.
+
+| | |
+|---|---|
+| Lesson | `lessons/02c-exploratory-analysis.qmd` |
+| Reading page | `lessons/02c-exploratory-analysis.html` |
+| Practice notebook | `notebooks/02c-exploratory-analysis.ipynb` |
+| Packages | `pandas`, `requests`, `openpyxl`, `matplotlib` |
+
+## Chapter 4 — Section 2.c Exploratory analysis and data visualisation
+
+The invoice table is ready. This chapter draws the graphs that show who the customers are, what they pay, and which invoices are late.
+
+| | |
+|---|---|
+| Lesson | `lessons/02d-eda-visualisation.qmd` |
+| Reading page | `lessons/02d-eda-visualisation.html` |
+| Practice notebook | `notebooks/02d-eda-visualisation.ipynb` |
+| Packages | `pandas`, `numpy`, `matplotlib`, `seaborn` |
+
+## Chapter 5 — Section 3.b Classical machine learning models for tabular
+
+Which customers are likely to leave? This chapter fits a logistic regression on the customer table, then the same kind of model with the customer messages added. Both models are scored on customers they did not see during the fit.
+
+| | |
+|---|---|
+| Lesson | `lessons/02e-churn-text-ml.qmd` |
+| Reading page | `lessons/02e-churn-text-ml.html` |
+| Packages | `pandas`, `numpy`, `scikit-learn`, `matplotlib` |
+
+## How to follow a chapter
+
+Open the chapter and run the cells from top to bottom. Chapters 2, 3, and 4 use the HarborLink company. The data are synthetic. They do not need an external account. Chapter 5 reads the telco files in `data/raw/telco/`.
+
+Every chapter with code uses the kernel named `hands-on-data-science`. `jupyter` and `ipykernel` install that kernel. They are listed in `requirements.txt`.

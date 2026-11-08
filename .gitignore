@@ -1,0 +1,28 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.quarto/
+_freeze/
+*.quarto_ipynb
+.DS_Store
+.mplconfig/
+
+# Excel lock files created while a workbook is open
+~$*
+
+# Local secrets and a file the lesson writes while it runs.
+data/processed/unpaid_customers.csv
+**/*service-account*.json
+**/*-credentials.json
+
+# Plots generated beside the sources. The copies used by the HTML pages live in _book/ and are kept.
+figures/*.png
+
+# Quarto figure folders next to the sources. The same folders inside _book/ are kept.
+*_files/
+!_book/
+!_book/**/
+!_book/**/*_files/
+!_book/**/*_files/**
+
+/.quarto/
