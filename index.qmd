@@ -70,9 +70,21 @@ Which customers are likely to leave? This lesson fits a logistic regression on t
 | Lesson | `lessons/02e-churn-text-ml.qmd` |
 | Reading page | [Section 3.b Classical machine learning models for tabular](lessons/02e-churn-text-ml.html) |
 | Packages | `pandas`, `numpy`, `scikit-learn`, `matplotlib` |
+| Practice notebook | `notebooks/02e-churn-text-ml.ipynb` |
+
+## Chapter 10 Trees, bagging, random forests, and boosting
+
+The customer table is the same one as in Section 3.b. This chapter fits a classification tree, then bagging, a random forest, and Bernoulli boosting. The four scores are compared with a linear probability model, a logistic regression, and a neural network on the customers held out of the fit.
+
+| | |
+|---|---|
+| Lesson | `lessons/10-trees-churn.qmd` |
+| Reading page | [Chapter 10 Trees, bagging, random forests, and boosting](lessons/10-trees-churn.html) |
+| Practice notebook | `notebooks/10-trees-churn.ipynb` |
+| Packages | `pandas`, `numpy`, `scikit-learn`, `matplotlib`, `statsmodels`, `scipy` |
 
 ## How to follow a lesson
 
-Open the lesson and run the cells from top to bottom. Section 2.b and Section 2.c use the HarborLink company. The data are synthetic. They do not need an external account. Section 3.b reads the telco files in `data/raw/telco/`.
+Open the lesson and run the cells from top to bottom. Section 2.b and Section 2.c use the HarborLink company. The data are synthetic. They do not need an external account. Section 3.b and Chapter 10 read the telco customer file in `data/raw/telco/`.
 
 Every lesson with code uses the kernel named `hands-on-data-science`. `jupyter` and `ipykernel` install that kernel. They are listed in `requirements.txt`.

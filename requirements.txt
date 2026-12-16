@@ -8,3 +8,5 @@ pymupdf==1.28.2
 matplotlib
 seaborn
 scikit-learn
+scipy
+statsmodels

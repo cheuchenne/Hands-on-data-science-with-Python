@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6&nbsp; Chapter 10 Trees, bagging, random forests, and boosting – Hands-on data science with Python</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../lessons/02e-churn-text-ml.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-626149efe8f5d16e1d391ba177679bf0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar floating">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lessons/10-trees-churn.html"><span class="chapter-title">Chapter 10 Trees, bagging, random forests, and boosting</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Hands-on data science with Python</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/02b-data-loading.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Section 2.b Data loading and merging — loading each source</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/02c-exploratory-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Section 2.b Data loading and merging — joining the extracts</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/02d-eda-visualisation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Section 2.c Exploratory analysis and data visualisation</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/02e-churn-text-ml.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Section 3.b Classical machine learning models for tabular</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/10-trees-churn.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Chapter 10 Trees, bagging, random forests, and boosting</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#packages" id="toc-packages" class="nav-link active" data-scroll-target="#packages"><span class="header-section-number">1</span> Packages</a>
+  <ul class="collapse">
+  <li><a href="#rpart-one-classification-tree" id="toc-rpart-one-classification-tree" class="nav-link" data-scroll-target="#rpart-one-classification-tree"><span class="header-section-number">1.1</span> <code>rpart</code>: one classification tree</a></li>
+  <li><a href="#randomforest-bagging-and-random-forests" id="toc-randomforest-bagging-and-random-forests" class="nav-link" data-scroll-target="#randomforest-bagging-and-random-forests"><span class="header-section-number">1.2</span> <code>randomForest</code>: bagging and random forests</a></li>
+  <li><a href="#gbm-gradient-boosting" id="toc-gbm-gradient-boosting" class="nav-link" data-scroll-target="#gbm-gradient-boosting"><span class="header-section-number">1.3</span> <code>gbm</code>: gradient boosting</a></li>
+  <li><a href="#packages-that-fit-the-same-models-and-are-not-called" id="toc-packages-that-fit-the-same-models-and-are-not-called" class="nav-link" data-scroll-target="#packages-that-fit-the-same-models-and-are-not-called"><span class="header-section-number">1.4</span> Packages that fit the same models and are not called</a></li>
+  <li><a href="#packages-shared-with-the-other-notes" id="toc-packages-shared-with-the-other-notes" class="nav-link" data-scroll-target="#packages-shared-with-the-other-notes"><span class="header-section-number">1.5</span> Packages shared with the other notes</a></li>
+  </ul></li>
+  <li><a href="#the-sample-and-the-four-scores" id="toc-the-sample-and-the-four-scores" class="nav-link" data-scroll-target="#the-sample-and-the-four-scores"><span class="header-section-number">2</span> The sample and the four scores</a></li>
+  <li><a href="#one-classification-tree" id="toc-one-classification-tree" class="nav-link" data-scroll-target="#one-classification-tree"><span class="header-section-number">3</span> One classification tree</a></li>
+  <li><a href="#bagging" id="toc-bagging" class="nav-link" data-scroll-target="#bagging"><span class="header-section-number">4</span> Bagging</a></li>
+  <li><a href="#random-forest" id="toc-random-forest" class="nav-link" data-scroll-target="#random-forest"><span class="header-section-number">5</span> Random forest</a></li>
+  <li><a href="#boosting" id="toc-boosting" class="nav-link" data-scroll-target="#boosting"><span class="header-section-number">6</span> Boosting</a></li>
+  <li><a href="#what-is-chosen" id="toc-what-is-chosen" class="nav-link" data-scroll-target="#what-is-chosen"><span class="header-section-number">7</span> What is chosen</a></li>
+  <li><a href="#scores-on-the-held-out-customers" id="toc-scores-on-the-held-out-customers" class="nav-link" data-scroll-target="#scores-on-the-held-out-customers"><span class="header-section-number">8</span> Scores on the held-out customers</a></li>
+  <li><a href="#seven-scores-on-one-test-set" id="toc-seven-scores-on-one-test-set" class="nav-link" data-scroll-target="#seven-scores-on-one-test-set"><span class="header-section-number">9</span> Seven scores on one test set</a></li>
+  <li><a href="#reproducing" id="toc-reproducing" class="nav-link" data-scroll-target="#reproducing"><span class="header-section-number">10</span> Reproducing</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Chapter 10 Trees, bagging, random forests, and boosting</span></h1>
+<p class="subtitle lead">The same IBM Telco split, then a comparison with the linear, logistic, and network scores</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="setup" class="cell" data-execution_count="1">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> Path(<span class="st">"data/raw/telco/telco_customers.csv"</span>).exists():</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    os.chdir(Path(<span class="st">".."</span>).resolve())</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>ROOT <span class="op">=</span> Path.cwd()</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>sys.path.insert(<span class="dv">0</span>, <span class="bu">str</span>(ROOT <span class="op">/</span> <span class="st">"python"</span>))</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>(ROOT <span class="op">/</span> <span class="st">"figures"</span>).mkdir(exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>(ROOT <span class="op">/</span> <span class="st">"output"</span> <span class="op">/</span> <span class="st">"test_predictions"</span>).mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> num4(x):</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="ss">f"</span><span class="sc">{</span><span class="bu">float</span>(np.asarray(x, dtype<span class="op">=</span><span class="bu">float</span>).reshape(<span class="op">-</span><span class="dv">1</span>)[<span class="dv">0</span>])<span class="sc">:.4f}</span><span class="ss">"</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> num3(x):</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="ss">f"</span><span class="sc">{</span><span class="bu">float</span>(np.asarray(x, dtype<span class="op">=</span><span class="bu">float</span>).reshape(<span class="op">-</span><span class="dv">1</span>)[<span class="dv">0</span>])<span class="sc">:.3f}</span><span class="ss">"</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> signif(x, digits):</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">float</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">float</span>(np.asarray(x, dtype<span class="op">=</span><span class="bu">float</span>).reshape(<span class="op">-</span><span class="dv">1</span>)[<span class="dv">0</span>])<span class="sc">:.</span>{<span class="bu">int</span>(digits)}g<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>The executable chunks are Python. They fit the tree, the bagged forest, the random forest, and the Bernoulli boosting model described below, and they write the score files as <code>.pkl</code>.</p>
+<p>This chapter fits four classifiers to the same customer table as Section 3.b, <code>data/raw/telco/telco_customers.csv</code>, and to the same <span class="math inline">\(70/30\)</span> split as the linear probability model, the logistic regression, and the neural network. The outcome is <code>Churn</code>. The predictors are every other column except <code>customerID</code>. The four scores are then read on the held-out customers together with the linear probability model, the logistic regression, and the neural network.</p>
+<section id="packages" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="packages"><span class="header-section-number">1</span> Packages</h2>
+<section id="rpart-one-classification-tree" class="level3" data-number="1.1">
+<h3 data-number="1.1" class="anchored" data-anchor-id="rpart-one-classification-tree"><span class="header-section-number">1.1</span> <code>rpart</code>: one classification tree</h3>
+<p><a href="https://cran.r-project.org/package=rpart"><code>rpart</code></a> (Therneau, Atkinson, and Ripley) fits a CART tree. It is a recommended package, so a standard R installation already contains it. The classification call used here is <code>rpart(Churn ~ ., data, method = "class")</code>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Argument</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>method = "class"</code></td>
+<td>The leaf stores a class probability. The default split criterion is the Gini index.</td>
+</tr>
+<tr class="even">
+<td><code>control = rpart.control(cp, xval, minsplit, minbucket)</code></td>
+<td><code>cp</code> is the cost-complexity parameter. <code>xval</code> is the number of folds in rpart’s own cross-validation. <code>minsplit</code> (default <span class="math inline">\(20\)</span>) is the smallest node that may be split. <code>minbucket</code> (default <span class="math inline">\(\lfloor \mathtt{minsplit}/3 \rfloor\)</span>) is the smallest leaf.</td>
+</tr>
+<tr class="odd">
+<td><code>predict(..., type = "prob")</code></td>
+<td>A matrix with one column per class. The column <code>Yes</code> is the leaf relative frequency of churn.</td>
+</tr>
+</tbody>
+</table>
+<p><code>prune(fit, cp)</code> returns the subtree on the cost-complexity path at that value of <code>cp</code>. <code>plot(fit); text(fit)</code> draws the tree with base graphics. This note uses <code>rpart.plot::rpart.plot()</code> for that drawing. <code>rpart.plot</code> is a separate package.</p>
+</section>
+<section id="randomforest-bagging-and-random-forests" class="level3" data-number="1.2">
+<h3 data-number="1.2" class="anchored" data-anchor-id="randomforest-bagging-and-random-forests"><span class="header-section-number">1.2</span> <code>randomForest</code>: bagging and random forests</h3>
+<p><a href="https://cran.r-project.org/package=randomForest"><code>randomForest</code></a> (Liaw and Wiener, from Breiman and Cutler’s Fortran) grows a forest of classification trees.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Argument</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ntree</code></td>
+<td>Number of trees. The object stores every tree, so a vote share after <span class="math inline">\(M\le \mathtt{ntree}\)</span> trees is a prefix of one fit.</td>
+</tr>
+<tr class="even">
+<td><code>mtry</code></td>
+<td>Number of covariates tried at each split. The default for classification is <span class="math inline">\(\lfloor \sqrt{q} \rfloor\)</span>, where <span class="math inline">\(q\)</span> is the number of covariates.</td>
+</tr>
+<tr class="odd">
+<td><code>nodesize</code></td>
+<td>Smallest leaf. The classification default is <span class="math inline">\(1\)</span>, so a tree is grown until every leaf is pure or no legal split remains.</td>
+</tr>
+<tr class="even">
+<td><code>replace</code>, <code>sampsize</code></td>
+<td>Defaults: a bootstrap sample of size equal to the number of rows passed to <code>randomForest</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>importance = TRUE</code></td>
+<td>Store the permutation importance <span class="math inline">\(I_j\)</span> and the Gini decrease. <span class="math inline">\(I_j\)</span> is defined in the next paragraph.</td>
+</tr>
+<tr class="even">
+<td><code>predict(..., type = "prob")</code></td>
+<td>Fraction of trees that vote <code>Yes</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>predict(..., predict.all = TRUE)</code></td>
+<td>That fraction, and the class vote of every tree.</td>
+</tr>
+</tbody>
+</table>
+<p><code>set.seed</code> before <code>randomForest</code> fixes the bootstrap samples and the covariates tried at each split.</p>
+<p><code>importance = TRUE</code> stores two summaries for each covariate <span class="math inline">\(j\)</span>. The Gini decrease adds up the Gini improvements at the splits that use <span class="math inline">\(j\)</span>. The other summary is a permutation importance, and it uses only out-of-bag rows. Tree <span class="math inline">\(b\)</span> is grown on a bootstrap sample. Write <span class="math inline">\(T_b(\mathbf{x})\)</span> for the class voted by tree <span class="math inline">\(b\)</span> at <span class="math inline">\(\mathbf{x}\)</span>, and write <span class="math inline">\(O_b\)</span> for the rows of the data passed to <code>randomForest</code> that this sample does not contain. Let <span class="math inline">\(e_b\)</span> be the misclassification rate of tree <span class="math inline">\(b\)</span> on <span class="math inline">\(O_b\)</span>: <span class="math display">\[
+e_b=\frac{1}{|O_b|}\sum_{i\in O_b}\mathbf{1}\{T_b(\mathbf{x}_i)\ne Y_i\}.
+\]</span> Permuting covariate <span class="math inline">\(j\)</span> means drawing a permutation of the values of covariate <span class="math inline">\(j\)</span> on the rows in <span class="math inline">\(O_b\)</span>, and leaving every other covariate as it is. Let <span class="math inline">\(\mathbf{x}_i^{(j)}\)</span> be row <span class="math inline">\(i\)</span> after that replacement. Let <span class="math inline">\(e_{b,j}\)</span> be the misclassification rate of the same tree after that replacement: <span class="math display">\[
+e_{b,j}=\frac{1}{|O_b|}\sum_{i\in O_b}\mathbf{1}\{T_b(\mathbf{x}_i^{(j)})\ne Y_i\}.
+\]</span> The increase <span class="math inline">\(e_{b,j}-e_b\)</span> is the rise in misclassification relative to the unpermuted out-of-bag rows of tree <span class="math inline">\(b\)</span>. With <span class="math inline">\(\mathtt{ntree}\)</span> the number of trees stored in the fitted object, the stored permutation importance is the average of those increases, <span class="math display">\[
+I_j=\frac{1}{\mathtt{ntree}}\sum_{b=1}^{\mathtt{ntree}}(e_{b,j}-e_b).
+\]</span> <code>importance(fit, scale = FALSE)[, "MeanDecreaseAccuracy"]</code> returns <span class="math inline">\(I_j\)</span> when the call sets <code>importance = TRUE</code>. The Gini column <code>MeanDecreaseGini</code> is stored for every forest, including a fit with <code>importance = FALSE</code>. It is written <span class="math inline">\(\mathrm{Gini}_j\)</span> in the random-forest section. On this sample the sets <span class="math inline">\(O_b\)</span> are the training rows left out of each bootstrap sample; that construction is written in the bagging section.</p>
+</section>
+<section id="gbm-gradient-boosting" class="level3" data-number="1.3">
+<h3 data-number="1.3" class="anchored" data-anchor-id="gbm-gradient-boosting"><span class="header-section-number">1.3</span> <code>gbm</code>: gradient boosting</h3>
+<p><a href="https://cran.r-project.org/package=gbm"><code>gbm</code></a> (Greenwell, Boehmke, Cunningham, and developers, from Friedman’s gradient boosting) adds regression trees one at a time to the logit of the churn probability. For a real number <span class="math inline">\(t\)</span>, <span class="math display">\[
+\sigma(t)=\frac{e^{t}}{1+e^{t}}.
+\]</span> After <span class="math inline">\(m\)</span> trees the fit is a real-valued function <span class="math inline">\(F_m\)</span>. The boosting section writes the recursion for <span class="math inline">\(F_m\)</span>. The value <span class="math inline">\(\sigma(F_m(\mathbf{x}))\)</span> is the predicted probability of churn at covariates <span class="math inline">\(\mathbf{x}\)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Argument</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>distribution = "bernoulli"</code></td>
+<td>The loss is the Bernoulli negative log-likelihood. The response must be numeric <span class="math inline">\(0/1\)</span>.</td>
+</tr>
+<tr class="even">
+<td><code>n.trees</code></td>
+<td>Number of trees added. <code>predict(..., n.trees = m, type = "response")</code> returns <span class="math inline">\(\sigma(F_m(\mathbf{x}))\)</span>.</td>
+</tr>
+<tr class="odd">
+<td><code>interaction.depth</code></td>
+<td>Number of splits in each tree. The value <span class="math inline">\(1\)</span> means each tree uses one covariate.</td>
+</tr>
+<tr class="even">
+<td><code>shrinkage</code></td>
+<td>The multiplier <span class="math inline">\(\nu\)</span> of each new tree.</td>
+</tr>
+<tr class="odd">
+<td><code>bag.fraction</code></td>
+<td>Fraction of the fitting rows drawn, without replacement, for each tree. This note fixes it at <span class="math inline">\(0.5\)</span>.</td>
+</tr>
+<tr class="even">
+<td><code>n.minobsinnode</code></td>
+<td>Smallest leaf. This note fixes it at <span class="math inline">\(10\)</span>.</td>
+</tr>
+<tr class="odd">
+<td><code>cv.folds</code></td>
+<td>gbm’s own cross-validation. Set to <span class="math inline">\(0\)</span> here. The validation slice defined below chooses the tuning constants.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="packages-that-fit-the-same-models-and-are-not-called" class="level3" data-number="1.4">
+<h3 data-number="1.4" class="anchored" data-anchor-id="packages-that-fit-the-same-models-and-are-not-called"><span class="header-section-number">1.4</span> Packages that fit the same models and are not called</h3>
+<ul>
+<li><a href="https://cran.r-project.org/package=ipred"><code>ipred</code></a> <code>bagging()</code> averages <code>rpart</code> class probabilities over bootstrap samples. The bagging score below is instead the vote share from <code>randomForest</code> with <code>mtry</code> equal to the number of covariates, so bagging and the random forest differ only by <code>mtry</code> and use the same vote.</li>
+<li><a href="https://cran.r-project.org/package=xgboost"><code>xgboost</code></a> minimises a regularised boosting loss, with trees grown by a histogram algorithm. The boosting score below is <code>gbm</code> with <code>distribution = "bernoulli"</code>.</li>
+<li><a href="https://cran.r-project.org/package=adabag"><code>adabag</code></a> fits AdaBoost.M1, which reweights misclassified rows, and also a bagging wrapper. AdaBoost is not the loss used below.</li>
+</ul>
+</section>
+<section id="packages-shared-with-the-other-notes" class="level3" data-number="1.5">
+<h3 data-number="1.5" class="anchored" data-anchor-id="packages-shared-with-the-other-notes"><span class="header-section-number">1.5</span> Packages shared with the other notes</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Package</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>here</code></td>
+<td>Project paths.</td>
+</tr>
+<tr class="even">
+<td><code>dplyr</code></td>
+<td>The calibration bins.</td>
+</tr>
+<tr class="odd">
+<td><code>ggplot2</code>, <code>tidyr</code></td>
+<td>Figures.</td>
+</tr>
+<tr class="even">
+<td><code>pROC</code></td>
+<td>ROC curves in <code>python/compare_methods/01_compare_on_test.py</code>.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="the-sample-and-the-four-scores" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="the-sample-and-the-four-scores"><span class="header-section-number">2</span> The sample and the four scores</h2>
+<p>Let <span class="math inline">\(Y_i=1\)</span> if customer <span class="math inline">\(i\)</span> churns and <span class="math inline">\(Y_i=0\)</span> otherwise. The function <span class="math inline">\(\sigma\)</span> is the logistic function defined above.</p>
+<p>In <code>python/01_prepare_data.py</code> the object <code>n</code> is <code>len(telco)</code>, the number of rows before the split. It is not a sample size of a loss.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(telco)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>test_frac <span class="ot">&lt;-</span> <span class="fl">0.30</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>test_id <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">seq_len</span>(n), <span class="at">size =</span> <span class="fu">floor</span>(test_frac <span class="sc">*</span> n))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><span class="math inline">\(\mathcal{I}_{\mathrm{test}}\)</span> is <code>test_id</code> and <span class="math inline">\(\mathcal{I}_{\mathrm{train}}\)</span> is its complement, with <span class="math inline">\(n_{\mathrm{train}}=|\mathcal{I}_{\mathrm{train}}|\)</span> and <span class="math inline">\(n_{\mathrm{test}}=|\mathcal{I}_{\mathrm{test}}|\)</span>. Inside the training rows, <code>python/trees/01_fit_trees.py</code> draws the validation indices with the same seed as the network note:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2027</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>val_n <span class="ot">&lt;-</span> <span class="fu">floor</span>(<span class="fl">0.20</span> <span class="sc">*</span> <span class="fu">nrow</span>(train_fac))</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>tree_val_id <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(train_fac)), <span class="at">size =</span> val_n)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>fit_fac <span class="ot">&lt;-</span> train_fac[<span class="sc">-</span>tree_val_id, , drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>val_fac <span class="ot">&lt;-</span> train_fac[tree_val_id, , drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><span class="math inline">\(\mathcal{I}_{\mathrm{val}}\)</span> is <code>tree_val_id</code> and <span class="math inline">\(\mathcal{I}_{\mathrm{fit}}=\mathcal{I}_{\mathrm{train}}\setminus\mathcal{I}_{\mathrm{val}}\)</span>, with <span class="math inline">\(n_{\mathrm{val}}=|\mathcal{I}_{\mathrm{val}}|\)</span> and <span class="math inline">\(n_{\mathrm{fit}}=|\mathcal{I}_{\mathrm{fit}}|\)</span>. This slice is used to choose the cost-complexity penalty of the single tree and the triple <span class="math inline">\((D,\nu,M)\)</span> of the boosting fit. Bagging and the random forest are grown on every row of <span class="math inline">\(\mathcal{I}_{\mathrm{train}}\)</span>. Their number of trees, and <span class="math inline">\(m_{\mathrm{try}}\)</span> for the forest, are chosen by the out-of-bag Brier score <span class="math inline">\(B_{\mathrm{oob}}\)</span> defined in the bagging section. Rows in <span class="math inline">\(\mathcal{I}_{\mathrm{test}}\)</span> are not used to grow a model or to choose <span class="math inline">\(\mathtt{cp}\)</span>, <span class="math inline">\(M\)</span>, <span class="math inline">\(m_{\mathrm{try}}\)</span>, <span class="math inline">\(D\)</span>, or <span class="math inline">\(\nu\)</span>.</p>
+<p>Let <span class="math inline">\(q\)</span> be the number of covariates, the columns other than <code>Churn</code>. Here <span class="math inline">\(q=19\)</span>. A factor counts as one covariate. This is not the count of dummy columns used by the neural network.</p>
+<p>For a sample <span class="math inline">\(\mathcal{S}\)</span> with <span class="math inline">\(n_{\mathcal{S}}=|\mathcal{S}|\)</span> and a score <span class="math inline">\(\hat p\)</span>, <span class="math display">\[
+B_{\mathcal{S}}(\hat p)=\frac{1}{n_{\mathcal{S}}}\sum_{i\in\mathcal{S}}(\hat p_i-y_i)^2.
+\]</span> <span class="math inline">\(B_{\mathrm{val}}\)</span> means <span class="math inline">\(B_{\mathcal{I}_{\mathrm{val}}}\)</span>. It is the criterion for the tree and for boosting. The standard error of that Brier score uses the squared errors <span class="math inline">\(e_i=(\hat p_i-y_i)^2\)</span> on <span class="math inline">\(\mathcal{I}_{\mathrm{val}}\)</span>: <span class="math display">\[
+\mathrm{SE}=\frac{s_e}{\sqrt{n_{\mathrm{val}}}},
+\]</span> with <span class="math inline">\(s_e\)</span> their sample standard deviation (<code>brier_se()</code>).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symbol</th>
+<th>Score on a customer with covariates <span class="math inline">\(\mathbf{x}\)</span></th>
+<th>Code</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\hat p^{\mathrm{tree}}(\mathbf{x})\)</span></td>
+<td>Leaf relative frequency of <span class="math inline">\(Y=1\)</span> in one pruned <code>rpart</code> tree</td>
+<td><code>rpart_probability()</code></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\hat p^{\mathrm{bag}}(\mathbf{x})\)</span></td>
+<td>Fraction of bagged trees that vote Yes. <code>mtry</code> <span class="math inline">\(= q\)</span></td>
+<td><code>rf_probability()</code></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\hat p^{\mathrm{rf}}(\mathbf{x})\)</span></td>
+<td>Fraction of forest trees that vote Yes. <code>mtry</code> <span class="math inline">\(&lt; q\)</span></td>
+<td><code>rf_probability()</code></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\hat p^{\mathrm{boost}}(\mathbf{x})\)</span></td>
+<td><span class="math inline">\(\sigma(F_M(\mathbf{x}))\)</span> from a bernoulli <code>gbm</code> fit</td>
+<td><code>gbm_probability()</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>as_churn_factor()</code> codes <code>Churn</code> as a factor with levels <code>No</code>, <code>Yes</code>, for <code>rpart</code> and <code>randomForest</code>. <code>as_churn_numeric()</code> codes it as <span class="math inline">\(0/1\)</span> for <code>gbm</code>.</p>
+</section>
+<section id="one-classification-tree" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="one-classification-tree"><span class="header-section-number">3</span> One classification tree</h2>
+<p>On a node <span class="math inline">\(R\)</span>, write <span class="math inline">\(\hat\pi_R\)</span> for the proportion of rows in <span class="math inline">\(R\)</span> with <span class="math inline">\(Y=1\)</span>, among the rows used to grow the tree. The Gini index of the node is <span class="math display">\[
+G(R)=2\hat\pi_R(1-\hat\pi_R).
+\]</span> A split of <span class="math inline">\(R\)</span> into <span class="math inline">\(R_L\)</span> and <span class="math inline">\(R_R\)</span> is scored by the decrease <span class="math display">\[
+\frac{|R|}{n_{\mathcal{S}}}G(R)-\frac{|R_L|}{n_{\mathcal{S}}}G(R_L)-\frac{|R_R|}{n_{\mathcal{S}}}G(R_R),
+\]</span> where <span class="math inline">\(\mathcal{S}\)</span> is the sample passed to <code>rpart</code> (<span class="math inline">\(\mathcal{I}_{\mathrm{fit}}\)</span> during the search, <span class="math inline">\(\mathcal{I}_{\mathrm{train}}\)</span> at the refit). The split with the largest decrease is kept, among splits that respect <code>minsplit</code> and <code>minbucket</code>.</p>
+<p>The probability attached to a leaf <span class="math inline">\(R\)</span> is the relative frequency, not a class label: <span class="math display">\[
+\hat p^{\mathrm{tree}}(\mathbf{x})=\hat\pi_{R(\mathbf{x})}.
+\]</span> <code>rpart_probability()</code> reads that frequency:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">as.numeric</span>(<span class="fu">predict</span>(fit, <span class="at">newdata =</span> newdata, <span class="at">type =</span> <span class="st">"prob"</span>)[, <span class="st">"Yes"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The tree grown in the search uses two controls, <code>cp = 0.001</code> and <code>xval = 0</code>:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rpart.control</span>(<span class="at">cp =</span> <span class="fl">0.001</span>, <span class="at">xval =</span> <span class="dv">0</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><code>xval</code> is the number of folds in the cross-validation that rpart would otherwise run by itself and report as the column <code>xerror</code>. The default is <span class="math inline">\(10\)</span> folds. Setting <code>xval = 0</code> means that column is not computed. The penalty kept below is still selected. It is the value on the cost-complexity path with the smallest <span class="math inline">\(B_{\mathrm{val}}\)</span>. That selection uses <span class="math inline">\(\mathcal{I}_{\mathrm{val}}\)</span> once. It is not the average of the folds inside <code>rpart</code>.</p>
+<p>The quantity that <code>cp</code> penalises is not the Gini index. On <span class="math inline">\(\mathcal{I}_{\mathrm{fit}}\)</span>, let <span class="math inline">\(T_1\)</span> be the tree with one leaf and no split, and let <span class="math inline">\(n_t\)</span> be the number of fitting rows in a leaf <span class="math inline">\(t\)</span>. If that leaf is labelled by its majority class, its misclassification rate is <span class="math inline">\(1-\max(\hat\pi_t,1-\hat\pi_t)\)</span>. The resubstitution risk of a tree <span class="math inline">\(T\)</span> is <span class="math display">\[
+R(T)=\sum_{t\,\mathrm{leaf\,of\,}T}\frac{n_t}{n_{\mathrm{fit}}}\bigl(1-\max(\hat\pi_t,1-\hat\pi_t)\bigr).
+\]</span> <span class="math inline">\(R(T_1)\)</span> is the misclassification rate of the majority class on <span class="math inline">\(\mathcal{I}_{\mathrm{fit}}\)</span>. Write <span class="math inline">\(n_{\mathrm{split}}(T)\)</span> for the number of splits in <span class="math inline">\(T\)</span>. The cost complexity used by <code>rpart</code> is <span class="math display">\[
+R_{\mathrm{cp}}(T)=R(T)+\mathrm{cp}\cdot n_{\mathrm{split}}(T)\cdot R(T_1).
+\]</span> A split that produces a tree <span class="math inline">\(T'\)</span> from a tree <span class="math inline">\(T\)</span> is not pursued when <span class="math display">\[
+R(T)-R(T')&lt;\mathrm{cp}\cdot R(T_1).
+\]</span> With the control <code>cp = 0.001</code>, the grown tree <span class="math inline">\(T_+\)</span> therefore contains only splits that decrease <span class="math inline">\(R\)</span> by at least <span class="math inline">\(0.001\,R(T_1)\)</span>. The Gini index still decides which legal split is best. The penalty <span class="math inline">\(\mathrm{cp}\)</span> decides which of those splits are small enough to be dropped.</p>
+<p>As the penalty runs from <span class="math inline">\(0\)</span> to <span class="math inline">\(\infty\)</span>, one can show that the subtree of <span class="math inline">\(T_+\)</span> that minimises <span class="math inline">\(R_{\mathrm{cp}}\)</span> changes only at isolated values of <span class="math inline">\(\mathrm{cp}\)</span>. The result is a nested path of subtrees, from <span class="math inline">\(T_+\)</span> down to <span class="math inline">\(T_1\)</span>. <code>rpart</code> records that path in <code>tree_grown$cptable</code>. The column <code>CP</code> holds one penalty per subtree. For each such number the validation Brier of the pruned leaf frequencies is</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>pruned <span class="ot">&lt;-</span> <span class="fu">prune</span>(tree_grown, <span class="at">cp =</span> cp)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>p_val <span class="ot">&lt;-</span> <span class="fu">rpart_probability</span>(pruned, val_fac)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">brier_score</span>(y_val, p_val)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><code>prune(tree_grown, cp = cp)</code> collapses every split whose recorded complexity is at most <code>cp</code>, and returns the subtree on this path that minimises <span class="math inline">\(R_{\mathrm{cp}}\)</span> at that penalty. The chosen row minimises <span class="math inline">\(B_{\mathrm{val}}\)</span>, and breaks a tie toward the larger <code>cp</code>, which is the smaller tree:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>tree_selection[<span class="fu">order</span>(tree_selection<span class="sc">$</span>val_brier, <span class="sc">-</span>tree_selection<span class="sc">$</span>cp), ][<span class="dv">1</span>, ]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The final tree is grown again on <span class="math inline">\(\mathcal{I}_{\mathrm{train}}\)</span> with the same <code>cp</code> floor <span class="math inline">\(0.001\)</span>, then pruned at the chosen <code>cp</code>. The number of leaves can differ from the number on <span class="math inline">\(\mathcal{I}_{\mathrm{fit}}\)</span>, because <span class="math inline">\(R\)</span> and the splits are recomputed on <span class="math inline">\(\mathcal{I}_{\mathrm{train}}\)</span>.</p>
+</section>
+<section id="bagging" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="bagging"><span class="header-section-number">4</span> Bagging</h2>
+<p>The bagging forest is grown on <span class="math inline">\(\mathcal{I}_{\mathrm{train}}\)</span>, not on <span class="math inline">\(\mathcal{I}_{\mathrm{fit}}\)</span>. There is no second validation slice inside this fit. Each tree has its own bootstrap sample, and the rows left out of that sample are the rows used to score the tree.</p>
+<p>Bootstrap sample <span class="math inline">\(\mathcal{S}_b\)</span> is drawn from <span class="math inline">\(\mathcal{I}_{\mathrm{train}}\)</span> with replacement. Its size is <span class="math inline">\(n_{\mathrm{train}}\)</span>: the same customer can be drawn more than once, and the number of draws is <span class="math inline">\(n_{\mathrm{train}}\)</span>. In the call this size is <code>sampsize = nrow(train_fac)</code>.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">randomForest</span>(</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  Churn <span class="sc">~</span> .,</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> train_fac,</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">ntree =</span> <span class="dv">500</span>,</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">mtry =</span> p_cov,</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">replace =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">sampsize =</span> <span class="fu">nrow</span>(train_fac),</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">keep.inbag =</span> <span class="cn">TRUE</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><code>mtry</code> <span class="math inline">\(= q\)</span>, so every covariate is available at every split, and <code>nodesize</code> <span class="math inline">\(= 1\)</span>. <code>keep.inbag = TRUE</code> stores the matrix <code>fit$inbag</code>. The entry <code>inbag[i, b]</code> is the number of times training customer <span class="math inline">\(i\)</span> was drawn into <span class="math inline">\(\mathcal{S}_b\)</span>. Customer <span class="math inline">\(i\)</span> is out of bag for tree <span class="math inline">\(b\)</span> when that count is <span class="math inline">\(0\)</span>. The out-of-bag set of tree <span class="math inline">\(b\)</span> is <span class="math display">\[
+O_b=\{i\in\mathcal{I}_{\mathrm{train}}:\mathtt{inbag}[i,b]=0\}.
+\]</span> Tree <span class="math inline">\(b\)</span> was not grown on any row in <span class="math inline">\(O_b\)</span>. Those rows are the validation rows of tree <span class="math inline">\(b\)</span>. A customer who is out of bag for one tree can be inside <span class="math inline">\(\mathcal{S}_{b'}\)</span> for another tree. The probability that one draw misses customer <span class="math inline">\(i\)</span> is <span class="math inline">\(1-1/n_{\mathrm{train}}\)</span>. Across the <span class="math inline">\(n_{\mathrm{train}}\)</span> draws, <span class="math display">\[
+P(i\in O_b)=\Bigl(1-\frac{1}{n_{\mathrm{train}}}\Bigr)^{n_{\mathrm{train}}},
+\]</span> which is close to <span class="math inline">\(0.368\)</span> at <span class="math inline">\(n_{\mathrm{train}}=4931\)</span>.</p>
+<p>Let <span class="math inline">\(T_b(\mathbf{x})\in\{\mathrm{No},\mathrm{Yes}\}\)</span> be the class vote of tree <span class="math inline">\(b\)</span>: the majority class in the leaf that contains <span class="math inline">\(\mathbf{x}\)</span>. For a customer who was not in the training data, every one of the <span class="math inline">\(M\)</span> trees is eligible, and the bagging score is <span class="math display">\[
+\hat p^{\mathrm{bag}}(\mathbf{x})
+=\frac{1}{M}\sum_{b=1}^{M}\mathbf{1}\{T_b(\mathbf{x})=\mathrm{Yes}\}.
+\]</span> This is the score used on <span class="math inline">\(\mathcal{I}_{\mathrm{test}}\)</span>. It is not the average of the leaf frequencies <span class="math inline">\(\hat\pi_{R_b(\mathbf{x})}\)</span>. A tree with <code>nodesize</code> <span class="math inline">\(= 1\)</span> has pure leaves, so its leaf frequency is <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span> and the vote equals that frequency.</p>
+<p>For a training customer the same average would count trees that were grown on that customer. The out-of-bag score at <span class="math inline">\(M\)</span> trees uses only the trees that missed the customer. Write <span class="math display">\[
+n_i(M)=\sum_{b=1}^{M}\mathbf{1}\{i\in O_b\}
+\]</span> for the number of the first <span class="math inline">\(M\)</span> trees that left <span class="math inline">\(i\)</span> out. When <span class="math inline">\(n_i(M)&gt;0\)</span>, <span class="math display">\[
+\hat p^{\mathrm{oob}}_i(M)
+=\frac{1}{n_i(M)}\sum_{b=1}^{M}\mathbf{1}\{i\in O_b\}\,\mathbf{1}\{T_b(\mathbf{x}_i)=\mathrm{Yes}\}.
+\]</span> Let <span class="math inline">\(n_{\mathrm{oob}}(M)\)</span> be the number of training customers with <span class="math inline">\(n_i(M)&gt;0\)</span>. The out-of-bag Brier score is <span class="math display">\[
+B_{\mathrm{oob}}(M)
+=\frac{1}{n_{\mathrm{oob}}(M)}
+\sum_{i\in\mathcal{I}_{\mathrm{train}}:\,n_i(M)&gt;0}
+\bigl(\hat p^{\mathrm{oob}}_i(M)-y_i\bigr)^2.
+\]</span> This is the validation criterion for bagging. It is not <span class="math inline">\(B_{\mathrm{val}}=B_{\mathcal{I}_{\mathrm{val}}}\)</span>. The rows that enter the sum are training rows, but each squared error uses only trees for which that row was out of bag. <code>oob_vote_share_path()</code> builds <span class="math inline">\(\hat p^{\mathrm{oob}}_i(M)\)</span> for <span class="math inline">\(M=1,\ldots,500\)</span> from one forest:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>votes <span class="ot">&lt;-</span> <span class="fu">predict</span>(fit, <span class="at">newdata =</span> data, <span class="at">predict.all =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>individual</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>oob <span class="ot">&lt;-</span> fit<span class="sc">$</span>inbag <span class="sc">==</span> <span class="dv">0</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>yes_oob <span class="ot">&lt;-</span> (votes <span class="sc">==</span> <span class="st">"Yes"</span>) <span class="sc">&amp;</span> oob</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>c_yes <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">apply</span>(yes_oob, <span class="dv">1</span>L, cumsum))</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>c_n <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">apply</span>(oob, <span class="dv">1</span>L, cumsum))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Column <span class="math inline">\(M\)</span> of <code>c_yes / c_n</code>, on the rows where <code>c_n</code> is positive, is <span class="math inline">\(\hat p^{\mathrm{oob}}_i(M)\)</span>. <code>brier_along_oob()</code> returns <span class="math inline">\(B_{\mathrm{oob}}(M)\)</span>. The chosen <span class="math inline">\(M\)</span> minimises <span class="math inline">\(B_{\mathrm{oob}}(M)\)</span> and breaks a tie toward the smaller <span class="math inline">\(M\)</span>. The standard error is <span class="math inline">\(s_e/\sqrt{n_{\mathrm{oob}}(M)}\)</span>, where <span class="math inline">\(s_e\)</span> is the sample standard deviation of the squared errors that enter <span class="math inline">\(B_{\mathrm{oob}}(M)\)</span>. The seed of this forest is <code>set.seed(31000)</code>, and the forest has <span class="math inline">\(\mathtt{ntree}=500\)</span> trees. The test score uses the first <span class="math inline">\(M\)</span> of those trees, through <code>vote_share_at()</code>. There is no second forest.</p>
+<p><code>predict(fit, newdata = train_fac)</code> averages trees that contain the training row as well as trees that do not. The Brier score of that prediction on <span class="math inline">\(\mathcal{I}_{\mathrm{train}}\)</span> is not <span class="math inline">\(B_{\mathrm{oob}}(M)\)</span>.</p>
+</section>
+<section id="random-forest" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="random-forest"><span class="header-section-number">5</span> Random forest</h2>
+<p>A random forest is the same construction on <span class="math inline">\(\mathcal{I}_{\mathrm{train}}\)</span>, with the same bootstrap size <span class="math inline">\(n_{\mathrm{train}}\)</span> and the same out-of-bag score <span class="math inline">\(B_{\mathrm{oob}}(M)\)</span>. At each split, <span class="math inline">\(m_{\mathrm{try}}\)</span> covariates are drawn at random and the Gini search is restricted to those covariates. The score on a new customer is again the vote share of the first <span class="math inline">\(M\)</span> trees. The grid is <span class="math inline">\(m_{\mathrm{try}}\in\{2,4,6,8,12\}\)</span> and <span class="math inline">\(M\in\{1,\ldots,500\}\)</span>. Bagging is the case <span class="math inline">\(m_{\mathrm{try}}=q=19\)</span>, so it is not repeated inside this grid. <span class="math inline">\(\lfloor\sqrt{19}\rfloor=4\)</span> is one of the grid values; it is not imposed as the choice.</p>
+<p>Each <span class="math inline">\(m_{\mathrm{try}}\)</span> is one <code>randomForest</code> call with <code>ntree = 500</code>, <code>keep.inbag = TRUE</code>, <code>importance = TRUE</code>, and seed <code>32000 + mtry</code>. The pair <span class="math inline">\((m_{\mathrm{try}}, M)\)</span> minimises <span class="math inline">\(B_{\mathrm{oob}}(M)\)</span>, then breaks ties toward the smaller <span class="math inline">\(M\)</span>, then toward the smaller <span class="math inline">\(m_{\mathrm{try}}\)</span>. The forest that wins is the one whose test score and permutation importance are reported. It is not refit.</p>
+<p>On that forest, <span class="math inline">\(I_j\)</span> is the permutation importance defined in the package section. The sums that define <span class="math inline">\(e_b\)</span> and <span class="math inline">\(e_{b,j}\)</span> run over <span class="math inline">\(O_b\)</span>, the training rows left out of <span class="math inline">\(\mathcal{S}_b\)</span>, and over no other rows. Tree <span class="math inline">\(b\)</span> was grown on <span class="math inline">\(\mathcal{S}_b\)</span>, so a misclassification rate computed on <span class="math inline">\(\mathcal{S}_b\)</span> is a rate on rows used to grow the tree. Both <span class="math inline">\(e_b\)</span> and <span class="math inline">\(e_{b,j}\)</span> are computed on <span class="math inline">\(O_b\)</span>, where tree <span class="math inline">\(b\)</span> did not see the row. <code>importance(rf_fit, scale = FALSE)[, "MeanDecreaseAccuracy"]</code> is <span class="math inline">\(I_j\)</span> for the <span class="math inline">\(\mathtt{ntree}=500\)</span> trees stored in <code>rf_fit</code>. The argument <code>scale = FALSE</code> keeps the average in the definition of <span class="math inline">\(I_j\)</span>; <code>scale = TRUE</code> would divide each <span class="math inline">\(I_j\)</span> by the standard deviation of the <span class="math inline">\(500\)</span> increases <span class="math inline">\((e_{b,j}-e_b)\)</span>. The churn score <span class="math inline">\(\hat p^{\mathrm{rf}}\)</span> averages the first <span class="math inline">\(M\)</span> of those trees, the <span class="math inline">\(M\)</span> that minimises <span class="math inline">\(B_{\mathrm{oob}}(M)\)</span>. When that <span class="math inline">\(M\)</span> is smaller than <span class="math inline">\(500\)</span>, <span class="math inline">\(I_j\)</span> still averages all <span class="math inline">\(500\)</span> trees.</p>
+<p>The permutation is a way to break covariate <span class="math inline">\(j\)</span> without refitting the tree. On <span class="math inline">\(O_b\)</span>, the values of covariate <span class="math inline">\(j\)</span> are reassigned among the same customers. The list of values is unchanged. What changes is which customer carries which value, so covariate <span class="math inline">\(j\)</span> is no longer aligned with <span class="math inline">\(Y_i\)</span> or with the other covariates of the same row. A split that reads covariate <span class="math inline">\(j\)</span> can send customer <span class="math inline">\(i\)</span> into another leaf, and the vote can change. The increase contributed by tree <span class="math inline">\(b\)</span> is the average of those changes of the error indicator, <span class="math display">\[
+e_{b,j}-e_b
+=\frac{1}{|O_b|}\sum_{i\in O_b}\Big(
+\mathbf{1}\{T_b(\mathbf{x}_i^{(j)})\ne Y_i\}
+-\mathbf{1}\{T_b(\mathbf{x}_i)\ne Y_i\}
+\Big).
+\]</span> A positive term is an out-of-bag customer whose vote was correct before the permutation and wrong after it. A negative term is a customer whose vote was wrong before and correct after. <span class="math inline">\(I_j\)</span> is the average of <span class="math inline">\(e_{b,j}-e_b\)</span> over the stored trees, so it is the net change in the out-of-bag misclassification rate. If <span class="math inline">\(I_j=0.02\)</span>, scrambling covariate <span class="math inline">\(j\)</span> adds about two mistakes per hundred out-of-bag customers. The covariate matters for the vote to the extent that the customer’s own value, rather than a value taken from another out-of-bag customer, keeps that vote equal to <span class="math inline">\(Y_i\)</span>. If tree <span class="math inline">\(b\)</span> has no split on covariate <span class="math inline">\(j\)</span>, every path stays the same, <span class="math inline">\(e_{b,j}=e_b\)</span>, and that tree adds <span class="math inline">\(0\)</span> to <span class="math inline">\(I_j\)</span>.</p>
+<p>The other stored summary is the Gini decrease. It uses the splits, not the out-of-bag rows. For one split, the decrease is the same weighted drop in <span class="math inline">\(G(R)\)</span> as in the classification tree. Write <span class="math inline">\(\Delta_s\)</span> for that drop at split <span class="math inline">\(s\)</span>, computed on the bootstrap sample of the tree, and write <span class="math inline">\(\mathcal{P}_b(j)\)</span> for the set of splits of tree <span class="math inline">\(b\)</span> that select covariate <span class="math inline">\(j\)</span>. Then <span class="math display">\[
+\mathrm{Gini}_j
+=\frac{1}{\mathtt{ntree}}\sum_{b=1}^{\mathtt{ntree}}\sum_{s\in\mathcal{P}_b(j)}\Delta_s.
+\]</span> <code>importance(rf_fit, scale = FALSE)[, "MeanDecreaseGini"]</code> returns <span class="math inline">\(\mathrm{Gini}_j\)</span> for the forest. The bagging fit stores the same column, because every bagged tree is also grown by the Gini split, and <code>importance = FALSE</code> still records it. <code>importance(bag_fit)[, "MeanDecreaseGini"]</code> is <span class="math inline">\(\mathrm{Gini}_j\)</span> with the average taken over the <span class="math inline">\(500\)</span> stored bagged trees and with <span class="math inline">\(m_{\mathrm{try}}=q\)</span>. The assessment section draws that bar chart for bagging and for the forest. Each legend is the method name, in that method’s colour. Both Gini charts, and the <span class="math inline">\(I_j\)</span> chart, average all <span class="math inline">\(500\)</span> stored trees. The churn scores use the first <span class="math inline">\(M\)</span> of those trees.</p>
+<p><span class="math inline">\(I_j\)</span> is not in the bagging object. <code>importance = TRUE</code> is what asks <code>randomForest</code> to permute out-of-bag rows, and only the forest calls set it. The third bar chart is <span class="math inline">\(I_j\)</span> for the random forest.</p>
+<p>The same difference <span class="math inline">\(e_{b,j}-e_b\)</span> is defined when <span class="math inline">\(m_{\mathrm{try}}=q\)</span>. It is computed in this note only for the forest. Bagging offers every covariate at every split, so the Gini decrease already sums the improvements of the covariates that won a comparison against all <span class="math inline">\(q\)</span> of them. The forest offers only <span class="math inline">\(m_{\mathrm{try}}&lt;q\)</span> covariates at a split. A covariate can be left out of that draw at a node where it would have cut the Gini index, and the Gini decrease then has no term for that node. Once the tree is grown, the permutation changes covariate <span class="math inline">\(j\)</span> on <span class="math inline">\(O_b\)</span> whether or not the draw offered it, and <span class="math inline">\(e_{b,j}-e_b\)</span> is the rise in misclassification. The forest calls set <code>importance = TRUE</code>. The bagging call does not.</p>
+</section>
+<section id="boosting" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="boosting"><span class="header-section-number">6</span> Boosting</h2>
+<p>On <span class="math inline">\(\mathcal{I}_{\mathrm{fit}}\)</span>, the bernoulli loss at a function <span class="math inline">\(F\)</span> is the negative log-likelihood <span class="math display">\[
+\mathcal{L}_{\mathcal{I}_{\mathrm{fit}}}(F)
+=-\sum_{i\in\mathcal{I}_{\mathrm{fit}}}\Big(y_i\log \sigma(F(\mathbf{x}_i))+(1-y_i)\log\big(1-\sigma(F(\mathbf{x}_i))\big)\Big).
+\]</span> <code>gbm</code> starts from the constant <span class="math inline">\(F_0=\operatorname{logit}(\bar y_{\mathcal{I}_{\mathrm{fit}}})\)</span> and adds a regression tree <span class="math inline">\(f_m\)</span> fit to the gradient of <span class="math inline">\(\mathcal{L}_{\mathcal{I}_{\mathrm{fit}}}\)</span> at <span class="math inline">\(F_{m-1}\)</span>: <span class="math display">\[
+F_m(\mathbf{x})=F_{m-1}(\mathbf{x})+\nu f_m(\mathbf{x}),
+\qquad
+\hat p^{\mathrm{boost}}(\mathbf{x})=\sigma(F_M(\mathbf{x})).
+\]</span> The gradient contribution of row <span class="math inline">\(i\)</span> is <span class="math inline">\(y_i-\sigma(F_{m-1}(\mathbf{x}_i))\)</span>. <code>interaction.depth</code> <span class="math inline">\(D\)</span> is the number of splits in <span class="math inline">\(f_m\)</span>. <span class="math inline">\(D=1\)</span> means <span class="math inline">\(f_m\)</span> depends on one covariate. Each tree is fit on its own subset of <span class="math inline">\(\mathcal{I}_{\mathrm{fit}}\)</span>, the set <span class="math inline">\(\mathcal{A}_m\)</span> defined below. The refit on <span class="math inline">\(\mathcal{I}_{\mathrm{train}}\)</span> uses the same loss with the sum taken over <span class="math inline">\(\mathcal{I}_{\mathrm{train}}\)</span>, and each of its trees has its own subset of <span class="math inline">\(\mathcal{I}_{\mathrm{train}}\)</span>.</p>
+<p>That contribution is the negative derivative of one summand of the loss. Write <span class="math inline">\(\psi(y,F)=-y\log\sigma(F)-(1-y)\log\big(1-\sigma(F)\big)\)</span>. Then <span class="math inline">\(\partial\psi/\partial F=\sigma(F)-y\)</span>, and the working response on row <span class="math inline">\(i\)</span> is <span class="math display">\[
+z_i
+=-\frac{\partial\psi}{\partial F}\big(y_i,F_{m-1}(\mathbf{x}_i)\big)
+=y_i-\sigma\big(F_{m-1}(\mathbf{x}_i)\big).
+\]</span> At step <span class="math inline">\(m\)</span>, <code>gbm</code> draws a subset <span class="math inline">\(\mathcal{A}_m\subset\mathcal{I}_{\mathrm{fit}}\)</span> and fits the regression tree only to the pairs <span class="math inline">\((\mathbf{x}_i,z_i)\)</span> with <span class="math inline">\(i\in\mathcal{A}_m\)</span>. The draw is without replacement and <span class="math display">\[
+|\mathcal{A}_m|=\lfloor 0.5\,n_{\mathrm{fit}}\rfloor.
+\]</span> Every fitting customer has the same probability of being included, and no customer is included twice. This is the argument <code>bag.fraction</code> <span class="math inline">\(= 0.5\)</span>. It is not a bootstrap sample of size <span class="math inline">\(n_{\mathrm{fit}}\)</span>, and it is not <span class="math inline">\(\mathcal{I}_{\mathrm{val}}\)</span>. A customer in <span class="math inline">\(\mathcal{I}_{\mathrm{fit}}\setminus\mathcal{A}_m\)</span> still has a working response <span class="math inline">\(z_i\)</span>, computed from <span class="math inline">\(F_{m-1}\)</span> on every fitting row, but that customer does not enter the sums that choose the splits or the leaf constants of tree <span class="math inline">\(m\)</span>. The function <span class="math inline">\(f_m\)</span> is then evaluated at every <span class="math inline">\(\mathbf{x}\)</span>, so the update <span class="math inline">\(F_m=F_{m-1}+\nu f_m\)</span> also moves the probability of the customers left out of <span class="math inline">\(\mathcal{A}_m\)</span>. A new subset is drawn at the next step.</p>
+<p>The random half is there so that successive trees are not all fit to the same rows. If every tree used all of <span class="math inline">\(\mathcal{I}_{\mathrm{fit}}\)</span>, each correction would follow the residuals of one fixed sample. Changing <span class="math inline">\(\mathcal{A}_m\)</span> at each step makes <span class="math inline">\(f_m\)</span> depend on a different half, and the sum <span class="math inline">\(\nu f_1+\cdots+\nu f_M\)</span> varies less from one sample to another. The fraction <span class="math inline">\(0.5\)</span> is fixed in this note. The grid does not choose it. A candidate split is scored by the decrease in the residual sum of squares of <span class="math inline">\(z\)</span>, <span class="math display">\[
+\sum_{i\in R}(z_i-\bar z_R)^2
+-\sum_{i\in R_L}(z_i-\bar z_{R_L})^2
+-\sum_{i\in R_R}(z_i-\bar z_{R_R})^2,
+\]</span> where <span class="math inline">\(\bar z_R\)</span> is the mean of <span class="math inline">\(z_i\)</span> on the node <span class="math inline">\(R\)</span> and the sums run over <span class="math inline">\(i\in\mathcal{A}_m\)</span> in the node. The tree keeps the split with the largest decrease, with at most <span class="math inline">\(D\)</span> splits in total and at least <code>n.minobsinnode</code> <span class="math inline">\(= 10\)</span> rows of <span class="math inline">\(\mathcal{A}_m\)</span> in a leaf. The leaves of this tree are regions <span class="math inline">\(R_{m,1},\ldots,R_{m,K}\)</span> with <span class="math inline">\(K\le D+1\)</span>.</p>
+<p>The constant written in leaf <span class="math inline">\(k\)</span> is the Newton step for one common addition to <span class="math inline">\(F_{m-1}\)</span> on that leaf. The second derivative of <span class="math inline">\(\psi\)</span> in <span class="math inline">\(F\)</span> is <span class="math inline">\(\sigma(F)\big(1-\sigma(F)\big)\)</span>, so <span class="math display">\[
+\rho_{m,k}
+=\frac{\sum_{i\in R_{m,k}}\big(y_i-\sigma(F_{m-1}(\mathbf{x}_i))\big)}
+{\sum_{i\in R_{m,k}}\sigma\big(F_{m-1}(\mathbf{x}_i)\big)\big(1-\sigma(F_{m-1}(\mathbf{x}_i))\big)}.
+\]</span> The two sums use the rows of <span class="math inline">\(\mathcal{A}_m\)</span> in the leaf. Then <span class="math inline">\(f_m(\mathbf{x})=\rho_{m,k(\mathbf{x})}\)</span>, with <span class="math inline">\(k(\mathbf{x})\)</span> the leaf that contains <span class="math inline">\(\mathbf{x}\)</span>, and <span class="math inline">\(F_m=F_{m-1}+\nu f_m\)</span> multiplies that constant by <code>shrinkage</code>. In the call below, <code>distribution = "bernoulli"</code> selects <span class="math inline">\(\psi\)</span>, <code>bag.fraction</code> <span class="math inline">\(= 0.5\)</span> is the fraction that sets <span class="math inline">\(|\mathcal{A}_m|\)</span>, <code>interaction.depth</code> is <span class="math inline">\(D\)</span>, and <code>shrinkage</code> is <span class="math inline">\(\nu\)</span>.</p>
+<p><span class="math inline">\(z_i&gt;0\)</span> when <span class="math inline">\(y_i&gt;\sigma(F_{m-1}(\mathbf{x}_i))\)</span>, so the current probability is below the observed label, and <span class="math inline">\(z_i&lt;0\)</span> when the current probability is above the label. The squared-error splits put into one leaf customers whose covariates fall in the same region and whose residuals <span class="math inline">\(z_i\)</span> point the same way. When the numerator of <span class="math inline">\(\rho_{m,k}\)</span> is positive, <span class="math inline">\(\nu\rho_{m,k}&gt;0\)</span>: <span class="math inline">\(F\)</span> increases on that leaf and <span class="math inline">\(\sigma(F)\)</span> rises for every customer who falls there. The next working response is built from <span class="math inline">\(F_m\)</span>, so it is the gap left by this step. A classification tree partitions the labels <span class="math inline">\(y_i\)</span> once. Each boosting tree partitions the remaining gap <span class="math inline">\(y_i-\sigma(F_{m-1}(\mathbf{x}_i))\)</span>, and <span class="math inline">\(\nu&lt;1\)</span> leaves part of that gap for the following tree to split.</p>
+<p>The grid is <span class="math inline">\(D\in\{1,2,3\}\)</span>, <span class="math inline">\(\nu\in\{0.01,0.05,0.1\}\)</span>, and <span class="math inline">\(M\in\{25,50,\ldots,1000\}\)</span>. One <code>gbm</code> fit with <code>n.trees = 1000</code> produces the whole path in <span class="math inline">\(M\)</span> for a fixed <span class="math inline">\((D,\nu)\)</span>:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gbm</span>(</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  Churn <span class="sc">~</span> .,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> fit_num,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">distribution =</span> <span class="st">"bernoulli"</span>,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">n.trees =</span> <span class="dv">1000</span>,</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">interaction.depth =</span> depth,</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">shrinkage =</span> shrinkage,</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">bag.fraction =</span> <span class="fl">0.5</span>,</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">n.minobsinnode =</span> <span class="dv">10</span>,</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">cv.folds =</span> <span class="dv">0</span>,</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">n.cores =</span> <span class="dv">1</span>,</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">verbose =</span> <span class="cn">FALSE</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The seed of the pair <span class="math inline">\((D,\nu)\)</span> is <code>33000 + 100 * depth + round(1000 * shrinkage)</code>. <code>predict(..., n.trees = boost_M_grid, type = "response")</code> returns <span class="math inline">\(\sigma(F_M)\)</span> at each <span class="math inline">\(M\)</span> on the grid. The triple <span class="math inline">\((D,\nu,M)\)</span> minimises <span class="math inline">\(B_{\mathrm{val}}\)</span>, then breaks ties toward the smaller <span class="math inline">\(M\)</span>, then the smaller <span class="math inline">\(D\)</span>, then the smaller <span class="math inline">\(\nu\)</span>. The refit on <span class="math inline">\(\mathcal{I}_{\mathrm{train}}\)</span> uses <code>set.seed(43000)</code> and <code>n.trees</code> equal to the chosen <span class="math inline">\(M\)</span>.</p>
+</section>
+<section id="what-is-chosen" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="what-is-chosen"><span class="header-section-number">7</span> What is chosen</h2>
+<div id="fit-trees" class="cell" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> _bootstrap <span class="im">import</span> load_script</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>_mod <span class="op">=</span> load_script(<span class="st">"trees/01_fit_trees.py"</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="bu">globals</span>().update({k: v <span class="cf">for</span> k, v <span class="kw">in</span> <span class="bu">vars</span>(_mod).items() <span class="cf">if</span> <span class="kw">not</span> k.startswith(<span class="st">"_"</span>)})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Tree tuning: 3945 fitting rows, 986 validation rows, 19 covariates. Test set is held out (2112 rows).
+Bagging: 500 trees
+  trees 100/500
+  trees 200/500
+  trees 300/500
+  trees 400/500
+  trees 500/500
+Forest tuning mtry = 2, ntree = 500
+  trees 100/500
+  trees 200/500
+  trees 300/500
+  trees 400/500
+  trees 500/500
+Forest tuning mtry = 4, ntree = 500
+  trees 100/500
+  trees 200/500
+  trees 300/500
+  trees 400/500
+  trees 500/500
+Forest tuning mtry = 6, ntree = 500
+  trees 100/500
+  trees 200/500
+  trees 300/500
+  trees 400/500
+  trees 500/500
+Forest tuning mtry = 8, ntree = 500
+  trees 100/500
+  trees 200/500
+  trees 300/500
+  trees 400/500
+  trees 500/500
+Forest tuning mtry = 12, ntree = 500
+  trees 100/500
+  trees 200/500
+  trees 300/500
+  trees 400/500
+  trees 500/500
+Boosting tuning depth = 1, shrinkage = 0.01, n.trees = 1000
+  boosting trees 250/1000
+  boosting trees 500/1000
+  boosting trees 750/1000
+  boosting trees 1000/1000
+Boosting tuning depth = 1, shrinkage = 0.05, n.trees = 1000
+  boosting trees 250/1000
+  boosting trees 500/1000
+  boosting trees 750/1000
+  boosting trees 1000/1000
+Boosting tuning depth = 1, shrinkage = 0.1, n.trees = 1000
+  boosting trees 250/1000
+  boosting trees 500/1000
+  boosting trees 750/1000
+  boosting trees 1000/1000
+Boosting tuning depth = 2, shrinkage = 0.01, n.trees = 1000
+  boosting trees 250/1000
+  boosting trees 500/1000
+  boosting trees 750/1000
+  boosting trees 1000/1000
+Boosting tuning depth = 2, shrinkage = 0.05, n.trees = 1000
+  boosting trees 250/1000
+  boosting trees 500/1000
+  boosting trees 750/1000
+  boosting trees 1000/1000
+Boosting tuning depth = 2, shrinkage = 0.1, n.trees = 1000
+  boosting trees 250/1000
+  boosting trees 500/1000
+  boosting trees 750/1000
+  boosting trees 1000/1000
+Boosting tuning depth = 3, shrinkage = 0.01, n.trees = 1000
+  boosting trees 250/1000
+  boosting trees 500/1000
+  boosting trees 750/1000
+  boosting trees 1000/1000
+Boosting tuning depth = 3, shrinkage = 0.05, n.trees = 1000
+  boosting trees 250/1000
+  boosting trees 500/1000
+  boosting trees 750/1000
+  boosting trees 1000/1000
+Boosting tuning depth = 3, shrinkage = 0.1, n.trees = 1000
+  boosting trees 250/1000
+  boosting trees 500/1000
+  boosting trees 750/1000
+  boosting trees 1000/1000
+Chosen tree cp = 0.002868, leaves = 25, validation Brier = 0.1434
+Chosen bagging M = 500, OOB Brier = 0.1482
+Chosen forest mtry = 8, M = 408, OOB Brier = 0.1392
+Chosen boosting depth = 2, shrinkage = 0.05, M = 225, validation Brier = 0.1351
+Refit boosting on the training rows
+Saved test predictions: /Users/heuchennecedric/Documents/Hands-on data science with Python/output/test_predictions/04_classification_tree.pkl
+Saved test predictions: /Users/heuchennecedric/Documents/Hands-on data science with Python/output/test_predictions/05_bagging.pkl
+Saved test predictions: /Users/heuchennecedric/Documents/Hands-on data science with Python/output/test_predictions/06_random_forest.pkl
+Saved test predictions: /Users/heuchennecedric/Documents/Hands-on data science with Python/output/test_predictions/07_boosting.pkl
+Cost-complexity path on the validation slice:
+      cp  nsplit  n_leaf  val_brier  val_brier_se
+0.064372       0       1   0.203688      0.006749
+0.015296       3       4   0.147393      0.006553
+0.010516       5       6   0.146422      0.006813
+0.009560       6       7   0.148352      0.006921
+0.007648       9      10   0.146747      0.007065
+0.006055      10      11   0.146949      0.007098
+0.005736      13      14   0.148600      0.007242
+0.004780      16      17   0.144169      0.007244
+0.004302      17      18   0.143604      0.007256
+0.003824      19      20   0.143432      0.007294
+0.002868      24      25   0.143362      0.007367
+0.002709      35      36   0.145267      0.007640
+0.002549      41      42   0.145922      0.007772
+0.002071      44      45   0.146816      0.007865
+0.001912      50      51   0.147218      0.007947
+0.001593      63      64   0.152429      0.008282
+0.001434      66      67   0.151039      0.008283
+0.001366      72      73   0.152127      0.008363
+0.001338      79      80   0.152439      0.008441
+0.001275      84      85   0.150681      0.008410
+0.001036      87      88   0.151245      0.008451
+0.001000      99     100   0.153897      0.008415
+Bagging out-of-bag Brier at M = 1, 50, 100, 250, 500:
+  M  mtry  oob_brier
+  1    19   0.266963
+ 50    19   0.155271
+100    19   0.151367
+250    19   0.148775
+500    19   0.148206
+Best M inside each mtry, by out-of-bag Brier:
+  M  mtry  oob_brier
+408     8   0.139200
+498    12   0.141169
+500     6   0.141425
+172     4   0.151320
+126     2   0.198200
+Best M inside each (depth, shrinkage):
+   M  depth  shrinkage  val_brier
+ 225      2       0.05   0.135108
+ 325      1       0.10   0.135803
+ 450      1       0.05   0.135944
+ 975      2       0.01   0.136299
+ 675      3       0.01   0.136441
+ 150      2       0.10   0.136838
+ 150      3       0.05   0.137117
+  50      3       0.10   0.137232
+1000      1       0.01   0.138461</code></pre>
+</div>
+</div>
+<p>The printed cost-complexity table is <span class="math inline">\(B_{\mathrm{val}}\)</span> of <span class="math inline">\(\hat p^{\mathrm{tree}}\)</span> after <code>prune()</code>. The chosen row minimises that column: <span class="math inline">\(\mathtt{cp}=0.002868\)</span>, <span class="math inline">\(25\)</span> leaves, <span class="math inline">\(B_{\mathrm{val}}=0\.1434\)</span>, <span class="math inline">\(\mathrm{SE}=0\.0074\)</span>. Those <span class="math inline">\(25\)</span> leaves belong to the pruned tree on <span class="math inline">\(\mathcal{I}_{\mathrm{fit}}\)</span>. The score used from here on is <code>tree_fit</code>, grown on <span class="math inline">\(\mathcal{I}_{\mathrm{train}}\)</span> and pruned at the same <span class="math inline">\(\mathtt{cp}\)</span>. That tree has <span class="math inline">\(22\)</span> leaves. The one-leaf tree, which predicts the constant proportion of <span class="math inline">\(Y=1\)</span> on <span class="math inline">\(\mathcal{I}_{\mathrm{fit}}\)</span> for every validation row, has <span class="math inline">\(B_{\mathrm{val}}=0\.2037\)</span>.</p>
+<p>Bagging, with <span class="math inline">\(m_{\mathrm{try}}=q=19\)</span>, chooses <span class="math inline">\(M=500\)</span> and <span class="math inline">\(B_{\mathrm{oob}}(M)=0\.1482\)</span>, with standard error <span class="math inline">\(0\.0032\)</span>. At <span class="math inline">\(M=50\)</span> the same path has <span class="math inline">\(B_{\mathrm{oob}}=0\.1553\)</span>, and at <span class="math inline">\(M=500\)</span> it has <span class="math inline">\(B_{\mathrm{oob}}=0\.1482\)</span>. The absolute difference between <span class="math inline">\(M=50\)</span> and <span class="math inline">\(M=500\)</span> is <span class="math inline">\(0\.0071\)</span>.</p>
+<p>The forest grid chooses <span class="math inline">\(m_{\mathrm{try}}=8\)</span>, <span class="math inline">\(M=408\)</span>, <span class="math inline">\(B_{\mathrm{oob}}(M)=0\.1392\)</span>, with standard error <span class="math inline">\(0\.0028\)</span>. In the printed table, the row <span class="math inline">\(m_{\mathrm{try}}=4\)</span> has <span class="math inline">\(B_{\mathrm{oob}}=0\.1513\)</span>. The absolute difference from the chosen row is <span class="math inline">\(0\.0121\)</span>. The sort <code>order(oob_brier, M, mtry)</code> is what returns <span class="math inline">\(m_{\mathrm{try}}=8\)</span>. Here <span class="math inline">\(I_j\)</span> averages the 500 stored trees, and <span class="math inline">\(\hat p^{\mathrm{rf}}\)</span> averages the first 408 of them.</p>
+<p>Boosting chooses <span class="math inline">\(D=2\)</span>, <span class="math inline">\(\nu=0.05\)</span>, <span class="math inline">\(M=225\)</span>, <span class="math inline">\(B_{\mathrm{val}}=0\.1351\)</span>, <span class="math inline">\(\mathrm{SE}=0\.0066\)</span>. <span class="math inline">\(D=1\)</span> means each added tree uses one covariate. In that table the next-smallest <span class="math inline">\(B_{\mathrm{val}}\)</span> is the row <span class="math inline">\(D=1\)</span>, <span class="math inline">\(\nu=0.1\)</span>, <span class="math inline">\(M=325\)</span>, with <span class="math inline">\(B_{\mathrm{val}}=0\.1358\)</span>. The absolute difference is <span class="math inline">\(0\.0007\)</span>, which is smaller than <span class="math inline">\(\mathrm{SE}=0\.0066\)</span>.</p>
+</section>
+<section id="scores-on-the-held-out-customers" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="scores-on-the-held-out-customers"><span class="header-section-number">8</span> Scores on the held-out customers</h2>
+<p><span class="math inline">\(B_{\mathcal{S}}\)</span> was defined above. The log loss on the same sample is <span class="math display">\[
+L_{\mathcal{S}}(\hat p)
+=-\frac{1}{n_{\mathcal{S}}}\sum_{i\in\mathcal{S}}\Big(y_i\log\hat p_i+(1-y_i)\log(1-\hat p_i)\Big),
+\]</span> with <span class="math inline">\(\hat p\)</span> clipped to <span class="math inline">\([10^{-6},1-10^{-6}]\)</span> inside <code>log_loss()</code>. <span class="math inline">\(\mathcal{L}_{\mathcal{I}_{\mathrm{fit}}}(F)\)</span> is a sum, not this average, and it is a function of <span class="math inline">\(F\)</span> during the boosting fit. <span class="math inline">\(L_{\mathcal{I}_{\mathrm{test}}}(\hat p^{\mathrm{boost}})\)</span> is the average on the test rows after <span class="math inline">\(M\)</span> and <span class="math inline">\(\nu\)</span> have been fixed.</p>
+<p>Let <span class="math inline">\(\mathbf{x}^{(1)}\)</span> be drawn uniformly from <span class="math inline">\(\{i\in\mathcal{S}:Y_i=1\}\)</span> and <span class="math inline">\(\mathbf{x}^{(0)}\)</span> independently and uniformly from <span class="math inline">\(\{i\in\mathcal{S}:Y_i=0\}\)</span>. Write <span class="math inline">\(\hat p(\mathbf{x})\)</span> for the score at a covariate vector, and <span class="math inline">\(\hat p_i=\hat p(\mathbf{x}_i)\)</span> for customer <span class="math inline">\(i\)</span>. Then <span class="math display">\[
+\mathrm{AUC}_{\mathcal{S}}
+=P\big(\hat p(\mathbf{x}^{(1)})&gt;\hat p(\mathbf{x}^{(0)})\big)
++\frac12 P\big(\hat p(\mathbf{x}^{(1)})=\hat p(\mathbf{x}^{(0)})\big).
+\]</span> The comparison program computes this with <code>roc(..., levels = c(0, 1), direction = "&lt;")</code>.</p>
+<p>On <span class="math inline">\(\mathcal{I}_{\mathrm{test}}\)</span>, <span class="math inline">\(\hat Y_i=\mathbf{1}\{\hat p_i\ge c\}\)</span>. The four counts of that rule are <span class="math display">\[
+\begin{aligned}
+\mathrm{TP}&amp;=|\{i\in\mathcal{I}_{\mathrm{test}}:Y_i=1,\hat Y_i=1\}|,\\
+\mathrm{FP}&amp;=|\{i\in\mathcal{I}_{\mathrm{test}}:Y_i=0,\hat Y_i=1\}|,\\
+\mathrm{TN}&amp;=|\{i\in\mathcal{I}_{\mathrm{test}}:Y_i=0,\hat Y_i=0\}|,\\
+\mathrm{FN}&amp;=|\{i\in\mathcal{I}_{\mathrm{test}}:Y_i=1,\hat Y_i=0\}|.
+\end{aligned}
+\]</span> Sensitivity, specificity, accuracy, and precision are <span class="math display">\[
+\mathrm{Sens}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}},\quad
+\mathrm{Spec}=\frac{\mathrm{TN}}{\mathrm{TN}+\mathrm{FP}},\quad
+\mathrm{Acc}=\frac{\mathrm{TP}+\mathrm{TN}}{n_{\mathrm{test}}},\quad
+\mathrm{Prec}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}}.
+\]</span> <code>confusion_at()</code> returns those four ratios. The column <code>precision</code> is <span class="math inline">\(\mathrm{Prec}\)</span>. The two cuts are <span class="math inline">\(c=0.5\)</span> and <span class="math inline">\(c=\bar y_{\mathrm{train}}=n_{\mathrm{train}}^{-1}\sum_{i\in\mathcal{I}_{\mathrm{train}}} y_i\)</span>.</p>
+<p>If <span class="math inline">\(\hat p_i=P(Y_i=1\mid\mathbf{x}_i)=p\)</span>, a false positive costs <span class="math inline">\(C_{10}\)</span>, a false negative costs <span class="math inline">\(C_{01}\)</span>, and a correct label costs <span class="math inline">\(0\)</span>, the expected costs of the two actions are <span class="math inline">\(R(0,p)=p\,C_{01}\)</span> and <span class="math inline">\(R(1,p)=(1-p)\,C_{10}\)</span>. Then <span class="math inline">\(R(1,p)\le R(0,p)\)</span> rearranges to <span class="math inline">\(C_{10}\le p(C_{10}+C_{01})\)</span>. When <span class="math inline">\(C_{10}+C_{01}&gt;0\)</span>, <span class="math display">\[
+c=\frac{C_{10}}{C_{10}+C_{01}}.
+\]</span> The tables use <span class="math inline">\(c=0.5\)</span> and <span class="math inline">\(c=\bar y_{\mathrm{train}}\)</span>. They do not estimate <span class="math inline">\(C_{10}\)</span> or <span class="math inline">\(C_{01}\)</span>.</p>
+<p><code>calibration_df()</code> splits <span class="math inline">\(\mathcal{I}_{\mathrm{test}}\)</span> into bins of <span class="math inline">\(\hat p\)</span>. Bin <span class="math inline">\(b\)</span> has index set <span class="math inline">\(\mathcal{B}_b\)</span> and size <span class="math inline">\(n_{\mathcal{B}_b}=|\mathcal{B}_b|\)</span>, and the plot is <span class="math inline">\(\overline{\hat p}_b\)</span> against <span class="math inline">\(\bar y_b\)</span>.</p>
+<p><code>make_profile()</code> repeats one training row, with numeric covariates at their training median and factors at their training mode, once for each tenure in <span class="math inline">\(0,1,\ldots,72\)</span>. It then sets <code>Contract</code> to either month-to-month or two-year, and sets <code>TotalCharges = tenure * MonthlyCharges</code>. The curves are <span class="math inline">\(\hat p^{\mathrm{tree}}\)</span>, <span class="math inline">\(\hat p^{\mathrm{bag}}\)</span>, <span class="math inline">\(\hat p^{\mathrm{rf}}\)</span>, <span class="math inline">\(\hat p^{\mathrm{boost}}\)</span>, and <span class="math inline">\(\hat p^{\mathrm{GLM}}=\sigma(\mathbf{x}^\top\hat{\boldsymbol{\beta}}_{\mathrm{MLE}})\)</span> from <code>glm</code> on <span class="math inline">\(\mathcal{I}_{\mathrm{train}}\)</span>, each as a function of tenure at those two contracts.</p>
+<div id="cell-assess-trees" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> _bootstrap <span class="im">import</span> load_script</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>_mod <span class="op">=</span> load_script(<span class="st">"trees/02_assess_trees.py"</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="bu">globals</span>().update({k: v <span class="cf">for</span> k, v <span class="kw">in</span> <span class="bu">vars</span>(_mod).items() <span class="cf">if</span> <span class="kw">not</span> k.startswith(<span class="st">"_"</span>)})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>n=4931
+Contract in {One year, Two year}  n=4931 P(Yes)=0.269
+  InternetService in {Fiber optic}  n=2715 P(Yes)=0.433
+    tenure &lt;= 5.5  n=1223 P(Yes)=0.289
+      InternetService in {No}  n=509 P(Yes)=0.444
+        MonthlyCharges &lt;= 55.43  n=331 P(Yes)=0.535
+          PaperlessBilling in {Yes}  n=272 P(Yes)=0.574
+            TotalCharges &lt;= 32.05  n=124 P(Yes)=0.484
+              &lt;leaf&gt; n=13 P(Yes)=0.769
+              OnlineBackup in {Yes}  n=111 P(Yes)=0.450
+                MonthlyCharges &lt;= 45.62  n=91 P(Yes)=0.495
+                  &lt;leaf&gt; n=53 P(Yes)=0.396
+                  OnlineSecurity in {Yes}  n=38 P(Yes)=0.632
+                    &lt;leaf&gt; n=29 P(Yes)=0.793
+                    &lt;leaf&gt; n=9 P(Yes)=0.111
+                &lt;leaf&gt; n=20 P(Yes)=0.250
+            &lt;leaf&gt; n=148 P(Yes)=0.649
+          &lt;leaf&gt; n=59 P(Yes)=0.356
+        &lt;leaf&gt; n=178 P(Yes)=0.275
+      &lt;leaf&gt; n=714 P(Yes)=0.178
+    tenure &lt;= 15.5  n=1492 P(Yes)=0.552
+      TotalCharges &lt;= 120  n=733 P(Yes)=0.693
+        &lt;leaf&gt; n=165 P(Yes)=0.879
+        MultipleLines in {Yes}  n=568 P(Yes)=0.639
+          MonthlyCharges &lt;= 75.67  n=300 P(Yes)=0.543
+            &lt;leaf&gt; n=111 P(Yes)=0.405
+            &lt;leaf&gt; n=189 P(Yes)=0.624
+          &lt;leaf&gt; n=268 P(Yes)=0.746
+      PaymentMethod in {Electronic check}  n=759 P(Yes)=0.415
+        &lt;leaf&gt; n=350 P(Yes)=0.317
+        tenure &lt;= 55.5  n=409 P(Yes)=0.499
+          MultipleLines in {Yes}  n=352 P(Yes)=0.540
+            tenure &lt;= 17.5  n=108 P(Yes)=0.389
+              &lt;leaf&gt; n=16 P(Yes)=0.688
+              &lt;leaf&gt; n=92 P(Yes)=0.337
+            PaperlessBilling in {Yes}  n=244 P(Yes)=0.607
+              tenure &lt;= 21.5  n=35 P(Yes)=0.371
+                &lt;leaf&gt; n=8 P(Yes)=0.750
+                &lt;leaf&gt; n=27 P(Yes)=0.259
+              MonthlyCharges &lt;= 106.5  n=209 P(Yes)=0.646
+                &lt;leaf&gt; n=197 P(Yes)=0.670
+                &lt;leaf&gt; n=12 P(Yes)=0.250
+          &lt;leaf&gt; n=57 P(Yes)=0.246
+  &lt;leaf&gt; n=2216 P(Yes)=0.068</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div id="assess-trees" class="quarto-figure quarto-figure-center anchored">
+<figure class="figure">
+<p><img src="10-trees-churn_files/figure-html/assess-trees-output-2.png" class="img-fluid figure-img"></p>
+<figcaption>Pruned classification tree fit on the training rows. The number under a node is the number of training customers in the node.</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div id="assess-trees" class="quarto-figure quarto-figure-center anchored">
+<figure class="figure">
+<p><img src="10-trees-churn_files/figure-html/assess-trees-output-3.png" class="img-fluid figure-img"></p>
+<figcaption>Validation Brier of the pruned tree against its number of leaves. The open circle is the chosen tree.</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div id="assess-trees" class="quarto-figure quarto-figure-center anchored">
+<figure class="figure">
+<p><img src="10-trees-churn_files/figure-html/assess-trees-output-4.png" class="img-fluid figure-img"></p>
+<figcaption>Bagging: out-of-bag Brier of the vote share against the number of trees. The open circle is the chosen M.</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div id="assess-trees" class="quarto-figure quarto-figure-center anchored">
+<figure class="figure">
+<p><img src="10-trees-churn_files/figure-html/assess-trees-output-5.png" class="img-fluid figure-img"></p>
+<figcaption>Random forest: out-of-bag Brier against the number of trees, one curve for each m_try. The open circle is the chosen pair.</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div id="assess-trees" class="quarto-figure quarto-figure-center anchored">
+<figure class="figure">
+<p><img src="10-trees-churn_files/figure-html/assess-trees-output-6.png" class="img-fluid figure-img"></p>
+<figcaption>Boosting: validation Brier against the number of trees. Panels are interaction.depth. Colour is the shrinkage. The open circle is the chosen triple.</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div id="assess-trees" class="quarto-figure quarto-figure-center anchored">
+<figure class="figure">
+<p><img src="10-trees-churn_files/figure-html/assess-trees-output-7.png" class="img-fluid figure-img"></p>
+<figcaption>Gini importance for bagging. The bar is the average, over the bagged trees, of the total Gini decrease at splits that use that covariate. The legend names the method.</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div id="assess-trees" class="quarto-figure quarto-figure-center anchored">
+<figure class="figure">
+<p><img src="10-trees-churn_files/figure-html/assess-trees-output-8.png" class="img-fluid figure-img"></p>
+<figcaption>Gini importance for the random forest. The bar is the same average over the forest trees. The legend names the method.</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div id="assess-trees" class="quarto-figure quarto-figure-center anchored">
+<figure class="figure">
+<p><img src="10-trees-churn_files/figure-html/assess-trees-output-9.png" class="img-fluid figure-img"></p>
+<figcaption>Permutation importance I_j for the random forest only. The bar is the average extra out-of-bag misclassification rate when that covariate is reassigned. The legend names the method.</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div id="assess-trees" class="quarto-figure quarto-figure-center anchored">
+<figure class="figure">
+<p><img src="10-trees-churn_files/figure-html/assess-trees-output-10.png" class="img-fluid figure-img"></p>
+<figcaption>Calibration of the four test scores. Each point is one bin of predicted probability.</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div id="assess-trees" class="quarto-figure quarto-figure-center anchored">
+<figure class="figure">
+<p><img src="10-trees-churn_files/figure-html/assess-trees-output-11.png" class="img-fluid figure-img"></p>
+<figcaption>Predicted probability against tenure at two contracts. The other covariates are fixed at one training row. The logistic curve is the GLM on the training rows.</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>             method  train_brier  oob_brier  test_brier  test_log_loss
+Classification tree     0.132560        NaN    0.145677       0.450549
+            Bagging     0.020862   0.148206    0.143451       0.455899
+      Random forest     0.036678   0.139200    0.137767       0.426255
+           Boosting     0.125649        NaN    0.135190       0.414672
+             method  threshold  accuracy  sensitivity  specificity  precision
+Classification tree   0.500000  0.792614     0.511971     0.889739   0.616408
+            Bagging   0.500000  0.793087     0.535912     0.882091   0.611345
+      Random forest   0.500000  0.796402     0.449355     0.916507   0.650667
+           Boosting   0.500000  0.801136     0.537753     0.892288   0.633406
+Classification tree   0.268911  0.738163     0.740331     0.737412   0.493857
+            Bagging   0.268911  0.724432     0.786372     0.702996   0.478163
+      Random forest   0.268911  0.741951     0.782689     0.727852   0.498826
+           Boosting   0.268911  0.753314     0.795580     0.738687   0.513064</code></pre>
+</div>
+</div>
+<p>The printed <code>tree_fit</code> is the same partition as the drawing. The root split is on Contract.</p>
+<p>On <span class="math inline">\(\mathcal{I}_{\mathrm{test}}\)</span>, <span class="math display">\[
+\begin{aligned}
+B_{\mathcal{I}_{\mathrm{test}}}(\hat p^{\mathrm{tree}})&amp;=0\.1457,\\
+B_{\mathcal{I}_{\mathrm{test}}}(\hat p^{\mathrm{bag}})&amp;=0\.1435,\\
+B_{\mathcal{I}_{\mathrm{test}}}(\hat p^{\mathrm{rf}})&amp;=0\.1378,\\
+B_{\mathcal{I}_{\mathrm{test}}}(\hat p^{\mathrm{boost}})&amp;=0\.1352.
+\end{aligned}
+\]</span> The column <code>train_brier</code> is <span class="math inline">\(B_{\mathcal{I}_{\mathrm{train}}}\)</span> of the score that is used on a new customer: for the two forests that is the vote share of the first <span class="math inline">\(M\)</span> trees, including trees that were grown on the training row. For bagging that number is <span class="math inline">\(0\.0209\)</span>, and for the forest it is <span class="math inline">\(0\.0367\)</span>. The column <code>oob_brier</code> is <span class="math inline">\(B_{\mathrm{oob}}(M)\)</span> at the chosen <span class="math inline">\(M\)</span>: <span class="math inline">\(0\.1482\)</span> for bagging and <span class="math inline">\(0\.1392\)</span> for the forest. The tree and the boosting fit have no out-of-bag vote, so those two entries are missing. In the order tree, bagging, forest, boosting, the test log losses are <span class="math inline">\(0\.4505\)</span>, <span class="math inline">\(0\.4559\)</span>, <span class="math inline">\(0\.4263\)</span>, and <span class="math inline">\(0\.4147\)</span>.</p>
+<p>At <span class="math inline">\(c=0.5\)</span>, sensitivity is <span class="math inline">\(0\.512\)</span> for the tree, <span class="math inline">\(0\.536\)</span> for bagging, <span class="math inline">\(0\.449\)</span> for the forest, and <span class="math inline">\(0\.538\)</span> for boosting. At <span class="math inline">\(c=\bar y_{\mathrm{train}}\)</span>, the same four sensitivities are <span class="math inline">\(0\.740\)</span>, <span class="math inline">\(0\.786\)</span>, <span class="math inline">\(0\.783\)</span>, and <span class="math inline">\(0\.796\)</span>.</p>
+</section>
+<section id="seven-scores-on-one-test-set" class="level2" data-number="9">
+<h2 data-number="9" class="anchored" data-anchor-id="seven-scores-on-one-test-set"><span class="header-section-number">9</span> Seven scores on one test set</h2>
+<p><code>save_test_predictions()</code> writes one file per score. <code>load_test_predictions()</code> reads every <code>output/test_predictions/*.pkl</code>, checks that <code>test_row</code> and <span class="math inline">\(y\)</span> agree, and <code>python/compare_methods/01_compare_on_test.py</code> computes <span class="math inline">\(B_{\mathcal{I}_{\mathrm{test}}}\)</span>, <span class="math inline">\(L_{\mathcal{I}_{\mathrm{test}}}\)</span>, <span class="math inline">\(\mathrm{AUC}_{\mathcal{I}_{\mathrm{test}}}\)</span>, and, for two scores <span class="math inline">\(\hat p^{(m)}\)</span> and <span class="math inline">\(\hat p^{(m')}\)</span>, <span class="math display">\[
+\Delta(m,m')
+=\frac{1}{n_{\mathrm{test}}}\sum_{i\in\mathcal{I}_{\mathrm{test}}}
+\Big[\big(\hat p_i^{(m)}-y_i\big)^2-\big(\hat p_i^{(m')}-y_i\big)^2\Big].
+\]</span> The files written by this note are <code>04_classification_tree</code>, <code>05_bagging</code>, <code>06_random_forest</code>, and <code>07_boosting</code>. The linear probability model, the logistic regression, and the network are the files <code>01</code>, <code>02</code>, and <code>03</code> already in that folder. Lexical order of the file name is the row order of the table.</p>
+<p>Write <span class="math inline">\(\bar y_{\mathrm{train}}=n_{\mathrm{train}}^{-1}\sum_{i\in\mathcal{I}_{\mathrm{train}}} y_i\)</span> for the training churn rate, and write <span class="math inline">\(B_0\)</span> for the test Brier score of the constant score <span class="math inline">\(\hat p_i=\bar y_{\mathrm{train}}\)</span>: <span class="math display">\[
+B_0=B_{\mathcal{I}_{\mathrm{test}}}(\bar y_{\mathrm{train}})
+=\frac{1}{n_{\mathrm{test}}}\sum_{i\in\mathcal{I}_{\mathrm{test}}}(\bar y_{\mathrm{train}}-y_i)^2.
+\]</span> The Brier skill of a score <span class="math inline">\(\hat p\)</span> is <span class="math display">\[
+\mathrm{Skill}(\hat p)=1-\frac{B_{\mathcal{I}_{\mathrm{test}}}(\hat p)}{B_0}.
+\]</span></p>
+<div id="cell-compare-methods" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> _bootstrap <span class="im">import</span> load_script</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>_mod <span class="op">=</span> load_script(<span class="st">"compare_methods/00_export_linear_logistic.py"</span>)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="bu">globals</span>().update({k: v <span class="cf">for</span> k, v <span class="kw">in</span> <span class="bu">vars</span>(_mod).items() <span class="cf">if</span> <span class="kw">not</span> k.startswith(<span class="st">"_"</span>)})</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> _bootstrap <span class="im">import</span> load_script</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>_mod <span class="op">=</span> load_script(<span class="st">"compare_methods/01_compare_on_test.py"</span>)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="bu">globals</span>().update({k: v <span class="cf">for</span> k, v <span class="kw">in</span> <span class="bu">vars</span>(_mod).items() <span class="cf">if</span> <span class="kw">not</span> k.startswith(<span class="st">"_"</span>)})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Saved test predictions: /Users/heuchennecedric/Documents/Hands-on data science with Python/output/test_predictions/01_linear_probability.pkl
+Saved test predictions: /Users/heuchennecedric/Documents/Hands-on data science with Python/output/test_predictions/02_logistic.pkl
+Loaded 7 method(s) on 2112 shared test rows (split seed 2026, training prevalence 0.2689).
+Reference forecast (constant training prevalence) on the test set: Brier 0.1911, log loss 0.5704. Always predicting stay: accuracy 0.743.
+Log loss clips scores to (1e-6, 1 - 1e-6). n_outside_01 counts scores outside [0, 1] before that clip.
+Probability scores (test set):
+       method_label  n_outside_01    brier  brier_ci_low  brier_ci_high  brier_skill  log_loss      auc  auc_ci_low  auc_ci_high
+ Linear probability           307 0.141415      0.133466       0.149518     0.260151  0.448959 0.830404    0.811630     0.849177
+Logistic regression             0 0.139068      0.130244       0.148182     0.272431  0.424707 0.833789    0.815433     0.852144
+     Neural network             0 0.138187      0.129246       0.147330     0.277039  0.422286 0.834727    0.816409     0.853045
+Classification tree             0 0.145677      0.135571       0.155630     0.237854  0.450549 0.803243    0.782039     0.824447
+            Bagging             0 0.143451      0.133778       0.152975     0.249500  0.455899 0.827496    0.808710     0.846282
+      Random forest             0 0.137767      0.129006       0.146748     0.279236  0.426255 0.830997    0.811890     0.850104
+           Boosting             0 0.135190      0.126483       0.144541     0.292720  0.414672 0.842510    0.824654     0.860366
+Decisions at 0.5 and at the training prevalence:
+       method_label                                            detail  accuracy_05  sensitivity_05  specificity_05  precision_05  accuracy_prevalence  sensitivity_prevalence  specificity_prevalence  precision_prevalence
+ Linear probability                      OLS linear probability model     0.798769        0.528545        0.892288      0.629386             0.708333                0.825046                0.667941              0.462332
+Logistic regression                          Binomial GLM, logit link     0.796402        0.548803        0.882091      0.616977             0.736269                0.779006                0.721479              0.491860
+     Neural network                    nnet, 10 hidden units, decay 2     0.799242        0.528545        0.892925      0.630769             0.747159                0.760589                0.742511              0.505508
+Classification tree               rpart class, cp 0.002868, 22 leaves     0.792614        0.511971        0.889739      0.616408             0.738163                0.740331                0.737412              0.493857
+            Bagging       randomForest mtry 19, 500 trees, vote share     0.793087        0.535912        0.882091      0.611345             0.724432                0.786372                0.702996              0.478163
+      Random forest        randomForest mtry 8, 408 trees, vote share     0.796402        0.449355        0.916507      0.650667             0.741951                0.782689                0.727852              0.498826
+           Boosting gbm bernoulli, depth 2, shrinkage 0.05, 225 trees     0.801136        0.537753        0.892288      0.633406             0.753314                0.795580                0.738687              0.513064
+Paired Brier difference (A minus B) with a 95% bootstrap interval:
+           method_a            method_b  brier_a_minus_b    ci_low   ci_high
+ Linear probability Logistic regression         0.002347  0.000300  0.004285
+ Linear probability      Neural network         0.003228  0.000843  0.005525
+ Linear probability Classification tree        -0.004262 -0.009729  0.001279
+ Linear probability             Bagging        -0.002036 -0.007283  0.003292
+ Linear probability       Random forest         0.003648 -0.000002  0.006967
+ Linear probability            Boosting         0.006225  0.002903  0.009450
+Logistic regression      Neural network         0.000881 -0.000122  0.001931
+Logistic regression Classification tree        -0.006609 -0.012104 -0.001390
+Logistic regression             Bagging        -0.004383 -0.009529  0.000932
+Logistic regression       Random forest         0.001301 -0.002209  0.004808
+Logistic regression            Boosting         0.003878  0.001212  0.006356
+     Neural network Classification tree        -0.007490 -0.012822 -0.002481
+     Neural network             Bagging        -0.005264 -0.010380  0.000048
+     Neural network       Random forest         0.000420 -0.003059  0.003798
+     Neural network            Boosting         0.002997  0.000576  0.005381
+Classification tree             Bagging         0.002226 -0.003566  0.007963
+Classification tree       Random forest         0.007910  0.002625  0.012981
+Classification tree            Boosting         0.010487  0.006094  0.015068
+            Bagging       Random forest         0.005684  0.001893  0.009357
+            Bagging            Boosting         0.008261  0.003794  0.012648
+      Random forest            Boosting         0.002577 -0.000545  0.005786</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div id="compare-methods" class="quarto-figure quarto-figure-center anchored">
+<figure class="figure">
+<p><img src="10-trees-churn_files/figure-html/compare-methods-output-2.png" class="img-fluid figure-img"></p>
+<figcaption>ROC curves on the shared test set.</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div id="compare-methods" class="quarto-figure quarto-figure-center anchored">
+<figure class="figure">
+<p><img src="10-trees-churn_files/figure-html/compare-methods-output-3.png" class="img-fluid figure-img"></p>
+<figcaption>Calibration on the shared test set.</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div id="compare-methods" class="quarto-figure quarto-figure-center anchored">
+<figure class="figure">
+<p><img src="10-trees-churn_files/figure-html/compare-methods-output-4.png" class="img-fluid figure-img"></p>
+<figcaption>Test Brier score with a 95% percentile bootstrap interval. The dashed line is a constant forecast at the training churn rate.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div id="name-the-gaps" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> score_of(label):</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    hit <span class="op">=</span> comparison_scores[comparison_scores[<span class="st">"method_label"</span>] <span class="op">==</span> label]</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> hit.iloc[<span class="dv">0</span>]</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> gap_of(a, b):</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>    hit <span class="op">=</span> comparison_brier_diff[</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>        (comparison_brier_diff[<span class="st">"method_a"</span>] <span class="op">==</span> a) <span class="op">&amp;</span> (comparison_brier_diff[<span class="st">"method_b"</span>] <span class="op">==</span> b)</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>    ]</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> hit.iloc[<span class="dv">0</span>]</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>tree_row <span class="op">=</span> score_of(<span class="st">"Classification tree"</span>)</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>bag_row <span class="op">=</span> score_of(<span class="st">"Bagging"</span>)</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>rf_row <span class="op">=</span> score_of(<span class="st">"Random forest"</span>)</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>boost_row <span class="op">=</span> score_of(<span class="st">"Boosting"</span>)</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>logit_row <span class="op">=</span> score_of(<span class="st">"Logistic regression"</span>)</span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>nn_row <span class="op">=</span> score_of(<span class="st">"Neural network"</span>)</span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>lpm_row <span class="op">=</span> score_of(<span class="st">"Linear probability"</span>)</span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>gap_tree_bag <span class="op">=</span> gap_of(<span class="st">"Classification tree"</span>, <span class="st">"Bagging"</span>)</span>
+<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a>gap_bag_rf <span class="op">=</span> gap_of(<span class="st">"Bagging"</span>, <span class="st">"Random forest"</span>)</span>
+<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a>gap_logit_rf <span class="op">=</span> gap_of(<span class="st">"Logistic regression"</span>, <span class="st">"Random forest"</span>)</span>
+<span id="cb18-20"><a href="#cb18-20" aria-hidden="true" tabindex="-1"></a>gap_logit_boost <span class="op">=</span> gap_of(<span class="st">"Logistic regression"</span>, <span class="st">"Boosting"</span>)</span>
+<span id="cb18-21"><a href="#cb18-21" aria-hidden="true" tabindex="-1"></a>gap_nn_boost <span class="op">=</span> gap_of(<span class="st">"Neural network"</span>, <span class="st">"Boosting"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>In this run, <span class="math inline">\(B_0=0\.1911\)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Tree</th>
+<th>Bagging</th>
+<th>Random forest</th>
+<th>Boosting</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(B_{\mathcal{I}_{\mathrm{test}}}\)</span></td>
+<td>0.1457</td>
+<td>0.1435</td>
+<td>0.1378</td>
+<td>0.1352</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(95\%\)</span> interval for <span class="math inline">\(B\)</span></td>
+<td>0.1356 to 0.1556</td>
+<td>0.1338 to 0.1530</td>
+<td>0.1290 to 0.1467</td>
+<td>0.1265 to 0.1445</td>
+</tr>
+<tr class="odd">
+<td>Skill</td>
+<td>0.238</td>
+<td>0.250</td>
+<td>0.279</td>
+<td>0.293</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(L_{\mathcal{I}_{\mathrm{test}}}\)</span></td>
+<td>0.4505</td>
+<td>0.4559</td>
+<td>0.4263</td>
+<td>0.4147</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathrm{AUC}_{\mathcal{I}_{\mathrm{test}}}\)</span></td>
+<td>0.803</td>
+<td>0.827</td>
+<td>0.831</td>
+<td>0.843</td>
+</tr>
+</tbody>
+</table>
+<p>The logistic regression, written <span class="math inline">\(\hat p^{\mathrm{GLM}}\)</span>, has <span class="math inline">\(B_{\mathcal{I}_{\mathrm{test}}}=0\.1391\)</span> and <span class="math inline">\(\mathrm{AUC}_{\mathcal{I}_{\mathrm{test}}}=0\.834\)</span>. The network score stored in <code>03_neural_network.pkl</code>, written <span class="math inline">\(\hat p^{\mathrm{NN}}\)</span>, has <span class="math inline">\(B_{\mathcal{I}_{\mathrm{test}}}=0\.1382\)</span> and <span class="math inline">\(\mathrm{AUC}_{\mathcal{I}_{\mathrm{test}}}=0\.835\)</span>. The linear probability model has <span class="math inline">\(B_{\mathcal{I}_{\mathrm{test}}}=0\.1414\)</span>, with <span class="math inline">\(307\)</span> scores outside <span class="math inline">\([0,1]\)</span>.</p>
+<p>The bootstrap interval for <span class="math inline">\(\Delta\)</span> resamples <span class="math inline">\(\mathcal{I}_{\mathrm{test}}\)</span> <span class="math inline">\(2000\)</span> times with seed <span class="math inline">\(2028\)</span>, inside <code>01_compare_on_test.py</code>. The fitted scores stay fixed.</p>
+<ul>
+<li><span class="math inline">\(\Delta(\hat p^{\mathrm{tree}},\hat p^{\mathrm{bag}})=0\.0022\)</span>, interval <span class="math inline">\(\-0\.0036\)</span> to <span class="math inline">\(0\.0080\)</span>.</li>
+<li><span class="math inline">\(\Delta(\hat p^{\mathrm{bag}},\hat p^{\mathrm{rf}})=0\.0057\)</span>, interval <span class="math inline">\(0\.0019\)</span> to <span class="math inline">\(0\.0094\)</span>.</li>
+<li><span class="math inline">\(\Delta(\hat p^{\mathrm{GLM}},\hat p^{\mathrm{rf}})=0\.0013\)</span>, interval <span class="math inline">\(\-0\.0022\)</span> to <span class="math inline">\(0\.0048\)</span>.</li>
+<li><span class="math inline">\(\Delta(\hat p^{\mathrm{GLM}},\hat p^{\mathrm{boost}})=0\.0039\)</span>, interval <span class="math inline">\(0\.0012\)</span> to <span class="math inline">\(0\.0064\)</span>.</li>
+<li><span class="math inline">\(\Delta(\hat p^{\mathrm{NN}},\hat p^{\mathrm{boost}})=0\.0030\)</span>, interval <span class="math inline">\(0\.0006\)</span> to <span class="math inline">\(0\.0054\)</span>.</li>
+</ul>
+<p><span class="math inline">\(\Delta(m,m')&gt;0\)</span> means <span class="math inline">\(m\)</span> has the larger test Brier score. Because the same <span class="math inline">\(y_i\)</span> enter both scores, <span class="math display">\[
+\mathrm{Var}\big(\Delta(m,m')\big)
+=\mathrm{Var}\big(B_{\mathcal{I}_{\mathrm{test}}}(\hat p^{(m)})\big)
++\mathrm{Var}\big(B_{\mathcal{I}_{\mathrm{test}}}(\hat p^{(m')})\big)
+-2\mathrm{Cov}\big(B_{\mathcal{I}_{\mathrm{test}}}(\hat p^{(m)}),B_{\mathcal{I}_{\mathrm{test}}}(\hat p^{(m')})\big).
+\]</span> An interval for one Brier score and an interval for the other can overlap while the interval for <span class="math inline">\(\Delta\)</span> excludes <span class="math inline">\(0\)</span>.</p>
+</section>
+<section id="reproducing" class="level2" data-number="10">
+<h2 data-number="10" class="anchored" data-anchor-id="reproducing"><span class="header-section-number">10</span> Reproducing</h2>
+<p>From the project root:</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> python/trees/00_run_all.py</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> python/compare_methods/00_export_linear_logistic.py</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> python/compare_methods/01_compare_on_test.py</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The network file <code>03_neural_network.pkl</code> has to be present already. <code>00_export_linear_logistic.py</code> rewrites the linear and logistic files. <code>01_compare_on_test.py</code> then loads every <code>.pkl</code> in <code>output/test_predictions/</code>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Path</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>python/trees/tree_lib.py</code></td>
+<td>Brier score, leaf probability, vote share, boosting probability</td>
+</tr>
+<tr class="even">
+<td><code>python/trees/01_fit_trees.py</code></td>
+<td>Cost-complexity search, out-of-bag search for the two forests, boosting search, <code>save_test_predictions()</code></td>
+</tr>
+<tr class="odd">
+<td><code>python/trees/02_assess_trees.py</code></td>
+<td>Tree drawing, validation paths, importance, calibration, profile, test table</td>
+</tr>
+<tr class="even">
+<td><code>python/trees/00_run_all.py</code></td>
+<td>Source the fit and the assessment</td>
+</tr>
+<tr class="odd">
+<td><code>python/compare_methods/01_compare_on_test.py</code></td>
+<td>Load every saved method and compare them</td>
+</tr>
+</tbody>
+</table>
+<p>Packages for this folder are listed in <code>requirements.txt</code>: <code>pandas</code>, <code>numpy</code>, <code>matplotlib</code>, <code>statsmodels</code>, <code>scikit-learn</code>, and <code>scipy</code>. The procedures in the text are the <code>rpart</code>, <code>randomForest</code>, and <code>gbm</code> specifications. The fits are <code>rpart</code>, <code>randomForest</code>, and <code>gbm</code> in <code>python/trees/tree_lib.py</code>.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../lessons/02e-churn-text-ml.html" class="pagination-link" aria-label="Section 3.b Classical machine learning models for tabular">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Section 3.b Classical machine learning models for tabular</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
